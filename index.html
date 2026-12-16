@@ -337,10 +337,11 @@ z_topo:"Hi! I found you through the DRONESAQUA website.",z_abre:"Hi! I found the
 <script src="idioma.js"></script>
 <script>
 {
-const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "midia/abertura-6d6ee3a0.mp4", "capa": "midia/abertura-6d6ee3a0.jpg"}, "galeria": [{"dia": "2026-12-15", "mp4": "midia/onda-2026-12-15-f181b4fb.mp4", "capa": "midia/onda-2026-12-15-f181b4fb.jpg", "mp4m": "midia/onda-2026-12-15-cel-727a4db8.mp4", "prev": "midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "mp4": "midia/onda-2026-12-14-a50b2007.mp4", "capa": "midia/onda-2026-12-14-a50b2007.jpg", "mp4m": "midia/onda-2026-12-14-cel-e8cc4e08.mp4", "prev": "midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "mp4": "midia/onda-2026-12-10-496dbc77.mp4", "capa": "midia/onda-2026-12-10-496dbc77.jpg", "mp4m": "midia/onda-2026-12-10-cel-186e3ae7.mp4", "prev": "midia/onda-2026-12-10-prev-3f3311f5.mp4"}, {"dia": "2026-12-16", "mp4": "midia/onda-2026-12-16-4edbb146.mp4", "capa": "midia/onda-2026-12-16-4edbb146.jpg", "mp4m": "midia/onda-2026-12-16-cel-258deaa8.mp4", "prev": "midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-11-18", "mp4": "midia/onda-2026-11-18-46bb7460.mp4", "capa": "midia/onda-2026-11-18-46bb7460.jpg", "mp4m": "midia/onda-2026-11-18-cel-ab800c08.mp4", "prev": "midia/onda-2026-11-18-prev-fe4b4afb.mp4"}, {"dia": "2026-12-09", "mp4": "midia/onda-2026-12-09-f4710e4b.mp4", "capa": "midia/onda-2026-12-09-f4710e4b.jpg", "mp4m": "midia/onda-2026-12-09-cel-b6f58fa3.mp4", "prev": "midia/onda-2026-12-09-prev-88f1b539.mp4"}], "numeros": {"dias": 98, "desde": "2026-05-29", "ondas": 1500, "clientes": 100}};
+const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "midia/abertura-6d6ee3a0.mp4", "capa": "midia/abertura-6d6ee3a0.jpg"}, "galeria": [{"dia": "2026-12-15", "pico": "Itaúna", "mp4": "midia/onda-2026-12-15-f181b4fb.mp4", "capa": "midia/onda-2026-12-15-f181b4fb.jpg", "mp4m": "midia/onda-2026-12-15-cel-727a4db8.mp4", "prev": "midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "midia/onda-2026-12-14-a50b2007.mp4", "capa": "midia/onda-2026-12-14-a50b2007.jpg", "mp4m": "midia/onda-2026-12-14-cel-e8cc4e08.mp4", "prev": "midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "pico": "Itaúna", "mp4": "midia/onda-2026-12-10-496dbc77.mp4", "capa": "midia/onda-2026-12-10-496dbc77.jpg", "mp4m": "midia/onda-2026-12-10-cel-186e3ae7.mp4", "prev": "midia/onda-2026-12-10-prev-3f3311f5.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "midia/onda-2026-12-16-4edbb146.mp4", "capa": "midia/onda-2026-12-16-4edbb146.jpg", "mp4m": "midia/onda-2026-12-16-cel-258deaa8.mp4", "prev": "midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-11-18", "pico": "Itaúna", "mp4": "midia/onda-2026-11-18-46bb7460.mp4", "capa": "midia/onda-2026-11-18-46bb7460.jpg", "mp4m": "midia/onda-2026-11-18-cel-ab800c08.mp4", "prev": "midia/onda-2026-11-18-prev-fe4b4afb.mp4"}, {"dia": "2026-12-09", "pico": "Itaúna", "mp4": "midia/onda-2026-12-09-f4710e4b.mp4", "capa": "midia/onda-2026-12-09-f4710e4b.jpg", "mp4m": "midia/onda-2026-12-09-cel-b6f58fa3.mp4", "prev": "midia/onda-2026-12-09-prev-88f1b539.mp4"}], "numeros": {"dias": 98, "desde": "2026-05-29", "ondas": 1500, "clientes": 100}};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const t=k=>IDIOMA.t(k);
+const ondeDia=g=>(g.pico?g.pico+", ":"")+dm(g.dia);
 const dm=iso=>{const[a,m,d]=iso.split("-");return d+"/"+m};
 const zap=msg=>"https://wa.me/"+D.whats+"?text="+encodeURIComponent(msg);
 const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -372,11 +373,11 @@ function numeros(){
 /* ondas: cartões com prévia sem som que toca só quando aparece na tela */
 let ioPrev=null;
 function galeria(){
-  $("galeria").innerHTML=D.galeria.map((g,i)=>`<figure class="onda"><button class="quadro" data-i="${i}" aria-label="${esc(t("assistir")+" "+dm(g.dia))}">
+  $("galeria").innerHTML=D.galeria.map((g,i)=>`<figure class="onda"><button class="quadro" data-i="${i}" aria-label="${esc(t("assistir")+" "+ondeDia(g))}">
     <img src="${esc(g.capa)}" alt="" loading="lazy" width="360" height="640">
     <video muted loop playsinline preload="none" data-src="${esc(g.prev||"")}" aria-hidden="true"></video>
     <span class="ic"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-play"/></svg></i>${esc(t("ver"))}</span></button>
-    <figcaption>Saquarema · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}</small></figcaption></figure>`).join("");
+    <figcaption>${esc(g.pico||"Saquarema")} · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}${g.pico?" · Saquarema":""}</small></figcaption></figure>`).join("");
   if(ioPrev)ioPrev.disconnect();
   if(calma||economia||!("IntersectionObserver" in window))return;
   ioPrev=new IntersectionObserver(es=>es.forEach(e=>{const pv=e.target.querySelector("video");if(!pv.dataset.src)return;
@@ -391,8 +392,8 @@ const visor=$("visor"),rolo=$("rolo");let mudo=false,ioCena=null,atual=-1,comHis
 function cenas(){
   rolo.innerHTML=D.galeria.map((g,i)=>`<div class="cena" data-i="${i}">
     <video playsinline loop preload="none" poster="${esc(g.capa)}" data-src="${esc(src(g))}"></video>
-    <div class="rod"><p>Saquarema · ${esc(dm(g.dia))}<small>${esc(t("resumo"))} · ${i+1}/${D.galeria.length}</small></p>
-    <a class="bt zap" target="_blank" rel="noopener" href="${esc(zap(t("z_onda")(dm(g.dia))))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>${esc(t("eu_onda"))}</span></a></div></div>`).join("");
+    <div class="rod"><p>${esc(g.pico||"Saquarema")} · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}${g.pico?" · Saquarema":""} · ${i+1}/${D.galeria.length}</small></p>
+    <a class="bt zap" target="_blank" rel="noopener" href="${esc(zap(t("z_onda")(ondeDia(g))))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>${esc(t("eu_onda"))}</span></a></div></div>`).join("");
 }
 function somIcone(){$("ic-som").setAttribute("d",mudo?"M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z":"M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z");$("v-som").setAttribute("aria-label",t(mudo?"som":"mudo"))}
 function toca(i){
