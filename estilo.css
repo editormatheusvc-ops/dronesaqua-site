@@ -55,3 +55,4 @@ h2{font:400 clamp(40px,6.4vw,68px)/.95 "Bebas Neue",Impact,sans-serif;margin:0 0
 .rodape .redes a{width:46px;height:46px;border-radius:12px;border:1px solid var(--linha);display:grid;place-items:center}
 .rodape .redes svg{width:22px;height:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt{transition:none}.bt:hover{transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

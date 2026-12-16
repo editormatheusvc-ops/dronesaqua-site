@@ -22,6 +22,18 @@
 .como b{color:var(--azul)}
 .filtro{position:sticky;top:68px;z-index:5;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
 .dias{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+.busca{display:flex;gap:8px;align-items:center;padding:10px 20px 0}
+.busca label{position:relative;flex:1;max-width:460px}
+.busca svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--sub);pointer-events:none}
+.busca input{width:100%;min-height:44px;border-radius:22px;border:1px solid var(--linha);background:var(--card);color:var(--tinta);font:15px Poppins,sans-serif;padding:0 40px 0 42px}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca input:focus{outline:2px solid var(--azul);outline-offset:1px}
+.busca .limpa{position:absolute;right:6px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--sub);font-size:20px;cursor:pointer}
+.cores{display:flex;gap:6px;overflow-x:auto;padding:8px 20px 0;scrollbar-width:none}
+.cores button{flex:none;font:600 13px Poppins,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--linha);background:transparent;color:var(--tinta);cursor:pointer;display:flex;align-items:center;gap:6px}
+.cores button i{width:12px;height:12px;border-radius:50%;border:1px solid #fff5}
+.cores button[aria-pressed=true]{background:#ffffff1f;border-color:var(--azul)}
+.c .desc mark{background:#5fd4ff40;color:inherit;border-radius:3px}
 .dias button{flex:none;font:700 14px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--linha);background:var(--card);color:var(--tinta);cursor:pointer}
 .dias button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#00131d}
 main{padding:18px 0 40px}
@@ -74,7 +86,8 @@ main{padding:18px 0 40px}
     <div data-th="como2"><b>Conhece alguém?</b> Toque em <b>Conheço</b>, escreva o nome e o Instagram, se souber, e envie.</div>
   </div>
 </div></div>
-<nav class="filtro"><div class="w dias" id="dias" role="group" aria-label="Filtrar por dia" data-ta="aria-label:filtrar"></div></nav>
+<nav class="filtro"><div class="w busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr" data-t="b_rotulo">Procurar pela roupa, prancha ou código</span><input id="busca" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: prancha branca, roupa preta" data-ta="placeholder:b_ph"><button class="limpa" id="limpa" type="button" hidden aria-label="Limpar" data-ta="aria-label:limpar">×</button></label></div>
+<div class="w cores" id="cores" role="group" aria-label="Cores" data-ta="aria-label:cores_r"></div><div class="w dias" id="dias" role="group" aria-label="Filtrar por dia" data-ta="aria-label:filtrar"></div></nav>
 <main class="w">
   <p class="conta" id="conta" data-t="carregando">Carregando as fotos…</p>
   <div class="grade" id="grade"></div>
@@ -97,6 +110,9 @@ pt:{titulo:"Quem é esse surfista? · DRONESAQUA",pular:"Pular para as fotos",vo
 lead:"Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou.",
 como1:"<b>É você?</b> Toque em <b>Sou eu</b> e me chame no WhatsApp. A mensagem já vai com o código da foto.",
 como2:"<b>Conhece alguém?</b> Toque em <b>Conheço</b>, escreva o nome e o Instagram, se souber, e envie.",
+b_rotulo:"Procurar pela roupa, prancha ou código",b_ph:"Ex.: prancha branca, roupa preta",limpar:"Limpar",cores_r:"Cores",
+nomes_cor:{preta:"preta",branca:"branca",rosa:"rosa",verde:"verde",azul:"azul",amarela:"amarela",vermelha:"vermelha",laranja:"laranja",longboard:"longboard",lycra:"lycra"},
+vazio_b:"Ninguém com essa descrição. Tente outra cor ou tire o filtro do dia.",
 filtrar:"Filtrar por dia",carregando:"Carregando as fotos…",erro:"Não consegui carregar as fotos. Tente abrir de novo.",
 todos:"Todos os dias",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],e:" e ",
 conta:(n,dia)=>`${n} surfista${n>1?"s":""} sem nome${dia?" em "+dia:""}`,vazio:"Nenhuma foto nesse dia.",
@@ -110,6 +126,9 @@ en:{titulo:"Who is this surfer? · DRONESAQUA",pular:"Skip to the photos",voltar
 lead:"These are surfers I filmed with the drone in the last 30 days whose names I don't know yet. Look for the day you surfed.",
 como1:"<b>Is it you?</b> Tap <b>It's me</b> and message me on WhatsApp. The message already includes the photo code.",
 como2:"<b>Know someone?</b> Tap <b>I know them</b>, type their name and Instagram if you know it, and send.",
+b_rotulo:"Search by wetsuit, board or code",b_ph:"E.g.: white board, black wetsuit",limpar:"Clear",cores_r:"Colours",
+nomes_cor:{preta:"black",branca:"white",rosa:"pink",verde:"green",azul:"blue",amarela:"yellow",vermelha:"red",laranja:"orange",longboard:"longboard",lycra:"rash vest"},
+vazio_b:"No one matches that description. Try another colour or clear the day filter.",
 filtrar:"Filter by day",carregando:"Loading photos…",erro:"Couldn't load the photos. Please try again.",
 todos:"All days",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],e:" and ",
 conta:(n,dia)=>`${n} unnamed surfer${n>1?"s":""}${dia?" on "+dia:""}`,vazio:"No photos on this day.",
@@ -130,7 +149,7 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const dm=iso=>{const[a,m,d]=iso.slice(0,10).split("-");return d+"/"+m};
 const dsem=iso=>{const[a,m,d]=iso.split("-").map(Number);return t("sem")[new Date(a,m-1,d).getDay()]};
 const praia=l=>l.map(x=>x.replace(/-/g," ").replace(/^./,c=>c.toUpperCase())).join(", ");
-let D=null,st={dia:"",abertos:{},nome:{},insta:{}};
+let D=null,st={dia:"",q:"",abertos:{},nome:{},insta:{}};
 
 function zap(texto){return "https://wa.me/"+D.whats+"?text="+encodeURIComponent(texto)}
 function onde(p){return praia(p.locais)+", "+p.dias.map(dm).join(t("e"))}
@@ -170,7 +189,7 @@ function card(p){
   return `<article class="c" data-id="${id}">
   <div class="fotos"><div class="trilho">${p.fotos.map((f,i)=>`<img src="${esc(f)}" alt="${esc(t("foto")(p.id,i+1,n))}" loading="lazy" width="400" height="400">`).join("")}</div>
   <span class="cod">${id}</span>${n>1?`<span class="nfot">${esc(t("nfotos")(n))}</span><button class="seta e" data-s="-1" aria-label="${esc(t("ant"))}">‹</button><button class="seta d" data-s="1" aria-label="${esc(t("prox"))}">›</button>`:""}</div>
-  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${esc(p.dias.map(d=>dsem(d)+" "+dm(d)).join(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${esc(p.desc)}</div>`:""}</div>
+  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${esc(p.dias.map(d=>dsem(d)+" "+dm(d)).join(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
   <div class="acoes"><a class="eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
   <button class="conh" aria-expanded="${ab}" aria-controls="q-${id}">${esc(t("conheco"))}</button></div>
   <div class="quem${ab?" on":""}" id="q-${id}">
@@ -187,10 +206,23 @@ function atualizaEnv(el){
   const h=linkConheco(p);
   if(h){a.href=h;a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}
 }
+/* busca pela descrição: sem acento, sem diferença entre preta/preto, aceita palavras em inglês */
+const sa=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const EN={black:"pret",white:"branc",pink:"rosa",green:"verde",blue:"azul",yellow:"amarel",red:"vermelh",orange:"laranj",grey:"cinz",gray:"cinz",dark:"escur",light:"clar",board:"prancha",wetsuit:"roupa",suit:"roupa",hair:"cabelo",long:"long",short:"curt",bald:"careca",beard:"barba",woman:"mulher",girl:"mulher",shirt:"camis",cap:"bone",rash:"lycra",vest:"lycra",purple:"roxa",brown:"marrom",beige:"bege",cream:"creme"};
+const raiz=w=>{w=EN[w]||w;return w.length>4?w.replace(/(as|os|a|o|es|s)$/,""):w};
+const termos=()=>sa(st.q).split(/[\s,]+/).filter(Boolean).map(raiz);
+const casa=p=>{const T=termos();if(!T.length)return true;const h=sa(p.desc+" "+p.id).split(/[\s,]+/);return T.every(w=>h.some(x=>x.startsWith(w)||sa(p.id).includes(w)))};
+const marca=d=>{const T=termos();if(!T.length)return esc(d);return d.split(/(\s+|,)/).map(x=>{const y=sa(x);return y&&T.some(w=>y.startsWith(w))?`<mark>${esc(x)}</mark>`:esc(x)}).join("")};
+const CORES=[["preta","#111"],["branca","#f4f4f4"],["rosa","#f39bc4"],["verde","#3cb371"],["azul","#2f7fe0"],["amarela","#f2c94c"],["vermelha","#e04848"],["laranja","#f2994a"],["longboard",""],["lycra",""]];
+function cores(){
+  const tem=w=>D.pessoas.some(p=>sa(p.desc).includes(raiz(w)));
+  $("cores").innerHTML=CORES.filter(([w])=>tem(w)).map(([w,c])=>`<button data-w="${w}" aria-pressed="${termos().includes(raiz(w))}">${c?`<i style="background:${c}"></i>`:""}${esc(t("nomes_cor")[w])}</button>`).join("");
+}
 function desenha(){
-  const L=D.pessoas.filter(p=>!st.dia||p.dias.includes(st.dia));
+  const L=D.pessoas.filter(p=>(!st.dia||p.dias.includes(st.dia))&&casa(p));
+  $("limpa").hidden=!st.q;cores();
   $("conta").textContent=L.length?t("conta")(L.length,st.dia?dsem(st.dia)+" "+dm(st.dia):""):"";
-  $("grade").innerHTML=L.length?L.map(card).join(""):`<p class="vazio">${esc(t("vazio"))}</p>`;
+  $("grade").innerHTML=L.length?L.map(card).join(""):`<p class="vazio">${esc(t(st.q?"vazio_b":"vazio"))}</p>`;
   document.querySelectorAll(".c").forEach(atualizaEnv);
   document.querySelectorAll("#dias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.dia));
 }
@@ -203,6 +235,12 @@ function inicia(){
   $("zapTopo").href=zap(t("z_topo"));
   desenha();
 }
+let tq;$("busca").addEventListener("input",e=>{clearTimeout(tq);tq=setTimeout(()=>{st.q=e.target.value;desenha()},150)});
+$("busca").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("limpa").onclick=()=>{st.q="";$("busca").value="";desenha();$("busca").focus()};
+$("cores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const w=b.dataset.w,r=raiz(w);
+  let ws=sa(st.q).split(/[\s,]+/).filter(Boolean);ws=ws.some(x=>raiz(x)===r)?ws.filter(x=>raiz(x)!==r):[...ws,w];
+  st.q=ws.join(" ");$("busca").value=st.q;desenha()});
 $("dias").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.dia=b.dataset.d;desenha();window.scrollTo({top:$("dias").closest(".filtro").offsetTop-68})});
 $("grade").addEventListener("click",e=>{
   const s=e.target.closest(".seta");
