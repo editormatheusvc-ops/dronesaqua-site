@@ -1,8 +1,8 @@
 /* DRONESAQUA — base comum às páginas */
-@font-face{font-family:"Bebas Neue";src:url(/fontes/BebasNeue-Regular.woff) format("woff");font-display:swap}
-@font-face{font-family:Poppins;font-weight:400;src:url(/fontes/Poppins-Regular.woff) format("woff");font-display:swap}
-@font-face{font-family:Poppins;font-weight:700;src:url(/fontes/Poppins-Bold.woff) format("woff");font-display:swap}
-@font-face{font-family:Poppins;font-weight:800;src:url(/fontes/Poppins-ExtraBold.woff) format("woff");font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(fontes/BebasNeue-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Poppins;font-weight:400;src:url(fontes/Poppins-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Poppins;font-weight:700;src:url(fontes/Poppins-Bold.woff) format("woff");font-display:swap}
+@font-face{font-family:Poppins;font-weight:800;src:url(fontes/Poppins-ExtraBold.woff) format("woff");font-display:swap}
 :root{color-scheme:dark;
   --fundo:#041a26;--fundo2:#072536;--card:#0a3045;--card2:#0e3b54;--linha:#18506b;
   --tinta:#eaf5fa;--sub:#a3c3d1;--azul:#35b0f5;--azul2:#1683c9;--espuma:#dff3fb;--zap:#1fa855;--zap2:#178a45;
