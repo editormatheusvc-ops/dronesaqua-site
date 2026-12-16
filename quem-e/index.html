@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quem é esse surfista? · DRONESAQUA</title>
+<meta name="description" content="Surfistas filmados com drone em Saquarema nos últimos 30 dias que ainda não têm nome. Se for você, toque em Sou eu e fale no WhatsApp.">
+<meta name="theme-color" content="#041a26">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quem é esse surfista? · DRONESAQUA">
+<meta property="og:description" content="Você surfou em Saquarema e foi filmado pelo drone? Procure sua foto pelo dia.">
+<meta property="og:image" content="/compartilhar.jpg">
+<link rel="stylesheet" href="/estilo.css">
+<style>
+.cabeca{padding:34px 0 26px;background:radial-gradient(800px 400px at 90% 0%,#0f4a6a 0%,transparent 65%),var(--fundo)}
+.cabeca h1{font:400 clamp(48px,9vw,84px)/.92 "Bebas Neue",Impact,sans-serif;margin:0 0 12px}
+.cabeca .lead{color:#cfe5ee}
+.como{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.como div{flex:1 1 260px;background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:12px 16px;font-size:15px;color:#d8ebf2}
+.como b{color:var(--azul)}
+.filtro{position:sticky;top:68px;z-index:5;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+.dias button{flex:none;font:700 14px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--linha);background:var(--card);color:var(--tinta);cursor:pointer}
+.dias button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#00131d}
+main{padding:18px 0 40px}
+.conta{color:var(--sub);font-size:14px;margin:0 0 12px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.fotos{position:relative}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#02121b}
+.trilho img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
+.cod{position:absolute;top:10px;left:10px;background:var(--azul);color:#00131d;font:800 13px Poppins,sans-serif;padding:3px 9px;border-radius:8px}
+.nfot{position:absolute;bottom:10px;right:10px;background:#000a;color:#fff;font-size:13px;padding:2px 8px;border-radius:8px}
+.seta{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe0;color:var(--fundo);font:800 20px/1 Poppins,sans-serif;cursor:pointer}
+.seta.e{left:8px}.seta.d{right:8px}
+.info{padding:12px 16px 4px}
+.quando{font-weight:700}
+.desc{color:var(--sub);font-size:14px;margin-top:2px}
+.acoes{display:flex;gap:8px;padding:12px 16px 16px;margin-top:auto}
+.acoes>*{flex:1;min-height:46px;border-radius:12px;font:700 15px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.eu{background:var(--zap);color:#fff;border:0}
+.conh{background:transparent;color:var(--tinta);border:2px solid var(--linha)}
+.conh[aria-expanded=true]{background:var(--card2);border-color:var(--azul)}
+.quem{display:none;padding:0 16px 16px;gap:8px;flex-direction:column}
+.quem.on{display:flex}
+.quem label{font-size:13px;color:var(--sub)}
+.quem input{font:16px Poppins,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--linha);background:var(--fundo);color:var(--tinta);width:100%}
+.env{min-height:46px;border-radius:12px;background:var(--azul);color:#00131d;font:800 15px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.env{border:0;cursor:pointer;width:100%}
+.env[aria-disabled=true],.env:disabled{opacity:.45;pointer-events:none}
+.ok{margin:0;font-weight:700;font-size:15px}.ok:empty{display:none}.ok.bom{color:#5fe08f}.ok.erro{color:#ffd27a}.ok a{color:var(--azul)}
+.obs{font-size:13px;color:var(--sub);margin:0}
+.vazio{padding:40px 0;color:var(--sub)}
+.voltar{display:inline-flex;align-items:center;gap:6px;color:var(--sub);text-decoration:none;font-weight:700;font-size:14px;margin-bottom:16px}
+.voltar:hover{color:var(--tinta)}
+</style>
+</head>
+<body>
+<a class="pular" href="#grade" data-t="pular">Pular para as fotos</a>
+<header class="topo"><div class="w">
+  <a class="marca" href="/" aria-label="DRONESAQUA — início"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" width="52" height="46" alt="DRONESAQUA" style="width:auto"></a>
+  <div class="lingua" role="group" aria-label="Idioma / Language"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  <a class="bt zap" id="zapTopo" target="_blank" rel="noopener" href="/#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
+</div></header>
+
+<div class="cabeca"><div class="w">
+  <a class="voltar" href="/" data-t="voltar">‹ Início</a>
+  <h1 data-t="h1">Quem é esse surfista?</h1>
+  <p class="lead" data-t="lead">Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou.</p>
+  <div class="como">
+    <div data-th="como1"><b>É você?</b> Toque em <b>Sou eu</b> e me chame no WhatsApp. A mensagem já vai com o código da foto.</div>
+    <div data-th="como2"><b>Conhece alguém?</b> Toque em <b>Conheço</b>, escreva o nome e o Instagram, se souber, e envie.</div>
+  </div>
+</div></div>
+<nav class="filtro"><div class="w dias" id="dias" role="group" aria-label="Filtrar por dia" data-ta="aria-label:filtrar"></div></nav>
+<main class="w">
+  <p class="conta" id="conta" data-t="carregando">Carregando as fotos…</p>
+  <div class="grade" id="grade"></div>
+</main>
+<footer class="rodape"><div class="w">
+  <img src="/logo.png" width="72" height="64" alt="" style="width:auto">
+  <div>
+    <p><b data-t="tirar_t">Quer tirar sua foto daqui?</b> <span data-t="tirar">Me chame no WhatsApp que eu removo.</span> <a id="zapRodape" href="#" target="_blank" rel="noopener">+39 327 967 2976</a></p>
+    <p data-t="rod">Fotos tiradas por drone em praia pública, só para os surfistas se reconhecerem.</p>
+  </div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></symbol>
+</svg>
+
+<script>
+window.TXT={
+pt:{titulo:"Quem é esse surfista? · DRONESAQUA",pular:"Pular para as fotos",voltar:"‹ Início",h1:"Quem é esse surfista?",
+lead:"Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou.",
+como1:"<b>É você?</b> Toque em <b>Sou eu</b> e me chame no WhatsApp. A mensagem já vai com o código da foto.",
+como2:"<b>Conhece alguém?</b> Toque em <b>Conheço</b>, escreva o nome e o Instagram, se souber, e envie.",
+filtrar:"Filtrar por dia",carregando:"Carregando as fotos…",erro:"Não consegui carregar as fotos. Tente abrir de novo.",
+todos:"Todos os dias",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],e:" e ",
+conta:(n,dia)=>`${n} surfista${n>1?"s":""} sem nome${dia?" em "+dia:""}`,vazio:"Nenhuma foto nesse dia.",
+foto:(id,i,n)=>`Surfista ${id}, foto ${i} de ${n}`,nfotos:n=>n+" fotos",ant:"Foto anterior",prox:"Próxima foto",
+eu:"Sou eu",conheco:"Conheço",quem:"Quem é?",nome:"Nome ou apelido",insta:"Instagram, se souber",enviar:"Enviar",
+obs_form:"Vai direto para mim, sem abrir outra página.",enviando:"Enviando…",obrigado:"Obrigado! Recebi.",falhou:"Não consegui enviar daqui.",abrir_form:"Abrir o formulário já preenchido",obs_zap:"Abre o WhatsApp com a mensagem pronta.",
+z_eu:(id,o)=>`Oi! Me achei no site: sou eu na foto ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Oi! A foto ${id} (${o}) é ${n}${ig?" ("+ig+")":""}.`,
+z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar minha foto do site.",
+tirar_t:"Quer tirar sua foto daqui?",tirar:"Me chame no WhatsApp que eu removo.",rod:"Fotos tiradas por drone em praia pública, só para os surfistas se reconhecerem."},
+en:{titulo:"Who is this surfer? · DRONESAQUA",pular:"Skip to the photos",voltar:"‹ Home",h1:"Who is this surfer?",
+lead:"These are surfers I filmed with the drone in the last 30 days whose names I don't know yet. Look for the day you surfed.",
+como1:"<b>Is it you?</b> Tap <b>It's me</b> and message me on WhatsApp. The message already includes the photo code.",
+como2:"<b>Know someone?</b> Tap <b>I know them</b>, type their name and Instagram if you know it, and send.",
+filtrar:"Filter by day",carregando:"Loading photos…",erro:"Couldn't load the photos. Please try again.",
+todos:"All days",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],e:" and ",
+conta:(n,dia)=>`${n} unnamed surfer${n>1?"s":""}${dia?" on "+dia:""}`,vazio:"No photos on this day.",
+foto:(id,i,n)=>`Surfer ${id}, photo ${i} of ${n}`,nfotos:n=>n+" photos",ant:"Previous photo",prox:"Next photo",
+eu:"It's me",conheco:"I know them",quem:"Who is it?",nome:"Name or nickname",insta:"Instagram, if you know it",enviar:"Send",
+obs_form:"Goes straight to me, nothing else opens.",enviando:"Sending…",obrigado:"Thanks! Got it.",falhou:"Couldn't send from here.",abrir_form:"Open the pre-filled form",obs_zap:"Opens WhatsApp with the message ready.",
+z_eu:(id,o)=>`Hi! I found myself on your site: I'm photo ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Hi! Photo ${id} (${o}) is ${n}${ig?" ("+ig+")":""}.`,
+z_topo:"Hi! I found you through the DRONESAQUA website.",z_tirar:"Hi! I'd like my photo removed from the site.",
+tirar_t:"Want your photo taken down?",tirar:"Message me on WhatsApp and I'll remove it.",rod:"Photos taken by drone at a public beach, only so surfers can recognise themselves."}
+};
+</script>
+<script src="/idioma.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const t=k=>IDIOMA.t(k);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const dm=iso=>{const[a,m,d]=iso.slice(0,10).split("-");return d+"/"+m};
+const dsem=iso=>{const[a,m,d]=iso.split("-").map(Number);return t("sem")[new Date(a,m-1,d).getDay()]};
+const praia=l=>l.map(x=>x.replace(/-/g," ").replace(/^./,c=>c.toUpperCase())).join(", ");
+let D=null,st={dia:"",abertos:{},nome:{},insta:{}};
+
+function zap(texto){return "https://wa.me/"+D.whats+"?text="+encodeURIComponent(texto)}
+function onde(p){return praia(p.locais)+", "+p.dias.map(dm).join(t("e"))}
+const temForm=()=>{const f=D.form||{};return !!(f.url&&f.campo_foto&&f.campo_nome)};
+function campos(p){
+  const nome=(st.nome[p.id]||"").trim(),ig=(st.insta[p.id]||"").trim(),f=D.form,q=new URLSearchParams();
+  q.set("entry."+f.campo_foto,p.id);q.set("entry."+f.campo_nome,nome);
+  if(f.campo_insta&&ig)q.set("entry."+f.campo_insta,ig);
+  if(f.campo_dia)q.set("entry."+f.campo_dia,onde(p));
+  return q;
+}
+function linkConheco(p){
+  const nome=(st.nome[p.id]||"").trim(),ig=(st.insta[p.id]||"").trim();
+  if(!nome)return "";
+  if(temForm()){const q=campos(p);q.set("usp","pp_url");return D.form.url.split("?")[0]+"?"+q.toString()}
+  return zap(t("z_conh")(p.id,onde(p),nome,ig));
+}
+/* site próprio: envia direto para o Formulário Google, em segundo plano (no-cors: não dá para ler a resposta) */
+const enviando={};
+function envia(c){
+  const id=c.dataset.id,p=D.pessoas.find(x=>x.id===id),b=c.querySelector(".env"),ok=c.querySelector(".ok");
+  if(enviando[id]||!(st.nome[id]||"").trim())return;
+  enviando[id]=true;b.disabled=true;b.textContent=t("enviando");ok.className="ok";ok.textContent="";
+  const destino=D.form.url.split("?")[0].replace(/\/viewform$/,"/formResponse");
+  fetch(destino,{method:"POST",mode:"no-cors",body:campos(p)})
+    .then(()=>{
+      st.nome[id]="";st.insta[id]="";c.querySelectorAll(".quem input").forEach(i=>i.value="");
+      ok.className="ok bom";ok.textContent=t("obrigado");
+    })
+    .catch(()=>{
+      ok.className="ok erro";ok.innerHTML=`${esc(t("falhou"))} <a href="${esc(linkConheco(p))}" target="_blank" rel="noopener">${esc(t("abrir_form"))}</a>`;
+    })
+    .finally(()=>{enviando[id]=false;b.textContent=t("enviar");atualizaEnv(c)});
+}
+function card(p){
+  const n=p.fotos.length,ab=!!st.abertos[p.id],id=esc(p.id);
+  return `<article class="c" data-id="${id}">
+  <div class="fotos"><div class="trilho">${p.fotos.map((f,i)=>`<img src="${esc(f)}" alt="${esc(t("foto")(p.id,i+1,n))}" loading="lazy" width="400" height="400">`).join("")}</div>
+  <span class="cod">${id}</span>${n>1?`<span class="nfot">${esc(t("nfotos")(n))}</span><button class="seta e" data-s="-1" aria-label="${esc(t("ant"))}">‹</button><button class="seta d" data-s="1" aria-label="${esc(t("prox"))}">›</button>`:""}</div>
+  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${esc(p.dias.map(d=>dsem(d)+" "+dm(d)).join(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${esc(p.desc)}</div>`:""}</div>
+  <div class="acoes"><a class="eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
+  <button class="conh" aria-expanded="${ab}" aria-controls="q-${id}">${esc(t("conheco"))}</button></div>
+  <div class="quem${ab?" on":""}" id="q-${id}">
+   <label for="n-${id}">${esc(t("quem"))}</label><input id="n-${id}" data-k="nome" placeholder="${esc(t("nome"))}" autocomplete="off" value="${esc(st.nome[p.id]||"")}">
+   <label for="i-${id}">${esc(t("insta"))}</label><input id="i-${id}" data-k="insta" placeholder="@" autocomplete="off" value="${esc(st.insta[p.id]||"")}">
+   ${temForm()?`<button type="button" class="env" disabled>${esc(t("enviar"))}</button>`:`<a class="env" target="_blank" rel="noopener" aria-disabled="true">${esc(t("enviar"))}</a>`}
+   <p class="ok" role="status" aria-live="polite"></p>
+   <p class="obs">${esc(t(temForm()?"obs_form":"obs_zap"))}</p>
+  </div></article>`;
+}
+function atualizaEnv(el){
+  const p=D.pessoas.find(x=>x.id===el.dataset.id),a=el.querySelector(".env");
+  if(a.tagName==="BUTTON"){a.disabled=!!enviando[p.id]||!(st.nome[p.id]||"").trim();return}
+  const h=linkConheco(p);
+  if(h){a.href=h;a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}
+}
+function desenha(){
+  const L=D.pessoas.filter(p=>!st.dia||p.dias.includes(st.dia));
+  $("conta").textContent=L.length?t("conta")(L.length,st.dia?dsem(st.dia)+" "+dm(st.dia):""):"";
+  $("grade").innerHTML=L.length?L.map(card).join(""):`<p class="vazio">${esc(t("vazio"))}</p>`;
+  document.querySelectorAll(".c").forEach(atualizaEnv);
+  document.querySelectorAll("#dias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.dia));
+}
+function inicia(){
+  const cont={};D.pessoas.forEach(p=>p.dias.forEach(d=>cont[d]=(cont[d]||0)+1));
+  const dias=Object.keys(cont).sort().reverse();
+  $("dias").innerHTML=`<button data-d="">${esc(t("todos"))}</button>`+dias.map(d=>`<button data-d="${esc(d)}">${esc(dsem(d).slice(0,3)+" "+dm(d))} · ${cont[d]}</button>`).join("");
+  $("zapRodape").href=zap(t("z_tirar"));
+  $("zapRodape").textContent="+"+D.whats.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/,"$1 $2 $3 $4");
+  $("zapTopo").href=zap(t("z_topo"));
+  desenha();
+}
+$("dias").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.dia=b.dataset.d;desenha();window.scrollTo({top:$("dias").closest(".filtro").offsetTop-68})});
+$("grade").addEventListener("click",e=>{
+  const s=e.target.closest(".seta");
+  if(s){const tr=s.closest(".fotos").querySelector(".trilho");tr.scrollBy({left:tr.clientWidth*s.dataset.s,behavior:"smooth"});return}
+  const env=e.target.closest("button.env");
+  if(env){envia(env.closest(".c"));return}
+  const b=e.target.closest(".conh");
+  if(b){const c=b.closest(".c"),id=c.dataset.id,on=!st.abertos[id];st.abertos[id]=on;b.setAttribute("aria-expanded",on);c.querySelector(".quem").classList.toggle("on",on);if(on)c.querySelector("input").focus()}
+});
+$("grade").addEventListener("input",e=>{const i=e.target.closest("input");if(!i)return;const c=i.closest(".c");st[i.dataset.k][c.dataset.id]=i.value;const ok=c.querySelector(".ok");if(ok){ok.className="ok";ok.textContent=""}atualizaEnv(c)});
+$("grade").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest(".quem input")){const c=e.target.closest(".c"),b=c.querySelector("button.env");if(b){e.preventDefault();envia(c)}}});
+document.addEventListener("idioma",()=>{if(D)inicia()});
+fetch("pessoas.json").then(r=>r.json()).then(j=>{D=j;inicia()}).catch(()=>{$("conta").textContent=t("erro")});
+}
+</script>
+</body>
+</html>

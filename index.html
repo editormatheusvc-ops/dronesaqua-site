@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DRONESAQUA · Filmagem de surf com drone em Saquarema</title>
+<meta name="description" content="Filmagem de surf com drone no Point de Itaúna, em Saquarema (RJ). Você surfa, eu filmo do alto e você recebe o vídeo da sua onda pronto para o Instagram.">
+<meta name="theme-color" content="#041a26">
+<link rel="canonical" href="https://dronesaqua.com.br/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DRONESAQUA">
+<meta property="og:title" content="DRONESAQUA · Sua onda vista do céu">
+<meta property="og:description" content="Filmagem de surf com drone em Saquarema. Ache a sua onda e fale comigo no WhatsApp.">
+<meta property="og:image" content="https://dronesaqua.com.br/compartilhar.jpg">
+<meta property="og:url" content="https://dronesaqua.com.br/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/BebasNeue-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
+<style>
+/* abertura */
+.abre{position:relative;overflow:hidden;padding:44px 0 64px;background:
+  radial-gradient(900px 500px at 85% 10%,#0f4a6a 0%,transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,#06344b 0%,transparent 60%),var(--fundo)}
+.abre .w{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.abre h1{font:400 clamp(64px,10.5vw,128px)/.88 "Bebas Neue",Impact,sans-serif;margin:0 0 18px;letter-spacing:.005em}
+.abre h1 em{font-style:normal;color:var(--azul)}
+.abre .lead{font-size:clamp(17px,1.6vw,19px);color:#cfe5ee}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.local{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--espuma);background:#ffffff10;border:1px solid #ffffff1c;border-radius:30px;padding:6px 14px 6px 10px;margin-bottom:22px}
+.local svg{width:18px;height:18px;color:var(--azul)}
+.tela{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:34px;padding:8px;background:linear-gradient(160deg,#1d5a78,#0a2c40);box-shadow:0 30px 80px #0009,0 0 0 1px #ffffff14 inset}
+.tela video,.tela img{width:100%;height:100%;object-fit:cover;border-radius:27px;background:#02121b}
+.tela .selo{position:absolute;left:22px;bottom:22px;background:#041a26cc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;line-height:1.3}
+.tela .selo small{display:block;font-weight:400;color:var(--sub)}
+.pausa{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:0;background:#041a26aa;color:#fff;cursor:pointer;display:grid;place-items:center}
+.pausa svg{width:18px;height:18px}
+@media(max-width:860px){
+  .abre{padding:28px 0 48px}
+  .abre .w{grid-template-columns:1fr;gap:32px}
+  .tela{width:min(78vw,320px)}
+  .ctas .bt{flex:1 1 220px}
+}
+
+section{padding:76px 0}
+.cab{margin-bottom:34px}
+
+/* como funciona */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.passo{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:24px 22px 22px;position:relative}
+.passo::before{counter-increment:p;content:counter(p);font:400 64px/1 "Bebas Neue",sans-serif;color:var(--azul);display:block;margin-bottom:6px}
+.passo h3{margin:0 0 6px;font-size:20px;line-height:1.25}
+.passo p{margin:0;color:var(--sub)}
+.nota{margin-top:20px;color:var(--sub);font-size:15px}
+.nota a{color:var(--azul);font-weight:700}
+@media(max-width:860px){.passos{grid-template-columns:1fr}}
+
+/* ondas */
+#ondas{background:var(--fundo2)}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
+.onda{flex:0 0 min(66vw,262px);scroll-snap-align:start;margin:0}
+.quadro{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#02121b;border:1px solid var(--linha)}
+.quadro video,.quadro img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;border:0;background:linear-gradient(180deg,transparent 55%,#000a);cursor:pointer;display:grid;place-items:center;color:#fff}
+.play span{width:68px;height:68px;border-radius:50%;background:#ffffffe8;color:var(--fundo);display:grid;place-items:center;box-shadow:0 8px 30px #0007;transition:transform .15s}
+.play:hover span{transform:scale(1.07)}
+.play svg{width:28px;height:28px;margin-left:4px}
+.onda figcaption{margin-top:10px;font-weight:700;font-size:15px}
+.onda figcaption small{display:block;color:var(--sub);font-weight:400;font-size:13px}
+.navs{display:flex;gap:8px;margin-left:auto}
+.navs button{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:var(--card);color:var(--tinta);font:700 20px/1 Poppins,sans-serif;cursor:pointer}
+.cab.flex{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+
+/* quem é */
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:linear-gradient(135deg,#0d3d57,#072536);border:1px solid var(--linha);border-radius:28px;padding:40px}
+.rostos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rostos img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%;background:#02121b}
+.rostos a{position:relative;display:block}
+.rostos .cod{position:absolute;left:6px;top:6px;background:var(--azul);color:#00131d;font:800 11px Poppins,sans-serif;padding:1px 6px;border-radius:6px}
+.quem .conta{font:400 clamp(44px,6vw,64px)/1 "Bebas Neue",sans-serif;color:var(--azul);margin:0 0 8px}
+@media(max-width:860px){.quem{grid-template-columns:1fr;padding:26px 20px;border-radius:22px}.rostos{grid-template-columns:repeat(4,1fr)}}
+
+/* onde comprar / contato */
+.compra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.op{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.op h3{margin:0;font-size:21px}
+.op p{margin:0 0 8px;color:var(--sub)}
+.op .bt{margin-top:auto;align-self:flex-start}
+#contato{text-align:center;background:radial-gradient(800px 380px at 50% 0%,#0f4a6a 0%,transparent 70%),var(--fundo)}
+#contato .lead{margin:0 auto 28px}
+#contato .ctas{justify-content:center}
+.numero{margin-top:18px;color:var(--sub);font-size:15px}
+.numero a{color:var(--tinta);font-weight:700;text-decoration:none}
+@media(max-width:860px){section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){.play span{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DRONESAQUA","description":"Filmagem de surf com drone em Saquarema (RJ)","url":"https://dronesaqua.com.br/","image":"https://dronesaqua.com.br/compartilhar.jpg","areaServed":"Saquarema, RJ, Brasil","sameAs":["https://www.instagram.com/dronesaqua/"]}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
+
+<header class="topo"><div class="w">
+  <a class="marca" href="/" aria-label="DRONESAQUA — início"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" width="52" height="46" alt="DRONESAQUA" style="width:auto"></a>
+  <nav class="menu" aria-label="Seções" data-ta="aria-label:menu">
+    <a href="#como" data-t="m_como">Como funciona</a>
+    <a href="#ondas" data-t="m_ondas">Ondas</a>
+    <a href="/quem-e/" data-t="m_quem">Quem é?</a>
+    <a href="#contato" data-t="m_contato">Contato</a>
+  </nav>
+  <div class="lingua" role="group" aria-label="Idioma / Language"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  <a class="bt zap js-zap" data-msg="z_topo" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
+</div></header>
+
+<main id="conteudo">
+<section class="abre" aria-labelledby="t-abre"><div class="w">
+  <div>
+    <div class="local"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="local">Point de Itaúna · Saquarema, RJ</span></div>
+    <h1 id="t-abre" data-th="h1">Sua onda<br><em>vista do céu</em></h1>
+    <p class="lead" data-t="lead">Filmo surfistas com drone no Point de Itaúna. Você surfa, eu filmo do alto e você recebe o vídeo da sua onda, pronto para postar.</p>
+    <div class="ctas">
+      <a class="bt zap js-zap" data-msg="z_abre" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span data-t="b_zap">Quero meu vídeo</span></a>
+      <a class="bt linha" href="/quem-e/" data-t="b_quem">Fui filmado? Me procurar</a>
+    </div>
+  </div>
+  <div class="tela">
+    <video id="abertura" muted loop playsinline preload="metadata" aria-label="Surfistas filmados de drone no Point de Itaúna" data-ta="aria-label:a_video"></video>
+    <button class="pausa" id="pausa" aria-label="Pausar vídeo" data-ta="aria-label:pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ic-pausa" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+    <div class="selo">Point Itaúna<small data-t="selo">filmado com drone</small></div>
+  </div>
+</div></section>
+
+<section id="como" aria-labelledby="t-como"><div class="w">
+  <div class="cab"><p class="sobre" data-t="como_k">Como funciona</p><h2 id="t-como" data-t="como_t">Você surfa. Eu filmo.</h2></div>
+  <div class="passos">
+    <div class="passo"><h3 data-t="p1_t">Você cai na água</h3><p data-t="p1">Nos dias de voo eu filmo quem está surfando no pico. Não precisa marcar nada antes.</p></div>
+    <div class="passo"><h3 data-t="p2_t">O drone acompanha a onda</h3><p data-t="p2">Lá de cima dá para ver a onda inteira: a remada, o drop e cada manobra até o fim.</p></div>
+    <div class="passo"><h3 data-t="p3_t">Você recebe a sua onda</h3><p data-th="p3">Me chame no WhatsApp ou se encontre em <a href="/quem-e/">Quem é esse surfista?</a> O vídeo sai na vertical, pronto para o Instagram.</p></div>
+  </div>
+  <p class="nota" data-th="nota">Os dias de voo e as melhores ondas saem no Instagram <a class="js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener">@dronesaqua</a>.</p>
+</div></section>
+
+<section id="ondas" aria-labelledby="t-ondas"><div class="w">
+  <div class="cab flex"><div><p class="sobre" data-t="ondas_k">Melhores momentos</p><h2 id="t-ondas" data-t="ondas_t">Ondas recentes</h2><p class="lead" data-t="ondas_l">Os resumos de alguns dias no Point. Toque para ver com som.</p></div>
+    <div class="navs"><button data-d="-1" aria-label="Voltar" data-ta="aria-label:ant">‹</button><button data-d="1" aria-label="Avançar" data-ta="aria-label:prox">›</button></div></div>
+  <div class="trilho" id="galeria"></div>
+</div></section>
+
+<section id="quem" aria-labelledby="t-quem"><div class="w">
+  <div class="quem">
+    <div>
+      <p class="sobre" data-t="quem_k">Você foi filmado?</p>
+      <h2 id="t-quem" data-t="quem_t">Quem é esse surfista?</h2>
+      <p class="conta" id="qtd" hidden></p>
+      <p class="lead" data-t="quem_l">Surfistas que eu filmei nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou: se for você, toque em Sou eu.</p>
+      <div class="ctas"><a class="bt azul" href="/quem-e/" data-t="quem_b">Ver as fotos</a></div>
+    </div>
+    <div class="rostos" id="rostos" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<section id="comprar" aria-labelledby="t-comprar"><div class="w">
+  <div class="cab"><p class="sobre" data-t="comp_k">Fotos e vídeos</p><h2 id="t-comprar" data-t="comp_t">Onde pegar o seu</h2></div>
+  <div class="compra">
+    <div class="op"><h3 data-t="op1_t">Direto comigo</h3><p data-t="op1">Me mande o dia e o horário em que você surfou (ou a foto do Quem é). Valores e entrega pelo WhatsApp.</p>
+      <a class="bt zap js-zap" data-msg="z_comp" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span data-t="op1_b">Chamar no WhatsApp</span></a></div>
+    <div class="op" id="op-sm" hidden><h3>Surfmappers</h3><p data-t="op2">As fotos e os vídeos das ondas também ficam no meu perfil do Surfmappers. Procure pela data e pela praia.</p>
+      <a class="bt linha" id="link-sm" target="_blank" rel="noopener" data-t="op2_b">Abrir o Surfmappers</a></div>
+  </div>
+</div></section>
+
+<section id="contato" aria-labelledby="t-contato"><div class="w">
+  <p class="sobre" data-t="cont_k">Contato</p>
+  <h2 id="t-contato" data-t="cont_t">Bora ver sua onda?</h2>
+  <p class="lead" data-t="cont_l">Dúvidas, pedidos e valores: fale comigo no WhatsApp ou no Instagram.</p>
+  <div class="ctas">
+    <a class="bt zap js-zap" data-msg="z_cont" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
+    <a class="bt linha js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-insta"/></svg><span>@dronesaqua</span></a>
+  </div>
+  <p class="numero"><a class="js-zap js-num" data-msg="z_cont" target="_blank" rel="noopener" href="#contato"></a></p>
+</div></section>
+</main>
+
+<footer class="rodape"><div class="w">
+  <img src="/logo.png" width="72" height="64" alt="" style="width:auto">
+  <div>
+    <p><b>DRONESAQUA</b> · <span data-t="rod1">filmagem de surf com drone · Saquarema, RJ</span></p>
+    <p data-th="rod2">Filmagens feitas em praia pública. Quer tirar uma foto ou um vídeo seu do site? <a class="js-zap" data-msg="z_tirar" href="#contato" target="_blank" rel="noopener">Me chame</a> que eu removo.</p>
+  </div>
+  <div class="redes">
+    <a class="js-zap" data-msg="z_cont" href="#contato" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg></a>
+    <a class="js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-insta"/></svg></a>
+  </div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<script>
+window.TXT={
+pt:{titulo:"DRONESAQUA · Filmagem de surf com drone em Saquarema",pular:"Pular para o conteúdo",menu:"Seções",
+m_como:"Como funciona",m_ondas:"Ondas",m_quem:"Quem é?",m_contato:"Contato",
+local:"Point de Itaúna · Saquarema, RJ",h1:"Sua onda<br><em>vista do céu</em>",
+lead:"Filmo surfistas com drone no Point de Itaúna. Você surfa, eu filmo do alto e você recebe o vídeo da sua onda, pronto para postar.",
+b_zap:"Quero meu vídeo",b_quem:"Fui filmado? Me procurar",a_video:"Surfistas filmados de drone no Point de Itaúna",pausar:"Pausar vídeo",tocar:"Tocar vídeo",selo:"filmado com drone",
+como_k:"Como funciona",como_t:"Você surfa. Eu filmo.",
+p1_t:"Você cai na água",p1:"Nos dias de voo eu filmo quem está surfando no pico. Não precisa marcar nada antes.",
+p2_t:"O drone acompanha a onda",p2:"Lá de cima dá para ver a onda inteira: a remada, o drop e cada manobra até o fim.",
+p3_t:"Você recebe a sua onda",p3:'Me chame no WhatsApp ou se encontre em <a href="/quem-e/">Quem é esse surfista?</a> O vídeo sai na vertical, pronto para o Instagram.',
+nota:'Os dias de voo e as melhores ondas saem no Instagram <a class="js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener">@dronesaqua</a>.',
+ondas_k:"Melhores momentos",ondas_t:"Ondas recentes",ondas_l:"Os resumos de alguns dias no Point. Toque para ver com som.",ant:"Voltar",prox:"Avançar",
+assistir:"Assistir ao resumo de",resumo:"Resumo do dia",
+quem_k:"Você foi filmado?",quem_t:"Quem é esse surfista?",quem_l:"Surfistas que eu filmei nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou: se for você, toque em Sou eu.",quem_b:"Ver as fotos",qtd:n=>n+" sem nome",
+comp_k:"Fotos e vídeos",comp_t:"Onde pegar o seu",op1_t:"Direto comigo",op1:"Me mande o dia e o horário em que você surfou (ou a foto do Quem é). Valores e entrega pelo WhatsApp.",op1_b:"Chamar no WhatsApp",
+op2:"As fotos e os vídeos das ondas também ficam no meu perfil do Surfmappers. Procure pela data e pela praia.",op2_b:"Abrir o Surfmappers",
+cont_k:"Contato",cont_t:"Bora ver sua onda?",cont_l:"Dúvidas, pedidos e valores: fale comigo no WhatsApp ou no Instagram.",
+rod1:"filmagem de surf com drone · Saquarema, RJ",rod2:'Filmagens feitas em praia pública. Quer tirar uma foto ou um vídeo seu do site? <a class="js-zap" data-msg="z_tirar" href="#contato" target="_blank" rel="noopener">Me chame</a> que eu removo.',
+z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_abre:"Oi! Vim pelo site e quero o vídeo da minha onda. Surfei no dia ",z_comp:"Oi! Quero fotos/vídeo da minha onda. Surfei no dia ",z_cont:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar uma foto/vídeo meu do site."},
+en:{titulo:"DRONESAQUA · Drone surf filming in Saquarema, Brazil",pular:"Skip to content",menu:"Sections",
+m_como:"How it works",m_ondas:"Waves",m_quem:"Is it you?",m_contato:"Contact",
+local:"Itaúna Point · Saquarema, Brazil",h1:"Your wave<br><em>from the sky</em>",
+lead:"I film surfers with a drone at Itaúna Point. You surf, I film from above, and you get the video of your wave, ready to post.",
+b_zap:"I want my video",b_quem:"Was I filmed? Find me",a_video:"Surfers filmed by drone at Itaúna Point",pausar:"Pause video",tocar:"Play video",selo:"filmed by drone",
+como_k:"How it works",como_t:"You surf. I film.",
+p1_t:"You paddle out",p1:"On flying days I film whoever is surfing the peak. No need to book anything.",
+p2_t:"The drone follows the wave",p2:"From up there you see the whole ride: the paddle, the drop and every turn to the end.",
+p3_t:"You get your wave",p3:'Message me on WhatsApp or find yourself on <a href="/quem-e/">Who is this surfer?</a> The video is vertical, ready for Instagram.',
+nota:'Flying days and the best waves are posted on Instagram <a class="js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener">@dronesaqua</a>.',
+ondas_k:"Best moments",ondas_t:"Recent waves",ondas_l:"Highlights from a few days at the Point. Tap to watch with sound.",ant:"Back",prox:"Next",
+assistir:"Watch the highlights from",resumo:"Daily highlights",
+quem_k:"Were you filmed?",quem_t:"Who is this surfer?",quem_l:"Surfers I filmed in the last 30 days whose names I don't know yet. Look for the day you surfed: if it's you, tap It's me.",quem_b:"See the photos",qtd:n=>n+" unnamed",
+comp_k:"Photos and videos",comp_t:"Where to get yours",op1_t:"Straight from me",op1:"Send me the day and time you surfed (or your photo code from Who is this surfer?). Prices and delivery on WhatsApp.",op1_b:"Message me on WhatsApp",
+op2:"Photos and videos of the waves are also on my Surfmappers profile. Search by date and beach.",op2_b:"Open Surfmappers",
+cont_k:"Contact",cont_t:"Want to see your wave?",cont_l:"Questions, orders and prices: talk to me on WhatsApp or Instagram.",
+rod1:"drone surf filming · Saquarema, Brazil",rod2:'Filmed at a public beach. Want a photo or video of you taken off the site? <a class="js-zap" data-msg="z_tirar" href="#contato" target="_blank" rel="noopener">Message me</a> and I\'ll remove it.',
+z_topo:"Hi! I found you through the DRONESAQUA website.",z_abre:"Hi! I found the website and I'd like the video of my wave. I surfed on ",z_comp:"Hi! I'd like photos/video of my wave. I surfed on ",z_cont:"Hi! I found you through the DRONESAQUA website.",z_tirar:"Hi! I'd like a photo/video of me removed from the site."}
+};
+</script>
+<script src="/idioma.js"></script>
+<script>
+{
+const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "", "abertura": {"mp4": "midia/abertura-6d6ee3a0.mp4", "capa": "midia/abertura-6d6ee3a0.jpg"}, "galeria": [{"dia": "2026-12-15", "mp4": "midia/onda-2026-12-15-f181b4fb.mp4", "capa": "midia/onda-2026-12-15-f181b4fb.jpg"}, {"dia": "2026-12-14", "mp4": "midia/onda-2026-12-14-a50b2007.mp4", "capa": "midia/onda-2026-12-14-a50b2007.jpg"}, {"dia": "2026-12-10", "mp4": "midia/onda-2026-12-10-496dbc77.mp4", "capa": "midia/onda-2026-12-10-496dbc77.jpg"}, {"dia": "2026-12-16", "mp4": "midia/onda-2026-12-16-4edbb146.mp4", "capa": "midia/onda-2026-12-16-4edbb146.jpg"}, {"dia": "2026-11-18", "mp4": "midia/onda-2026-11-18-46bb7460.mp4", "capa": "midia/onda-2026-11-18-46bb7460.jpg"}, {"dia": "2026-12-09", "mp4": "midia/onda-2026-12-09-f4710e4b.mp4", "capa": "midia/onda-2026-12-09-f4710e4b.jpg"}]};
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const t=k=>IDIOMA.t(k);
+const dm=iso=>{const[a,m,d]=iso.split("-");return d+"/"+m};
+const zap=msg=>"https://wa.me/"+D.whats+"?text="+encodeURIComponent(msg);
+const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* abertura */
+const v=$("abertura");
+const icone=()=>{const on=!v.paused;$("ic-pausa").setAttribute("d",on?"M6 4h4v16H6zm8 0h4v16h-4z":"M7 4l13 8-13 8z");$("pausa").setAttribute("aria-label",t(on?"pausar":"tocar"))};
+v.addEventListener("play",icone);v.addEventListener("pause",icone);
+v.autoplay=!calma;v.poster=D.abertura.capa;v.src=D.abertura.mp4;
+$("pausa").onclick=()=>{v.paused?v.play():v.pause()};
+
+/* ondas */
+function galeria(){
+  $("galeria").innerHTML=D.galeria.map((g,i)=>`<figure class="onda"><div class="quadro">
+    <video preload="none" playsinline poster="${esc(g.capa)}" data-src="${esc(g.mp4)}"></video>
+    <button class="play" data-i="${i}" aria-label="${esc(t("assistir")+" "+dm(g.dia))}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button></div>
+    <figcaption>Point Itaúna · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}</small></figcaption></figure>`).join("");
+}
+$("galeria").addEventListener("click",e=>{
+  const b=e.target.closest(".play");if(!b)return;
+  const vid=b.parentNode.querySelector("video");
+  document.querySelectorAll("#galeria video").forEach(o=>{if(o!==vid)o.pause()});
+  if(!vid.src)vid.src=vid.dataset.src;
+  vid.controls=true;b.remove();vid.play();
+});
+document.querySelectorAll(".navs button").forEach(b=>b.onclick=()=>{const g=$("galeria");g.scrollBy({left:b.dataset.d*Math.min(g.clientWidth*.8,560),behavior:calma?"auto":"smooth"})});
+
+/* quem é */
+let P=null;
+fetch("/quem-e/pessoas.json").then(r=>r.json()).then(j=>{P=j.pessoas||[];quem()}).catch(()=>{});
+function quem(){
+  if(!P||!P.length)return;
+  $("qtd").hidden=false;$("qtd").textContent=t("qtd")(P.length);
+  $("rostos").innerHTML=P.slice(0,8).map(p=>`<a href="/quem-e/" tabindex="-1"><img src="/quem-e/${esc(p.fotos[0])}" alt="" loading="lazy" width="150" height="150"><span class="cod">${esc(p.id)}</span></a>`).join("");
+}
+
+/* links */
+function links(){
+  document.querySelectorAll(".js-zap").forEach(a=>a.href=zap(t(a.dataset.msg||"z_cont")));
+  document.querySelectorAll(".js-num").forEach(a=>a.textContent=D.whats_visivel||("+"+D.whats));
+  if(D.instagram)document.querySelectorAll(".js-insta").forEach(a=>a.href="https://www.instagram.com/"+D.instagram+"/");
+  if(D.surfmappers){$("op-sm").hidden=false;$("link-sm").href=D.surfmappers}
+  icone();
+}
+const tudo=()=>{galeria();quem();links()};
+document.addEventListener("idioma",tudo);
+tudo();
+}
+</script>
+</body>
+</html>

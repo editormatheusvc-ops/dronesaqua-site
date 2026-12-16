@@ -1,0 +1,57 @@
+/* DRONESAQUA — base comum às páginas */
+@font-face{font-family:"Bebas Neue";src:url(/fontes/BebasNeue-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Poppins;font-weight:400;src:url(/fontes/Poppins-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Poppins;font-weight:700;src:url(/fontes/Poppins-Bold.woff) format("woff");font-display:swap}
+@font-face{font-family:Poppins;font-weight:800;src:url(/fontes/Poppins-ExtraBold.woff) format("woff");font-display:swap}
+:root{color-scheme:dark;
+  --fundo:#041a26;--fundo2:#072536;--card:#0a3045;--card2:#0e3b54;--linha:#18506b;
+  --tinta:#eaf5fa;--sub:#a3c3d1;--azul:#35b0f5;--azul2:#1683c9;--espuma:#dff3fb;--zap:#1fa855;--zap2:#178a45;
+  --raio:18px;--w:1180px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:var(--w);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-999px;top:8px;background:var(--azul);color:#00131d;padding:8px 14px;border-radius:10px;z-index:99;font-weight:700}
+.pular:focus{left:8px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fundo) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.topo .w{display:flex;align-items:center;gap:16px;min-height:68px}
+.marca{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.marca img{height:54px;width:auto}
+.menu{display:flex;gap:4px}
+.menu a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;color:var(--sub)}
+.menu a:hover{color:var(--tinta);background:#ffffff0d}
+.lingua{display:flex;border:1px solid var(--linha);border-radius:12px;overflow:hidden;flex:none}
+.lingua button{font:700 13px Poppins,sans-serif;min-width:44px;min-height:40px;border:0;background:transparent;color:var(--sub);cursor:pointer}
+.lingua button[aria-pressed=true]{background:var(--azul);color:#00131d}
+.topo .bt{min-height:40px;padding:0 14px;font-size:14px}
+@media(max-width:860px){.menu{display:none}.topo .bt span{display:none}.topo .bt{padding:0 11px}}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;font:700 16px Poppins,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.bt:hover{transform:translateY(-1px)}
+.bt svg{width:22px;height:22px;flex:none}
+.bt.zap{background:var(--zap);color:#fff}.bt.zap:hover{background:var(--zap2)}
+.bt.azul{background:var(--azul);color:#00131d}
+.bt.linha{border-color:var(--linha);color:var(--tinta);background:#ffffff08}.bt.linha:hover{border-color:var(--azul)}
+
+/* títulos */
+.sobre{font:700 13px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin:0 0 12px}
+h2{font:400 clamp(40px,6.4vw,68px)/.95 "Bebas Neue",Impact,sans-serif;margin:0 0 14px;letter-spacing:.01em}
+.lead{color:var(--sub);max-width:60ch;margin:0;font-size:17px}
+
+/* rodapé */
+.rodape{background:#020f17;color:var(--sub);padding:36px 0 44px;font-size:14px;border-top:1px solid #ffffff10}
+.rodape .w{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-start}
+.rodape img{height:64px;width:auto}
+.rodape p{margin:0 0 6px}
+.rodape b{color:var(--tinta)}
+.rodape .redes{display:flex;gap:10px;margin-left:auto}
+.rodape .redes a{width:46px;height:46px;border-radius:12px;border:1px solid var(--linha);display:grid;place-items:center}
+.rodape .redes svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt{transition:none}.bt:hover{transform:none}}
