@@ -337,7 +337,7 @@ z_topo:"Hi! I found you through the DRONESAQUA website.",z_abre:"Hi! I found the
 <script src="idioma.js"></script>
 <script>
 {
-const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "midia/abertura-6d6ee3a0.mp4", "capa": "midia/abertura-6d6ee3a0.jpg"}, "galeria": [{"dia": "2026-12-15", "mp4": "midia/onda-2026-12-15-f181b4fb.mp4", "capa": "midia/onda-2026-12-15-f181b4fb.jpg", "mp4m": "midia/onda-2026-12-15-cel-727a4db8.mp4", "prev": "midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "mp4": "midia/onda-2026-12-14-a50b2007.mp4", "capa": "midia/onda-2026-12-14-a50b2007.jpg", "mp4m": "midia/onda-2026-12-14-cel-e8cc4e08.mp4", "prev": "midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "mp4": "midia/onda-2026-12-10-496dbc77.mp4", "capa": "midia/onda-2026-12-10-496dbc77.jpg", "mp4m": "midia/onda-2026-12-10-cel-186e3ae7.mp4", "prev": "midia/onda-2026-12-10-prev-3f3311f5.mp4"}, {"dia": "2026-12-16", "mp4": "midia/onda-2026-12-16-4edbb146.mp4", "capa": "midia/onda-2026-12-16-4edbb146.jpg", "mp4m": "midia/onda-2026-12-16-cel-258deaa8.mp4", "prev": "midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-11-18", "mp4": "midia/onda-2026-11-18-46bb7460.mp4", "capa": "midia/onda-2026-11-18-46bb7460.jpg", "mp4m": "midia/onda-2026-11-18-cel-ab800c08.mp4", "prev": "midia/onda-2026-11-18-prev-fe4b4afb.mp4"}, {"dia": "2026-12-09", "mp4": "midia/onda-2026-12-09-f4710e4b.mp4", "capa": "midia/onda-2026-12-09-f4710e4b.jpg", "mp4m": "midia/onda-2026-12-09-cel-b6f58fa3.mp4", "prev": "midia/onda-2026-12-09-prev-88f1b539.mp4"}], "numeros": {"dias": 57, "desde": "2026-08-02", "ondas": 750, "clientes": 100}};
+const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "midia/abertura-6d6ee3a0.mp4", "capa": "midia/abertura-6d6ee3a0.jpg"}, "galeria": [{"dia": "2026-12-15", "mp4": "midia/onda-2026-12-15-f181b4fb.mp4", "capa": "midia/onda-2026-12-15-f181b4fb.jpg", "mp4m": "midia/onda-2026-12-15-cel-727a4db8.mp4", "prev": "midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "mp4": "midia/onda-2026-12-14-a50b2007.mp4", "capa": "midia/onda-2026-12-14-a50b2007.jpg", "mp4m": "midia/onda-2026-12-14-cel-e8cc4e08.mp4", "prev": "midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "mp4": "midia/onda-2026-12-10-496dbc77.mp4", "capa": "midia/onda-2026-12-10-496dbc77.jpg", "mp4m": "midia/onda-2026-12-10-cel-186e3ae7.mp4", "prev": "midia/onda-2026-12-10-prev-3f3311f5.mp4"}, {"dia": "2026-12-16", "mp4": "midia/onda-2026-12-16-4edbb146.mp4", "capa": "midia/onda-2026-12-16-4edbb146.jpg", "mp4m": "midia/onda-2026-12-16-cel-258deaa8.mp4", "prev": "midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-11-18", "mp4": "midia/onda-2026-11-18-46bb7460.mp4", "capa": "midia/onda-2026-11-18-46bb7460.jpg", "mp4m": "midia/onda-2026-11-18-cel-ab800c08.mp4", "prev": "midia/onda-2026-11-18-prev-fe4b4afb.mp4"}, {"dia": "2026-12-09", "mp4": "midia/onda-2026-12-09-f4710e4b.mp4", "capa": "midia/onda-2026-12-09-f4710e4b.jpg", "mp4m": "midia/onda-2026-12-09-cel-b6f58fa3.mp4", "prev": "midia/onda-2026-12-09-prev-88f1b539.mp4"}], "numeros": {"dias": 98, "desde": "2026-05-29", "ondas": 1500, "clientes": 100}};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const t=k=>IDIOMA.t(k);
@@ -356,15 +356,16 @@ v.autoplay=!calma&&!economia;v.poster=D.abertura.capa;v.src=D.abertura.mp4;
 $("pausa").onclick=()=>{v.paused?v.play():v.pause()};
 
 /* números (contam até o valor quando aparecem) */
+const fmt=n=>n.toLocaleString(IDIOMA.get()==="en"?"en-US":"pt-BR");
 function numeros(){
   const N=D.numeros;if(!N||!N.dias){$("nums").parentNode.hidden=true;return}
   const mes=N.desde?MESES[IDIOMA.get()][+N.desde.slice(5,7)-1]:"";
   const itens=[[N.dias,"",t("n_dias")(mes)],[N.ondas,"+",t("n_ondas")],[N.clientes,"+",t("n_cli")]].filter(x=>x[0]>0);
-  $("nums").innerHTML=itens.map(([n,p,l])=>`<div class="num"><b data-n="${n}" data-p="${p}">${p}${n}</b><span>${esc(l)}</span></div>`).join("");
+  $("nums").innerHTML=itens.map(([n,p,l])=>`<div class="num"><b data-n="${n}" data-p="${p}">${p}${fmt(n)}</b><span>${esc(l)}</span></div>`).join("");
   if(calma||!("IntersectionObserver" in window))return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();
     $("nums").querySelectorAll("b").forEach(b=>{const fim=+b.dataset.n,ini=performance.now();
-      const passo=a=>{const k=Math.min(1,(a-ini)/1200);b.textContent=b.dataset.p+Math.round(fim*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)})}),{threshold:.6});
+      const passo=a=>{const k=Math.min(1,(a-ini)/1200);b.textContent=b.dataset.p+fmt(Math.round(fim*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)})}),{threshold:.6});
   io.observe($("nums"));
 }
 
