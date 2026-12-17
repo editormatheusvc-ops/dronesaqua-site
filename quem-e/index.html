@@ -39,7 +39,6 @@
 .horas span{flex:none;font:600 13px Poppins,sans-serif;color:var(--sub);margin-right:2px}
 .horas button{flex:none;font:600 13px Poppins,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--linha);background:transparent;color:var(--tinta);cursor:pointer}
 .horas button[aria-pressed=true]{background:#ffffff1f;border-color:var(--azul);color:var(--azul)}
-.hora{color:var(--azul);font-weight:700}
 .dias button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#00131d}
 main{padding:18px 0 40px}
 .conta{color:var(--sub);font-size:14px;margin:0 0 12px}
@@ -199,7 +198,7 @@ function card(p){
   return `<article class="c" data-id="${id}">
   <div class="fotos"><div class="trilho">${p.fotos.map((f,i)=>`<img src="${esc(f)}" alt="${esc(t("foto")(p.id,i+1,n))}" loading="lazy" width="400" height="400">`).join("")}</div>
   <span class="cod">${id}</span>${n>1?`<span class="nfot">${esc(t("nfotos")(n))}</span><button class="seta e" data-s="-1" aria-label="${esc(t("ant"))}">‹</button><button class="seta d" data-s="1" aria-label="${esc(t("prox"))}">›</button>`:""}</div>
-  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${p.dias.map(d=>{const q=quando(p,d);return esc(dsem(d)+" "+dm(d))+(q?` <span class="hora">${esc(q)}</span>`:"")}).join(esc(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
+  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${esc(p.dias.map(d=>dsem(d)+" "+dm(d)).join(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
   <div class="acoes"><a class="eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
   <button class="conh" aria-expanded="${ab}" aria-controls="q-${id}">${esc(t("conheco"))}</button></div>
   <div class="quem${ab?" on":""}" id="q-${id}">
