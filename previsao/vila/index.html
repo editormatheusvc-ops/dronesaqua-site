@@ -126,6 +126,8 @@ details.regra b{color:var(--azul)}
 .fichas div{background:#ffffff08;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--sub)}
 .fichas b{display:block;color:var(--tinta);font-size:15px}
 .fichas span{display:block;font-size:12px;margin-top:2px}
+.frase{margin:12px 0 0;font-size:15px;line-height:1.45;color:#d8ebf2}
+.frase b{color:var(--tinta)}
 .conf{font-size:12.5px;color:var(--sub);margin-top:10px}
 @media(max-width:560px){.dia>button{grid-template-columns:84px 1fr 50px auto 14px;gap:8px}.fichas{grid-template-columns:1fr 1fr}}
 
@@ -227,7 +229,7 @@ atual:"Atualizada em ",as:" às ",mapa_t:"Próximos dias",mapa_l:"Toque num quad
 top_t:"Melhores dias",lista_t:"Dia a dia",lista_l:"Toque num dia para ver hora a hora.",
 cat:{otimo:"Ótimo",bom:"Bom",regular:"Regular",fraco:"Fraco"},inc:"Riscado: pouca certeza",
 hoje:"hoje",amanha:"amanhã",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],
-melhor_h:"melhor horário",onda:"Onda",swell:"Swell",vento:"Vento",mare:"Maré",enchendo:"enchendo",vazando:"vazando",
+melhor_h:"melhor horário",rd:(a,b)=>`Melhor das ${a}h às ${b}h:`,rd_o:h=>`onda de ~${h} m na praia`,rd_v:(tv,v)=>tv==="calmo"?"vento calmo":`vento ${tv} de ${v} km/h`,rd_m:(m,e)=>`maré ${m} ${e}`,alto:"no alto-mar",vem:d=>"vem do "+d,per:"período",g_melhor:"melhor",g_seca:"seca",g_cheia:"cheia",rosaN:{N:"Norte",NE:"Nordeste",L:"Leste",SE:"Sudeste",S:"Sul",SO:"Sudoeste",O:"Oeste",NO:"Noroeste"},onda:"Onda",swell:"Swell",vento:"Vento",mare:"Maré",enchendo:"enchendo",vazando:"vazando",
 tv:{terral:"terral",lateral:"lateral",maral:"maral",calmo:"calmo","?":""},
 rosa:{N:"N",NE:"NE",L:"L",SE:"SE",S:"S",SO:"SO",O:"O",NO:"NO","?":"?"},
 mar:{seca:"seca","média":"média",cheia:"cheia"},
@@ -247,7 +249,7 @@ atual:"Updated ",as:" at ",mapa_t:"Next days",mapa_l:"Tap a square to see that d
 top_t:"Best days",lista_t:"Day by day",lista_l:"Tap a day to see it hour by hour.",
 cat:{otimo:"Great",bom:"Good",regular:"Fair",fraco:"Poor"},inc:"Striped: low confidence",
 hoje:"today",amanha:"tomorrow",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-melhor_h:"best time",onda:"Wave",swell:"Swell",vento:"Wind",mare:"Tide",enchendo:"rising",vazando:"falling",
+melhor_h:"best time",rd:(a,b)=>`Best from ${a}h to ${b}h:`,rd_o:h=>`waves ~${h} m at the beach`,rd_v:(tv,v)=>tv==="calm"?"calm wind":`${tv} wind at ${v} km/h`,rd_m:(m,e)=>`${m} tide ${e}`,alto:"offshore (open sea)",vem:d=>"from the "+d,per:"period",g_melhor:"best",g_seca:"low",g_cheia:"high",rosaN:{N:"North",NE:"Northeast",L:"East",SE:"Southeast",S:"South",SO:"Southwest",O:"West",NO:"Northwest"},onda:"Wave",swell:"Swell",vento:"Wind",mare:"Tide",enchendo:"rising",vazando:"falling",
 tv:{terral:"offshore",lateral:"cross-shore",maral:"onshore",calmo:"calm","?":""},
 rosa:{N:"N",NE:"NE",L:"E",SE:"SE",S:"S",SO:"SW",O:"W",NO:"NW","?":"?"},
 mar:{seca:"low","média":"mid",cheia:"high"},
@@ -267,7 +269,7 @@ atual:"Actualizado el ",as:" a las ",mapa_t:"Próximos días",mapa_l:"Tocá un c
 top_t:"Mejores días",lista_t:"Día a día",lista_l:"Tocá un día para verlo hora por hora.",
 cat:{otimo:"Excelente",bom:"Bueno",regular:"Regular",fraco:"Flojo"},inc:"Rayado: poca certeza",
 hoje:"hoy",amanha:"mañana",sem:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
-melhor_h:"mejor horario",onda:"Ola",swell:"Swell",vento:"Viento",mare:"Marea",enchendo:"subiendo",vazando:"bajando",
+melhor_h:"mejor horario",rd:(a,b)=>`Mejor de ${a}h a ${b}h:`,rd_o:h=>`olas de ~${h} m en la playa`,rd_v:(tv,v)=>tv==="calmo"?"viento calmo":`viento ${tv} de ${v} km/h`,rd_m:(m,e)=>`marea ${m} ${e}`,alto:"mar adentro",vem:d=>"viene del "+d,per:"período",g_melhor:"mejor",g_seca:"baja",g_cheia:"alta",rosaN:{N:"Norte",NE:"Noreste",L:"Este",SE:"Sureste",S:"Sur",SO:"Suroeste",O:"Oeste",NO:"Noroeste"},onda:"Ola",swell:"Swell",vento:"Viento",mare:"Marea",enchendo:"subiendo",vazando:"bajando",
 tv:{terral:"terral",lateral:"cruzado",maral:"de mar",calmo:"calmo","?":""},
 rosa:{N:"N",NE:"NE",L:"E",SE:"SE",S:"S",SO:"SO",O:"O",NO:"NO","?":"?"},
 mar:{seca:"baja","média":"media",cheia:"alta"},
@@ -362,7 +364,7 @@ function melhores(){
 }
 function abas(){
   $("abas").innerHTML=ORDEM.map(k=>{const p=D.praias[k],b=[...p.dias].sort((a,c)=>rank(c)-rank(a))[0];
-    return `<button role="tab" id="aba-${k}" aria-controls="painel" aria-selected="${k===praia}" data-p="${k}">${esc(p.nome)}<small>${b?esc(nomeCurto(b)+" "+dm(b.dia)+" · "+num(b.nota)):""}</small></button>`}).join("");
+    return `<button role="tab" id="aba-${k}" aria-controls="painel" aria-selected="${k===praia}" data-p="${k}">${esc(p.nome)}</button>`}).join("");
 }
 function painel(){
   const p=D.praias[praia];
@@ -375,9 +377,10 @@ function painel(){
       <span class="barra"><i style="width:${x.nota*10}%;background:${COR[x.cat]}"></i></span><span class="res">${x.janela[0]}h–${x.janela[1]}h</span>
       <span class="nn" style="color:${x.cat==="fraco"?"var(--sub)":COR[x.cat]}">${num(x.nota)}</span><span class="seta" aria-hidden="true">▾</span></button>
       <div class="mais">${on?`
+      ${frase(x)}
       ${grafico(x)}
-      <div class="fichas"><div>${esc(t("onda"))}<b>${num(x.melhor.onda)} m</b><span title="${esc(t("estimativa"))}">≈ ${num(x.melhor.praia_h)} m ${esc(t("na_praia"))}</span></div><div>${esc(t("swell"))}${x.melhor.qual===2?" ("+esc(t("swell2"))+")":""}<b>${num(x.melhor.per,0)} s ${esc(t("rosa")[x.melhor.dsw]||"")}</b></div>
-      <div>${esc(t("vento"))}<b>${esc(t("rosa")[x.melhor.dv]||"")} ${x.melhor.vento} km/h</b>${esc(t("tv")[x.melhor.tv]||"")}</div>
+      <div class="fichas"><div>${esc(t("onda"))}<b title="${esc(t("estimativa"))}">≈ ${num(x.melhor.praia_h)} m ${esc(t("na_praia"))}</b><span>${num(x.melhor.onda)} m ${esc(t("alto"))}</span></div><div>${esc(t("swell"))}${x.melhor.qual===2?" ("+esc(t("swell2"))+")":""}<b>${esc(t("vem")(t("rosaN")[x.melhor.dsw]||x.melhor.dsw))}</b><span>${esc(t("per"))} ${num(x.melhor.per,0)} s</span></div>
+      <div>${esc(t("vento"))}<b>${esc(t("rosaN")[x.melhor.dv]||x.melhor.dv||"")} ${x.melhor.vento} km/h</b>${esc(t("tv")[x.melhor.tv]||"")}</div>
       <div>${esc(t("mare"))}<b>${x.melhor.mare?esc(t("mar")[x.melhor.mare]):"–"}</b>${x.melhor.mare?esc(x.melhor.ench?t("enchendo"):t("vazando")):""}</div></div>
       <div>${agua(x.dia)}</div>
       <p class="conf">${esc(t("conf")[x.conf])}${x.melhor.chuva!=null&&x.melhor.chuva>=40?" · "+esc(t("chuva"))+" "+x.melhor.chuva+"%":""}</p>
@@ -386,6 +389,11 @@ function painel(){
       <button type="button" data-comp="${x.dia}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>${esc(t("comp"))}</button></div>`:""}</div></div>`}).join("");
   $("zapCta").href=zap(t("z")(p.nome,aberto?dm(aberto):""));
 }
+/* 17/12: uma frase com o resumo do melhor horário, antes do gráfico */
+function frase(x){const m=x.melhor,tv=t("tv")[m.tv]||"";
+  const p=[t("rd_o")(num(m.praia_h)),t("rd_v")(tv,m.vento)];
+  if(m.mare)p.push(t("rd_m")(t("mar")[m.mare],m.ench?t("enchendo"):t("vazando")));
+  return `<p class="frase"><b>${esc(t("rd")(x.janela[0],x.janela[1]))}</b> ${esc(p.join(", "))}.</p>`}
 function voo(dia){return (window.VOOS||[]).find(v=>v.dia===dia&&v.praia===praia)}
 function chance(x){const v=voo(x.dia);
   if(v)return `<p class="chance voo">${esc(t("zd_voo")(v.de+"h–"+v.ate+"h"))}</p>`;
@@ -406,18 +414,26 @@ function grafico(x){
   const hm=s=>{if(!s)return null;const[a,b]=s.split(":");return +a+b/60};
   const sn=hm(c.sol&&c.sol[0]),sp=hm(c.sol&&c.sol[1]);
   let g="";
-  if(sn!=null&&sn>h0)g+=`<rect x="0" y="0" width="${X(sn)}" height="160" fill="#000" opacity=".28"/>`;
-  if(sp!=null&&sp<h1)g+=`<rect x="${X(sp)}" y="0" width="${W-X(sp)}" height="160" fill="#000" opacity=".28"/>`;
-  g+=`<rect x="${X(x.janela[0])}" y="0" width="${X(x.janela[1])-X(x.janela[0])}" height="160" fill="#35b0f5" opacity=".14" rx="6"/>`;
+  if(sn!=null&&sn>h0)g+=`<rect x="0" y="0" width="${X(sn)}" height="172" fill="#000" opacity=".28"/>`;
+  if(sp!=null&&sp<h1)g+=`<rect x="${X(sp)}" y="0" width="${W-X(sp)}" height="172" fill="#000" opacity=".28"/>`;
+  const j0=X(x.janela[0]),j1=X(Math.min(x.janela[1],h1));
+  g+=`<rect x="${j0}" y="0" width="${j1-j0}" height="172" fill="#35b0f5" opacity=".22" rx="6" stroke="#35b0f5" stroke-opacity=".6"/>`
+   +`<text x="${(j0+j1)/2}" y="11" text-anchor="middle" font-size="10" font-weight="800" fill="#bfe6fb" font-family="Poppins,sans-serif" letter-spacing=".05em">${esc(t("g_melhor").toUpperCase())}</text>`;
   const pts=H.filter(z=>z.m!=null).map(z=>`${X(z.h).toFixed(1)},${Y(z.m).toFixed(1)}`);
   if(pts.length>1)g+=`<polygon points="${X(H[0].h)},78 ${pts.join(" ")} ${X(H[H.length-1].h)},78" fill="#35b0f5" opacity=".25"/><polyline points="${pts.join(" ")}" fill="none" stroke="#35b0f5" stroke-width="2.5"/>`;
+  /* marés seca e cheia com a hora, escritas na curva */
+  const M=H.filter(z=>z.m!=null);
+  M.forEach((z,i)=>{if(i===0||i===M.length-1)return;const a=M[i-1].m,b=M[i+1].m,alta=z.m>=a&&z.m>b,baixa=z.m<=a&&z.m<b;if(!alta&&!baixa)return;
+    const cx=Math.min(W-30,Math.max(30,X(z.h))),y=alta?Y(z.m)+16:Y(z.m)-7;
+    g+=`<circle cx="${X(z.h).toFixed(1)}" cy="${Y(z.m).toFixed(1)}" r="3.5" fill="#fff"/><text x="${cx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="Poppins,sans-serif">${esc(t(alta?"g_cheia":"g_seca"))} ${z.h}h</text>`});
+  g+=`<text x="4" y="92" font-size="9.5" font-weight="700" fill="#a3c3d1" font-family="Poppins,sans-serif">${esc(t("g_vento"))}</text>`;
   H.forEach(z=>{const cx=X(z.h),tv=tipoV(z.dv,z.v);
-    if(z.dv!=null)g+=`<g transform="translate(${cx.toFixed(1)},98) rotate(${(z.dv+180)%360})"><path d="M0,-8 L5,5 L0,2 L-5,5 Z" fill="${CV[tv]}"/></g>`;
-    g+=`<text x="${cx.toFixed(1)}" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cfe5ee" font-family="Poppins,sans-serif">${z.v}</text>`;
-    if(z.h%2===0)g+=`<text x="${cx.toFixed(1)}" y="150" text-anchor="middle" font-size="10.5" fill="#a3c3d1" font-family="Poppins,sans-serif">${z.h}h</text>`});
+    if(z.dv!=null)g+=`<g transform="translate(${cx.toFixed(1)},108) rotate(${(z.dv+180)%360})"><path d="M0,-8 L5,5 L0,2 L-5,5 Z" fill="${CV[tv]}"/></g>`;
+    g+=`<text x="${cx.toFixed(1)}" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cfe5ee" font-family="Poppins,sans-serif">${z.v}</text>`;
+    if(z.h%2===0)g+=`<text x="${cx.toFixed(1)}" y="160" text-anchor="middle" font-size="10.5" fill="#a3c3d1" font-family="Poppins,sans-serif">${z.h}h</text>`});
   const sol=c.sol?`☀ ${esc(t("nasce"))} ${c.sol[0]} · ${esc(t("poe"))} ${c.sol[1]}`:"";
-  return `<div class="graf"><svg viewBox="0 0 ${W} 160" role="img" aria-label="${esc(t("g_mare")+", "+t("g_vento"))}">${g}</svg>
-    <div class="lg"><span><i style="background:#35b0f5"></i>${esc(t("g_mare"))}</span><span><i style="background:#2fd47a"></i>${esc(t("g_vento"))}: ${esc(t("tv").terral)}</span><span><i style="background:#e9b949"></i>${esc(t("tv").lateral)}</span><span><i style="background:#ff7a6b"></i>${esc(t("tv").maral)}</span><span><i style="background:#35b0f540"></i>${esc(t("g_jan"))}</span><span>${sol}</span></div></div>`;
+  return `<div class="graf"><svg viewBox="0 0 ${W} 172" role="img" aria-label="${esc(t("g_mare")+", "+t("g_vento"))}">${g}</svg>
+    <div class="lg"><span><i style="background:#2fd47a"></i>${esc(t("tv").terral)}</span><span><i style="background:#e9b949"></i>${esc(t("tv").lateral)}</span><span><i style="background:#ff7a6b"></i>${esc(t("tv").maral)}</span><span>${sol}</span></div></div>`;
 }
 function achaDia(d){return D.praias[praia].dias.find(x=>x.dia===d)}
 function urlDia(d){return "https://dronesaqua.com.br/previsao/"+praia+"/#"+praia+"-"+d}
