@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es" data-fixo="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pronóstico de surf en Barrinha, Saquarema · 15 días · DRONESAQUA</title>
+<meta name="description" content="Pronóstico de surf para Barrinha, en Saquarema, Brasil: los mejores días de los próximos 15 días, con horario, olas, swell, viento y marea.">
+<link rel="canonical" href="https://dronesaqua.com.br/es/previsao/barrinha/">
+<meta name="theme-color" content="#041a26">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pronóstico de surf en Barrinha, Saquarema · 15 días">
+<meta property="og:description" content="Pronóstico de surf para Barrinha, en Saquarema, Brasil: los mejores días de los próximos 15 días, con horario, olas, swell, viento y marea.">
+<meta property="og:image" content="https://dronesaqua.com.br/previsao/barrinha/compartilhar.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dronesaqua.com.br/es/previsao/barrinha/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/BebasNeue-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
+<style>
+:root{--otimo:#2fd47a;--bom:#35b0f5;--regular:#e9b949;--fraco:#2b4a5e}
+.cabeca{padding:26px 0 8px;background:radial-gradient(800px 400px at 90% 0%,#0f4a6a 0%,transparent 65%),var(--fundo)}
+.cabeca h1{font:400 clamp(48px,9vw,84px)/.92 "Bebas Neue",Impact,sans-serif;margin:0 0 12px}
+.cabeca .lead{color:#cfe5ee;max-width:640px}
+.atual{color:var(--sub);font-size:14px;margin-top:10px}
+section.blk{padding:26px 0}
+h2.t{font:400 clamp(30px,4.5vw,40px)/1 "Bebas Neue",sans-serif;margin:0 0 6px;letter-spacing:.01em}
+.sub2{color:var(--sub);margin:0 0 16px;font-size:15px}
+
+/* mapa de calor: 3 praias x 15 dias */
+.mapa{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
+.mapa table{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}
+.mapa table.longa{min-width:760px}
+.mapa col.cp{width:78px}
+.mapa thead th:first-child{position:sticky;left:0;background:var(--fundo);z-index:1;box-shadow:3px 0 0 var(--fundo)}
+.mapa th{font:600 11.5px Poppins,sans-serif;color:var(--sub);text-align:center;padding:0 0 4px;white-space:nowrap}
+.mapa th b{display:block;color:var(--tinta);font-size:13px}
+.mapa th.p{text-align:left;color:var(--tinta);font-size:13px;padding-right:4px;position:sticky;left:0;background:var(--fundo);z-index:1;box-shadow:3px 0 0 var(--fundo)}
+.mapa td{padding:0}
+.mapa button{width:100%;height:44px;padding:0;border:0;border-radius:10px;font:800 13px Poppins,sans-serif;color:#00131d;cursor:pointer;position:relative}
+.mapa button.fraco{color:#9fbccb}
+.mapa button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+.mapa button.inc::after{content:"";position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(135deg,#0000 0 6px,#0003 6px 9px)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px;color:var(--sub)}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+/* abas */
+.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:68px;z-index:5;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 20px;margin:0 -20px;border-bottom:1px solid #ffffff12}
+.abas button{flex:1 0 auto;min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--linha);background:var(--card);color:var(--tinta);font:700 15px Poppins,sans-serif;cursor:pointer}
+.abas button small{display:block;font-weight:400;font-size:11.5px;color:var(--sub);margin-top:-2px}
+.abas button[aria-selected=true]{background:var(--azul);border-color:var(--azul);color:#00131d}
+.abas button[aria-selected=true] small{color:#00131dcc}
+
+.mais15{margin-top:12px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--linha);background:transparent;color:var(--tinta);font:700 14px Poppins,sans-serif;cursor:pointer}
+details.regra{margin:4px 0 14px}
+details.regra summary{cursor:pointer;font-weight:700;color:var(--azul);min-height:44px;display:flex;align-items:center;list-style:none}
+details.regra summary::-webkit-details-marker{display:none}
+details.regra summary::after{content:"+";margin-left:8px;font-size:20px}
+details.regra[open] summary::after{content:"–"}
+details.regra p{margin:0 0 8px;color:#d8ebf2;font-size:14.5px}
+.pico{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:start;margin:22px 0 6px}
+.pico h2{font:400 clamp(40px,7vw,60px)/.95 "Bebas Neue",sans-serif;margin:0}
+.pico .sub{color:var(--sub);margin:2px 0 0}
+details.regra{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:0 16px}
+details.regra b{color:var(--azul)}
+
+/* melhores dias */
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.cd{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;position:relative;cursor:pointer;text-align:left;color:inherit;font:inherit;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+.cd .p{font-weight:800;font-size:18px}
+.cd .n{grid-row:1/3;grid-column:2;margin:0;font:400 46px/1 "Bebas Neue",sans-serif}
+.cd .pos{position:absolute;right:14px;top:12px;font:400 26px/1 "Bebas Neue",sans-serif;color:#ffffff30}
+.cd .q{font-weight:700;font-size:15px;text-transform:capitalize}
+.cd .n{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.cd .n b{font:400 54px/1 "Bebas Neue",sans-serif}
+.chip{display:inline-block;font:800 12px Poppins,sans-serif;border-radius:20px;padding:3px 10px;color:#00131d;text-transform:uppercase;letter-spacing:.03em}
+.chip.fraco{color:#cfe2ec}
+.cd .jan{font-weight:700}
+.cd .det{color:var(--sub);font-size:13.5px;margin-top:4px;line-height:1.45}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+
+/* lista dos 15 dias */
+.lista{display:grid;gap:8px;margin-top:10px}
+.dia{background:var(--card);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.dia>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:96px 1fr 52px auto 18px;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;min-height:60px}
+.dia>button:focus-visible{outline:2px solid var(--azul);outline-offset:-2px}
+.dia .q{font-weight:700;line-height:1.15;text-transform:capitalize}
+.dia .q small{display:block;font-weight:400;color:var(--sub);font-size:12.5px;text-transform:none}
+.barra{height:10px;border-radius:6px;background:#ffffff12;position:relative;overflow:hidden}
+.barra i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.dia .res{font-size:13px;color:var(--sub);white-space:nowrap}
+.dia .nn{font:400 30px/1 "Bebas Neue",sans-serif;text-align:right;min-width:40px}
+.dia .seta{color:var(--sub);transition:rotate .2s;text-align:center}
+.dia.on .seta{rotate:180deg}
+.mais{display:none;padding:0 14px 16px;border-top:1px solid #ffffff10}
+.dia.on .mais{display:block}
+.horas{display:flex;align-items:flex-end;gap:3px;height:92px;margin:14px 0 4px}
+.horas div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.horas span{width:100%;border-radius:4px 4px 2px 2px;min-height:3px}
+.horas em{font:600 10.5px Poppins,sans-serif;font-style:normal;color:var(--sub)}
+.horas div.j em{color:var(--tinta)}
+.fichas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.fichas div{background:#ffffff08;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--sub)}
+.fichas b{display:block;color:var(--tinta);font-size:15px}
+.fichas span{display:block;font-size:12px;margin-top:2px}
+.conf{font-size:12.5px;color:var(--sub);margin-top:10px}
+@media(max-width:560px){.dia>button{grid-template-columns:84px 1fr 50px auto 14px;gap:8px}.fichas{grid-template-columns:1fr 1fr}}
+
+.graf{margin:14px 0 4px;background:#ffffff06;border-radius:12px;padding:8px 6px 4px}
+.graf svg{width:100%;height:auto;display:block}
+.graf .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub);padding:2px 8px 4px}
+.graf .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acoes button,.acoes a{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--linha);background:transparent;color:var(--tinta);font:700 14px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.acoes svg{width:18px;height:18px}
+.agua{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#d8ebf2;background:#35b0f51f;border:1px solid #35b0f540;border-radius:20px;padding:3px 10px;margin-top:8px}
+.links{font-size:14px;color:var(--sub);margin:10px 0 0}
+.links a{color:var(--azul);font-weight:700}
+.aviso{font-size:13.5px;color:var(--sub);background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:14px 16px;margin-top:22px}
+.aviso a{color:var(--azul)}
+.cta{text-align:center;padding:40px 0 56px}
+.cta h2{font:400 clamp(34px,5vw,48px)/1 "Bebas Neue",sans-serif;margin:0 0 8px}
+.cta p{color:var(--sub);margin:0 auto 20px;max-width:520px}
+.cta .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(prefers-reduced-motion:reduce){.dia .seta{transition:none}}
+</style>
+<meta property="og:locale" content="es_AR">
+<link rel="alternate" hreflang="pt-BR" href="https://dronesaqua.com.br/previsao/barrinha/">
+<link rel="alternate" hreflang="en" href="https://dronesaqua.com.br/en/previsao/barrinha/">
+<link rel="alternate" hreflang="es" href="https://dronesaqua.com.br/es/previsao/barrinha/">
+<link rel="alternate" hreflang="x-default" href="https://dronesaqua.com.br/previsao/barrinha/">
+</head>
+<body>
+<a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
+<header class="topo"><div class="w">
+  <a class="marca" href="/es/" aria-label="DRONESAQUA — início"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" width="52" height="46" alt="DRONESAQUA" style="width:auto"></a>
+  <div class="lingua" role="group" aria-label="Idioma / Language / Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
+  <a class="bt zap" id="zapTopo" target="_blank" rel="noopener" href="/es/#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
+</div></header>
+
+<div class="cabeca"><div class="w">
+  <a class="voltar" href="/es/" data-t="voltar">‹ Início</a>
+  <h1 id="h1">Previsão de surf</h1>
+  <p class="lead" data-t="lead">Os melhores dias para surfar nos próximos 15 dias em Itaúna, Barrinha e Vila. Cada dia tem uma nota de 0 a 10 e o melhor horário.</p>
+  <p class="atual" id="atual"></p>
+</div></div>
+
+<main id="conteudo" class="w">
+<section class="blk" aria-labelledby="t-melhor">
+  <h2 class="t" id="t-melhor" data-t="melhor_t">Melhor dia em cada praia</h2>
+  <div class="top" id="top"></div>
+</section>
+
+<section class="blk" aria-labelledby="t-mapa">
+  <h2 class="t" id="t-mapa" data-t="mapa_t">Próximos dias</h2>
+  <div class="mapa"><table id="mapa"></table></div>
+  <div class="leg" id="leg"></div>
+  <button class="mais15" id="mais15" type="button"></button>
+</section>
+
+<div class="abas" role="tablist" aria-label="Praias" data-ta="aria-label:praias" id="abas"></div>
+
+<section class="blk" id="painel" role="tabpanel" aria-live="polite">
+  <details class="regra"><summary id="nome_s"></summary><p id="regra"></p><p class="links" id="links"></p></details>
+  <div class="lista" id="lista"></div>
+  <p class="aviso" data-th="aviso">Previsão de modelo: confira o mar antes de ir. Dados: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).</p>
+</section>
+</main>
+
+<section class="cta"><div class="w">
+  <h2 data-t="cta_t">Vai cair num desses dias?</h2>
+  <p data-t="cta_l">Me chame no WhatsApp e me conte quando e onde você vai surfar.</p>
+  <div class="ctas">
+    <a class="bt zap" id="zapCta" target="_blank" rel="noopener" href="/es/#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span data-t="cta_b">Chamar no WhatsApp</span></a>
+    <a class="bt linha" href="/es/quem-e/" data-t="cta_q">Fui filmado? Me procurar</a>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="w">
+  <img src="/logo.png" width="72" height="64" alt="" style="width:auto" loading="lazy">
+  <div><p><b>DRONESAQUA</b> · <span data-t="rod1">filmagem de surf com drone · Saquarema, RJ</span></p></div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></symbol>
+</svg>
+
+<script>
+window.TXT={
+pt:{titulo:"Previsão de surf na Barrinha, Saquarema · 15 dias · DRONESAQUA",pular:"Pular para o conteúdo",voltar:"‹ Início",h1:"Previsão de surf",
+lead:"Melhor dia e horário para surfar em Itaúna, Barrinha e Vila.",melhor_t:"Melhor dia em cada praia",mais:"Ver 15 dias",menos:"Ver só 7 dias",como:p=>"Como "+(p.prep==="na"?"a ":"")+p.nome+" funciona",
+atual:"Atualizada em ",as:" às ",mapa_t:"Próximos dias",mapa_l:"Toque num quadrado para ver o dia.",praias:"Praias",
+top_t:"Melhores dias",lista_t:"Dia a dia",lista_l:"Toque num dia para ver hora a hora.",
+cat:{otimo:"Ótimo",bom:"Bom",regular:"Regular",fraco:"Fraco"},inc:"Riscado: pouca certeza",
+hoje:"hoje",amanha:"amanhã",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],
+melhor_h:"melhor horário",onda:"Onda",swell:"Swell",vento:"Vento",mare:"Maré",enchendo:"enchendo",vazando:"vazando",
+tv:{terral:"terral",lateral:"lateral",maral:"maral",calmo:"calmo","?":""},
+rosa:{N:"N",NE:"NE",L:"L",SE:"SE",S:"S",SO:"SO",O:"O",NO:"NO","?":"?"},
+mar:{seca:"seca","média":"média",cheia:"cheia"},
+conf:{alta:"Certeza alta",média:"Certeza média",baixa:"Certeza baixa","tendência":"Só tendência: pode mudar bastante"},
+regra_mare:"Maré boa: ",chuva:"chuva",h1p:p=>"Previsão de surf "+p.prep+" "+p.nome,direto:"Página de cada praia: ",
+na_praia:"na praia",estimativa:"estimativa da série na arrebentação",swell2:"2º swell",agua:"Água",
+roupa:{bermuda:"bermuda ou lycra",lycra:"lycra ou top",longjohn:"long john",32:"roupa 3/2",43:"roupa 4/3"},
+g_mare:"Maré",g_vento:"Vento (km/h)",g_noite:"Noite",g_jan:"Melhor horário",nasce:"nasce",poe:"pôr do sol",
+cal:"Adicionar ao calendário",comp:"Compartilhar",ev:(p,n)=>`Surf ${p.prep} ${p.nome} (nota ${n})`,
+comp_txt:(p,d,j,n)=>`Previsão de surf: ${p}, ${d}, ${j} (nota ${n}).`,
+aviso:'Previsão de modelo: confira o mar antes de ir. Dados: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).',
+cta_t:"Vai cair num desses dias?",cta_l:"Me chame no WhatsApp e me conte quando e onde você vai surfar.",cta_b:"Chamar no WhatsApp",cta_q:"Fui filmado? Me procurar",
+rod1:"filmagem de surf com drone · Saquarema, RJ",z:(p,d)=>`Oi! Vi a previsão no site. Vou surfar em ${p}${d?" no dia "+d:""}.`,z_topo:"Oi! Vim pelo site da DRONESAQUA."},
+en:{titulo:"Barrinha surf forecast, Saquarema · 15 days · DRONESAQUA",pular:"Skip to content",voltar:"‹ Home",h1:"Surf forecast",
+lead:"Best day and time to surf at Itaúna, Barrinha and Vila.",melhor_t:"Best day at each beach",mais:"Show 15 days",menos:"Show 7 days",como:p=>"How "+p.nome+" works",
+atual:"Updated ",as:" at ",mapa_t:"Next days",mapa_l:"Tap a square to see that day.",praias:"Beaches",
+top_t:"Best days",lista_t:"Day by day",lista_l:"Tap a day to see it hour by hour.",
+cat:{otimo:"Great",bom:"Good",regular:"Fair",fraco:"Poor"},inc:"Striped: low confidence",
+hoje:"today",amanha:"tomorrow",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+melhor_h:"best time",onda:"Wave",swell:"Swell",vento:"Wind",mare:"Tide",enchendo:"rising",vazando:"falling",
+tv:{terral:"offshore",lateral:"cross-shore",maral:"onshore",calmo:"calm","?":""},
+rosa:{N:"N",NE:"NE",L:"E",SE:"SE",S:"S",SO:"SW",O:"W",NO:"NW","?":"?"},
+mar:{seca:"low","média":"mid",cheia:"high"},
+conf:{alta:"High confidence",média:"Medium confidence",baixa:"Low confidence","tendência":"Trend only: may change a lot"},
+regra_mare:"Best tide: ",chuva:"rain",h1p:p=>"Surf forecast for "+p.nome,direto:"Page for each beach: ",
+na_praia:"at the beach",estimativa:"estimated set size at the break",swell2:"2nd swell",agua:"Water",
+roupa:{bermuda:"boardshorts or rash vest",lycra:"rash vest or top",longjohn:"long john",32:"3/2 wetsuit",43:"4/3 wetsuit"},
+g_mare:"Tide",g_vento:"Wind (km/h)",g_noite:"Night",g_jan:"Best time",nasce:"sunrise",poe:"sunset",
+cal:"Add to calendar",comp:"Share",ev:(p,n)=>`Surf at ${p.nome} (score ${n})`,
+comp_txt:(p,d,j,n)=>`Surf forecast: ${p}, ${d}, ${j} (score ${n}).`,
+aviso:'Model forecast: check the sea before you go. Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).',
+cta_t:"Surfing one of these days?",cta_l:"Message me on WhatsApp and tell me when and where you'll surf.",cta_b:"Message me on WhatsApp",cta_q:"Was I filmed? Find me",
+rod1:"drone surf filming · Saquarema, Brazil",z:(p,d)=>`Hi! I saw the forecast on your site. I'll be surfing ${p}${d?" on "+d:""}.`,z_topo:"Hi! I found you through the DRONESAQUA website."},
+es:{titulo:"Pronóstico de surf en Barrinha, Saquarema · 15 días · DRONESAQUA",pular:"Ir al contenido",voltar:"‹ Inicio",h1:"Pronóstico de surf",
+lead:"Mejor día y horario para surfear en Itaúna, Barrinha y Vila.",melhor_t:"Mejor día en cada playa",mais:"Ver 15 días",menos:"Ver solo 7 días",como:p=>"Cómo funciona "+p.nome,
+atual:"Actualizado el ",as:" a las ",mapa_t:"Próximos días",mapa_l:"Tocá un cuadrado para ver el día.",praias:"Playas",
+top_t:"Mejores días",lista_t:"Día a día",lista_l:"Tocá un día para verlo hora por hora.",
+cat:{otimo:"Excelente",bom:"Bueno",regular:"Regular",fraco:"Flojo"},inc:"Rayado: poca certeza",
+hoje:"hoy",amanha:"mañana",sem:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+melhor_h:"mejor horario",onda:"Ola",swell:"Swell",vento:"Viento",mare:"Marea",enchendo:"subiendo",vazando:"bajando",
+tv:{terral:"terral",lateral:"cruzado",maral:"de mar",calmo:"calmo","?":""},
+rosa:{N:"N",NE:"NE",L:"E",SE:"SE",S:"S",SO:"SO",O:"O",NO:"NO","?":"?"},
+mar:{seca:"baja","média":"media",cheia:"alta"},
+conf:{alta:"Certeza alta",média:"Certeza media",baixa:"Certeza baja","tendência":"Solo tendencia: puede cambiar bastante"},
+regra_mare:"Marea buena: ",chuva:"lluvia",h1p:p=>"Pronóstico de surf en "+p.nome,direto:"Página de cada playa: ",
+na_praia:"en la playa",estimativa:"estimación de la serie en la rompiente",swell2:"2º swell",agua:"Agua",
+roupa:{bermuda:"short o lycra",lycra:"lycra o top",longjohn:"long john",32:"traje 3/2",43:"traje 4/3"},
+g_mare:"Marea",g_vento:"Viento (km/h)",g_noite:"Noche",g_jan:"Mejor horario",nasce:"amanecer",poe:"atardecer",
+cal:"Agregar al calendario",comp:"Compartir",ev:(p,n)=>`Surf en ${p.nome} (nota ${n})`,
+comp_txt:(p,d,j,n)=>`Pronóstico de surf: ${p}, ${d}, ${j} (nota ${n}).`,
+aviso:'Pronóstico de modelo: mirá el mar antes de ir. Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).',
+cta_t:"¿Vas a surfear uno de estos días?",cta_l:"Escribime por WhatsApp y contame cuándo y dónde vas a surfear.",cta_b:"Escribir por WhatsApp",cta_q:"¿Me filmaste? Buscarme",
+rod1:"filmación de surf con dron · Saquarema, Brasil",z:(p,d)=>`¡Hola! Vi el pronóstico en el sitio. Voy a surfear en ${p}${d?" el día "+d:""}.`,z_topo:"¡Hola! Llegué por el sitio de DRONESAQUA."}
+};
+</script>
+<script src="/idioma.js"></script>
+<script>
+{
+const D={"gerado": "2026-12-16T23:05", "praias": {"itauna": {"nome": "Itaúna", "prep": "em", "sub": {"pt": "Point · esquerda do canto", "en": "The Point · left-hander", "es": "El Point · izquierda del rincón"}, "resumo": {"pt": "Swell de SE e S (também L), período de 10 s ou mais, terral fraco de N, NE ou NO. Segura de 1 m a mais de 3 m.", "en": "SE and S swell (E works too), 10 s+ period, light N, NE or NW offshore. Holds from 1 m to 3 m+.", "es": "Swell del SE y S (también del E), período de 10 s o más, terral suave del N, NE o NO. Aguanta de 1 m a más de 3 m."}, "mare": "seca a média enchendo; na cheia tem repuxo", "mare_en": "low to mid, rising; backwash on high tide", "dias": [{"dia": "2026-12-17", "frente": 1, "nota": 5.9, "cat": "regular", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 6.9, "onda": 0.86, "per": 7.5, "dsw": "S", "qual": 1, "praia_h": 1.2, "vento": 7, "dv": "SO", "tv": "calmo", "mare": "média", "ench": true, "chuva": 71, "disc": false}, "horas": [{"h": 6, "n": 6.9}, {"h": 7, "n": 6.5}, {"h": 8, "n": 4.4}, {"h": 9, "n": 2.6}, {"h": 10, "n": 1.5}, {"h": 11, "n": 1.7}, {"h": 12, "n": 1.7}, {"h": 13, "n": 1.3}, {"h": 14, "n": 1.7}, {"h": 15, "n": 2.3}, {"h": 16, "n": 2.8}, {"h": 17, "n": 3.3}, {"h": 18, "n": 2.9}]}, {"dia": "2026-12-18", "frente": 2, "nota": 4.5, "cat": "regular", "janela": [16, 19], "conf": "alta", "melhor": {"h": 18, "nota": 5.1, "onda": 1.04, "per": 7.4, "dsw": "S", "qual": 1, "praia_h": 1.4, "vento": 12, "dv": "L", "tv": "lateral", "mare": "média", "ench": true, "chuva": 47, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 3.4}, {"h": 9, "n": 3.4}, {"h": 10, "n": 2.9}, {"h": 11, "n": 2.3}, {"h": 12, "n": 2.2}, {"h": 13, "n": 4.4}, {"h": 14, "n": 2.8}, {"h": 15, "n": 2.9}, {"h": 16, "n": 3.4}, {"h": 17, "n": 5.0}, {"h": 18, "n": 5.1}]}, {"dia": "2026-12-19", "frente": 3, "nota": 5.9, "cat": "regular", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 6.2, "onda": 0.84, "per": 7.2, "dsw": "S", "qual": 1, "praia_h": 1.2, "vento": 5, "dv": "N", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 6.2}, {"h": 7, "n": 6.1}, {"h": 8, "n": 5.4}, {"h": 9, "n": 2}, {"h": 10, "n": 2.1}, {"h": 11, "n": 1.6}, {"h": 12, "n": 1.7}, {"h": 13, "n": 2.7}, {"h": 14, "n": 5.6}, {"h": 15, "n": 5.6}, {"h": 16, "n": 5.5}, {"h": 17, "n": 5.9}, {"h": 18, "n": 5.8}]}, {"dia": "2026-12-20", "frente": 4, "nota": 5.1, "cat": "regular", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 5.7, "onda": 0.66, "per": 6.5, "dsw": "S", "qual": 1, "praia_h": 0.9, "vento": 4, "dv": "N", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 2, "disc": false}, "horas": [{"h": 6, "n": 5.7}, {"h": 7, "n": 5.2}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 3.9}, {"h": 11, "n": 3.9}, {"h": 12, "n": 1.1}, {"h": 13, "n": 1.1}, {"h": 14, "n": 0.9}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 3.7}, {"h": 18, "n": 4.1}]}, {"dia": "2026-12-21", "frente": 5, "nota": 4.4, "cat": "fraco", "janela": [15, 18], "conf": "média", "melhor": {"h": 15, "nota": 4.4, "onda": 0.38, "per": 9.7, "dsw": "S", "qual": 2, "praia_h": 0.7, "vento": 8, "dv": "SO", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 78, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2.4}, {"h": 14, "n": 1.9}, {"h": 15, "n": 4.4}, {"h": 16, "n": 4.4}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-22", "frente": 6, "nota": 6.9, "cat": "bom", "janela": [7, 10], "conf": "média", "melhor": {"h": 9, "nota": 7.0, "onda": 0.7, "per": 8.7, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 5, "dv": "S", "tv": "calmo", "mare": "média", "ench": true, "chuva": 6, "disc": false}, "horas": [{"h": 6, "n": 6.4}, {"h": 7, "n": 6.9}, {"h": 8, "n": 6.9}, {"h": 9, "n": 7.0}, {"h": 10, "n": 6.4}, {"h": 11, "n": 3.2}, {"h": 12, "n": 3.0}, {"h": 13, "n": 3.0}, {"h": 14, "n": 3.2}, {"h": 15, "n": 3.2}, {"h": 16, "n": 3.8}, {"h": 17, "n": 6.7}, {"h": 18, "n": 6.7}]}, {"dia": "2026-12-23", "frente": 7, "nota": 6.0, "cat": "bom", "janela": [8, 11], "conf": "baixa", "melhor": {"h": 8, "nota": 6.0, "onda": 0.72, "per": 7.7, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 5, "dv": "L", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 5.6}, {"h": 7, "n": 5.6}, {"h": 8, "n": 6.0}, {"h": 9, "n": 6.0}, {"h": 10, "n": 6.0}, {"h": 11, "n": 5.4}, {"h": 12, "n": 4.8}, {"h": 13, "n": 4.8}, {"h": 14, "n": 4.8}, {"h": 15, "n": 2.2}, {"h": 16, "n": 5.3}, {"h": 17, "n": 5.6}, {"h": 18, "n": 5.6}]}, {"dia": "2026-12-24", "frente": 8, "nota": 5.1, "cat": "regular", "janela": [6, 9], "conf": "baixa", "melhor": {"h": 8, "nota": 5.2, "onda": 0.6, "per": 7.1, "dsw": "S", "qual": 1, "praia_h": 0.9, "vento": 2, "dv": "L", "tv": "calmo", "mare": "seca", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 4.9}, {"h": 7, "n": 5.1}, {"h": 8, "n": 5.2}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 1.5}, {"h": 14, "n": 1.2}, {"h": 15, "n": 1.0}, {"h": 16, "n": 1.7}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-25", "frente": 9, "nota": 3.9, "cat": "fraco", "janela": [9, 12], "conf": "baixa", "melhor": {"h": 11, "nota": 4.0, "onda": 0.78, "per": 4.6, "dsw": "L", "qual": 1, "praia_h": 0.9, "vento": 8, "dv": "NE", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 13, "disc": false}, "horas": [{"h": 6, "n": 3.0}, {"h": 7, "n": 3.4}, {"h": 8, "n": 3.4}, {"h": 9, "n": 3.8}, {"h": 10, "n": 3.9}, {"h": 11, "n": 4.0}, {"h": 12, "n": 2.6}, {"h": 13, "n": 2.0}, {"h": 14, "n": 1.4}, {"h": 15, "n": 1.4}, {"h": 16, "n": 1.5}, {"h": 17, "n": 3.5}, {"h": 18, "n": 3.9}]}, {"dia": "2026-12-26", "frente": 10, "nota": 5.7, "cat": "regular", "janela": [9, 12], "conf": "baixa", "melhor": {"h": 10, "nota": 5.8, "onda": 0.9, "per": 7.5, "dsw": "L", "qual": 1, "praia_h": 1.3, "vento": 6, "dv": "L", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 3, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 5.4}, {"h": 8, "n": 5.4}, {"h": 9, "n": 5.5}, {"h": 10, "n": 5.8}, {"h": 11, "n": 5.8}, {"h": 12, "n": 3.2}, {"h": 13, "n": 4.5}, {"h": 14, "n": 4.0}, {"h": 15, "n": 3.0}, {"h": 16, "n": 3.9}, {"h": 17, "n": 4.4}, {"h": 18, "n": 3.8}]}, {"dia": "2026-12-27", "frente": 11, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "tendência", "melhor": {"h": 6, "nota": 4.4, "onda": 0.42, "per": 9.7, "dsw": "S", "qual": 2, "praia_h": 0.8, "vento": 5, "dv": "NE", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 3.9}, {"h": 11, "n": 4.3}, {"h": 12, "n": 4.2}, {"h": 13, "n": 4.1}, {"h": 14, "n": 3.4}, {"h": 15, "n": 2.8}, {"h": 16, "n": 2.8}, {"h": 17, "n": 2.8}, {"h": 18, "n": 3.3}]}, {"dia": "2026-12-28", "frente": 12, "nota": 3.1, "cat": "fraco", "janela": [16, 19], "conf": "tendência", "melhor": {"h": 18, "nota": 4.1, "onda": 0.7, "per": 8.4, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 11, "dv": "L", "tv": "lateral", "mare": "cheia", "ench": false, "chuva": 22, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2.9}, {"h": 14, "n": 3.2}, {"h": 15, "n": 2.4}, {"h": 16, "n": 2.6}, {"h": 17, "n": 2.7}, {"h": 18, "n": 4.1}]}, {"dia": "2026-12-29", "frente": 13, "nota": 5.0, "cat": "regular", "janela": [10, 13], "conf": "tendência", "melhor": {"h": 12, "nota": 5.3, "onda": 0.72, "per": 6.5, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 6, "dv": "SE", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 20, "disc": false}, "horas": [{"h": 6, "n": 4.0}, {"h": 7, "n": 4.5}, {"h": 8, "n": 4.5}, {"h": 9, "n": 4.8}, {"h": 10, "n": 4.8}, {"h": 11, "n": 4.9}, {"h": 12, "n": 5.3}, {"h": 13, "n": 3.4}, {"h": 14, "n": 3.7}, {"h": 15, "n": 2.4}, {"h": 16, "n": 2.0}, {"h": 17, "n": 2.1}, {"h": 18, "n": 2.1}]}, {"dia": "2026-12-30", "frente": 14, "nota": 4.7, "cat": "regular", "janela": [8, 11], "conf": "tendência", "melhor": {"h": 9, "nota": 4.8, "onda": 0.7, "per": 6.5, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 5, "dv": "NE", "tv": "calmo", "mare": "média", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 4.7}, {"h": 7, "n": 4.0}, {"h": 8, "n": 4.5}, {"h": 9, "n": 4.8}, {"h": 10, "n": 4.8}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 3.6}, {"h": 15, "n": 3.7}, {"h": 16, "n": 3.2}, {"h": 17, "n": 2.9}, {"h": 18, "n": 3.2}]}, {"dia": "2026-12-31", "frente": 15, "nota": 7.1, "cat": "bom", "janela": [8, 11], "conf": "tendência", "melhor": {"h": 10, "nota": 7.3, "onda": 0.64, "per": 10.2, "dsw": "SE", "qual": 1, "praia_h": 1.1, "vento": 8, "dv": "SE", "tv": "calmo", "mare": "média", "ench": false, "chuva": 1, "disc": false}, "horas": [{"h": 6, "n": 7.1}, {"h": 7, "n": 7.0}, {"h": 8, "n": 7.0}, {"h": 9, "n": 7.0}, {"h": 10, "n": 7.3}, {"h": 11, "n": 4.5}, {"h": 12, "n": 4.3}, {"h": 13, "n": 4.3}, {"h": 14, "n": 4.8}, {"h": 15, "n": 4.0}, {"h": 16, "n": 4.0}, {"h": 17, "n": 4.8}, {"h": 18, "n": 4.3}]}], "mare_es": "baja a media, subiendo; con marea alta hay resaca"}, "barrinha": {"nome": "Barrinha", "prep": "na", "sub": {"pt": "direita pesada e tubular", "en": "heavy, hollow right-hander", "es": "derecha pesada y tubular"}, "resumo": {"pt": "Precisa de mar sólido: swell de S a SO, período de 10 s ou mais, terral de N ou NE ou vento calmo. Abaixo de ~1,2 m quase não quebra bem.", "en": "Needs solid swell: S to SW, 10 s+ period, N or NE offshore or no wind. Below ~1.2 m it rarely works.", "es": "Necesita mar sólido: swell del S al SO, período de 10 s o más, terral del N o NE o sin viento. Con menos de ~1,2 m casi no rompe bien."}, "mare": "baixa a média enchendo", "mare_en": "low to mid, rising", "dias": [{"dia": "2026-12-17", "frente": 1, "nota": 3.5, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 4.4, "onda": 0.86, "per": 7.5, "dsw": "S", "qual": 1, "praia_h": 1.2, "vento": 7, "dv": "SO", "tv": "calmo", "mare": "média", "ench": true, "chuva": 71, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.2}, {"h": 8, "n": 2}, {"h": 9, "n": 1.5}, {"h": 10, "n": 0.5}, {"h": 11, "n": 1.4}, {"h": 12, "n": 2.1}, {"h": 13, "n": 1.0}, {"h": 14, "n": 0.3}, {"h": 15, "n": 1.8}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-18", "frente": 2, "nota": 3.6, "cat": "fraco", "janela": [16, 19], "conf": "alta", "melhor": {"h": 18, "nota": 4.2, "onda": 1.04, "per": 7.4, "dsw": "S", "qual": 1, "praia_h": 1.4, "vento": 12, "dv": "L", "tv": "lateral", "mare": "média", "ench": true, "chuva": 47, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 1.8}, {"h": 11, "n": 0.5}, {"h": 12, "n": 1.3}, {"h": 13, "n": 2.9}, {"h": 14, "n": 1.9}, {"h": 15, "n": 2.0}, {"h": 16, "n": 2.4}, {"h": 17, "n": 4.1}, {"h": 18, "n": 4.2}]}, {"dia": "2026-12-19", "frente": 3, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 4.4, "onda": 0.84, "per": 7.2, "dsw": "S", "qual": 1, "praia_h": 1.2, "vento": 5, "dv": "N", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 1.7}, {"h": 11, "n": 1.1}, {"h": 12, "n": 1.0}, {"h": 13, "n": 2.0}, {"h": 14, "n": 4.4}, {"h": 15, "n": 4.4}, {"h": 16, "n": 4.4}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-20", "frente": 4, "nota": 3.3, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 4.4, "onda": 0.66, "per": 6.5, "dsw": "S", "qual": 1, "praia_h": 0.9, "vento": 4, "dv": "N", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 2, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 3.4}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 1.0}, {"h": 13, "n": 1.0}, {"h": 14, "n": 0.9}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2.5}, {"h": 18, "n": 2.9}]}, {"dia": "2026-12-21", "frente": 5, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 2, "onda": 0.3, "per": 11.0, "dsw": "S", "qual": 2, "praia_h": 0.6, "vento": 3, "dv": "NE", "tv": "calmo", "mare": "seca", "ench": false, "chuva": 4, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 1.9}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-22", "frente": 6, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 4.4, "onda": 0.66, "per": 8.8, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 2, "dv": "NO", "tv": "calmo", "mare": "média", "ench": false, "chuva": 2, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 2.1}, {"h": 12, "n": 1.9}, {"h": 13, "n": 1.9}, {"h": 14, "n": 2.0}, {"h": 15, "n": 2.1}, {"h": 16, "n": 2.6}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-23", "frente": 7, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "baixa", "melhor": {"h": 6, "nota": 4.4, "onda": 0.74, "per": 7.7, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 2, "dv": "L", "tv": "calmo", "mare": "média", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 4.4}, {"h": 12, "n": 3.9}, {"h": 13, "n": 3.9}, {"h": 14, "n": 3.9}, {"h": 15, "n": 1.4}, {"h": 16, "n": 4.4}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-24", "frente": 8, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "baixa", "melhor": {"h": 6, "nota": 2, "onda": 0.62, "per": 7.0, "dsw": "S", "qual": 1, "praia_h": 0.9, "vento": 4, "dv": "NE", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 3, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 0.5}, {"h": 14, "n": 0.6}, {"h": 15, "n": 0.7}, {"h": 16, "n": 1.1}, {"h": 17, "n": 1.4}, {"h": 18, "n": 2}]}, {"dia": "2026-12-25", "frente": 9, "nota": 2.9, "cat": "fraco", "janela": [9, 12], "conf": "baixa", "melhor": {"h": 9, "nota": 2.9, "onda": 0.72, "per": 4.4, "dsw": "L", "qual": 1, "praia_h": 0.9, "vento": 7, "dv": "NE", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 2, "disc": false}, "horas": [{"h": 6, "n": 2.2}, {"h": 7, "n": 2.5}, {"h": 8, "n": 2.5}, {"h": 9, "n": 2.9}, {"h": 10, "n": 2.9}, {"h": 11, "n": 2.9}, {"h": 12, "n": 1.5}, {"h": 13, "n": 0.9}, {"h": 14, "n": 0.3}, {"h": 15, "n": 0.3}, {"h": 16, "n": 0.3}, {"h": 17, "n": 2.2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-26", "frente": 10, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "baixa", "melhor": {"h": 6, "nota": 2, "onda": 0.32, "per": 10.0, "dsw": "S", "qual": 2, "praia_h": 0.6, "vento": 6, "dv": "NE", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 1.3}, {"h": 15, "n": 2.3}, {"h": 16, "n": 1.4}, {"h": 17, "n": 1.2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-27", "frente": 11, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "tendência", "melhor": {"h": 6, "nota": 2, "onda": 0.42, "per": 9.7, "dsw": "S", "qual": 2, "praia_h": 0.8, "vento": 5, "dv": "NE", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 2}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-28", "frente": 12, "nota": 2.5, "cat": "fraco", "janela": [16, 19], "conf": "tendência", "melhor": {"h": 18, "nota": 3.4, "onda": 0.7, "per": 8.4, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 11, "dv": "L", "tv": "lateral", "mare": "cheia", "ench": false, "chuva": 22, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 0.8}, {"h": 14, "n": 1.4}, {"h": 15, "n": 1.9}, {"h": 16, "n": 2.0}, {"h": 17, "n": 2.0}, {"h": 18, "n": 3.4}]}, {"dia": "2026-12-29", "frente": 13, "nota": 3.4, "cat": "fraco", "janela": [10, 13], "conf": "tendência", "melhor": {"h": 12, "nota": 3.7, "onda": 0.72, "per": 6.5, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 6, "dv": "SE", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 20, "disc": false}, "horas": [{"h": 6, "n": 2.5}, {"h": 7, "n": 3.0}, {"h": 8, "n": 3.0}, {"h": 9, "n": 3.3}, {"h": 10, "n": 3.3}, {"h": 11, "n": 3.3}, {"h": 12, "n": 3.7}, {"h": 13, "n": 1.0}, {"h": 14, "n": 1.5}, {"h": 15, "n": 1.9}, {"h": 16, "n": 1.4}, {"h": 17, "n": 1.5}, {"h": 18, "n": 1.5}]}, {"dia": "2026-12-30", "frente": 14, "nota": 3.2, "cat": "fraco", "janela": [8, 11], "conf": "tendência", "melhor": {"h": 9, "nota": 3.3, "onda": 0.7, "per": 6.5, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 5, "dv": "NE", "tv": "calmo", "mare": "média", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 3.1}, {"h": 7, "n": 2.5}, {"h": 8, "n": 3.0}, {"h": 9, "n": 3.3}, {"h": 10, "n": 3.3}, {"h": 11, "n": 2}, {"h": 12, "n": 1.7}, {"h": 13, "n": 1.8}, {"h": 14, "n": 1.7}, {"h": 15, "n": 1.8}, {"h": 16, "n": 1.4}, {"h": 17, "n": 1.1}, {"h": 18, "n": 1.4}]}, {"dia": "2026-12-31", "frente": 15, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "tendência", "melhor": {"h": 6, "nota": 2, "onda": 0.64, "per": 10.4, "dsw": "SE", "qual": 1, "praia_h": 1.1, "vento": 3, "dv": "NE", "tv": "calmo", "mare": "média", "ench": true, "chuva": 1, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 1.8}, {"h": 12, "n": 1.6}, {"h": 13, "n": 1.6}, {"h": 14, "n": 2}, {"h": 15, "n": 1.5}, {"h": 16, "n": 1.4}, {"h": 17, "n": 2.2}, {"h": 18, "n": 1.6}]}], "mare_es": "baja a media, subiendo"}, "vila": {"nome": "Vila", "prep": "na", "sub": {"pt": "\"Pipe Vila\", embaixo da igreja", "en": "\"Pipe Vila\", below the church", "es": "\"Pipe Vila\", debajo de la iglesia"}, "resumo": {"pt": "Swell de SE e S (também L), período de 10 s ou mais, vento de N, NE ou NO. A pedra da igreja protege do nordeste.", "en": "SE and S swell (E works too), 10 s+ period, N, NE or NW wind. The church rock shelters it from the northeast.", "es": "Swell del SE y S (también del E), período de 10 s o más, viento del N, NE o NO. La piedra de la iglesia la protege del noreste."}, "mare": "seca enchendo, média a baixa", "mare_en": "low and rising, low to mid", "dias": [{"dia": "2026-12-17", "frente": 1, "nota": 5.9, "cat": "regular", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 6.5, "onda": 0.86, "per": 7.5, "dsw": "S", "qual": 1, "praia_h": 1.2, "vento": 7, "dv": "SO", "tv": "calmo", "mare": "média", "ench": true, "chuva": 71, "disc": false}, "horas": [{"h": 6, "n": 6.5}, {"h": 7, "n": 6.5}, {"h": 8, "n": 4.7}, {"h": 9, "n": 2.6}, {"h": 10, "n": 1.4}, {"h": 11, "n": 1.8}, {"h": 12, "n": 2.0}, {"h": 13, "n": 1.5}, {"h": 14, "n": 1.6}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-18", "frente": 2, "nota": 4.7, "cat": "regular", "janela": [16, 19], "conf": "alta", "melhor": {"h": 17, "nota": 5.3, "onda": 1.02, "per": 7.5, "dsw": "S", "qual": 1, "praia_h": 1.4, "vento": 14, "dv": "L", "tv": "lateral", "mare": "seca", "ench": true, "chuva": 62, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 3.0}, {"h": 11, "n": 1.9}, {"h": 12, "n": 1.9}, {"h": 13, "n": 4.1}, {"h": 14, "n": 2.9}, {"h": 15, "n": 3.1}, {"h": 16, "n": 3.6}, {"h": 17, "n": 5.3}, {"h": 18, "n": 5.3}]}, {"dia": "2026-12-19", "frente": 3, "nota": 5.5, "cat": "regular", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 5.9, "onda": 0.84, "per": 7.2, "dsw": "S", "qual": 1, "praia_h": 1.2, "vento": 5, "dv": "N", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 5.9}, {"h": 7, "n": 5.7}, {"h": 8, "n": 5.0}, {"h": 9, "n": 2}, {"h": 10, "n": 1.6}, {"h": 11, "n": 1.0}, {"h": 12, "n": 1.1}, {"h": 13, "n": 2.1}, {"h": 14, "n": 4.4}, {"h": 15, "n": 4.4}, {"h": 16, "n": 4.4}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-20", "frente": 4, "nota": 3.6, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 4.4, "onda": 0.66, "per": 6.5, "dsw": "S", "qual": 1, "praia_h": 0.9, "vento": 4, "dv": "N", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 2, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 1.3}, {"h": 13, "n": 1.2}, {"h": 14, "n": 1.1}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 3.1}, {"h": 18, "n": 3.6}]}, {"dia": "2026-12-21", "frente": 5, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 2, "onda": 0.3, "per": 11.0, "dsw": "S", "qual": 2, "praia_h": 0.6, "vento": 3, "dv": "NE", "tv": "calmo", "mare": "seca", "ench": false, "chuva": 4, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 2.0}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-22", "frente": 6, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "média", "melhor": {"h": 6, "nota": 4.4, "onda": 0.66, "per": 8.8, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 2, "dv": "NO", "tv": "calmo", "mare": "média", "ench": false, "chuva": 2, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 2.4}, {"h": 12, "n": 2.2}, {"h": 13, "n": 2.2}, {"h": 14, "n": 2.3}, {"h": 15, "n": 2.4}, {"h": 16, "n": 2.9}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-23", "frente": 7, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "baixa", "melhor": {"h": 6, "nota": 4.4, "onda": 0.74, "per": 7.7, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 2, "dv": "L", "tv": "calmo", "mare": "média", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 4.4}, {"h": 12, "n": 4.3}, {"h": 13, "n": 4.3}, {"h": 14, "n": 4.3}, {"h": 15, "n": 1.8}, {"h": 16, "n": 4.4}, {"h": 17, "n": 4.4}, {"h": 18, "n": 4.4}]}, {"dia": "2026-12-24", "frente": 8, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "baixa", "melhor": {"h": 6, "nota": 4.4, "onda": 0.62, "per": 7.0, "dsw": "S", "qual": 1, "praia_h": 0.9, "vento": 4, "dv": "NE", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 3, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 1.6}, {"h": 14, "n": 1.3}, {"h": 15, "n": 1.1}, {"h": 16, "n": 1.8}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-25", "frente": 9, "nota": 3.3, "cat": "fraco", "janela": [10, 13], "conf": "baixa", "melhor": {"h": 12, "nota": 3.4, "onda": 0.8, "per": 4.7, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 8, "dv": "NE", "tv": "lateral", "mare": "média", "ench": true, "chuva": 20, "disc": false}, "horas": [{"h": 6, "n": 2.4}, {"h": 7, "n": 2.8}, {"h": 8, "n": 2.8}, {"h": 9, "n": 3.2}, {"h": 10, "n": 3.2}, {"h": 11, "n": 3.2}, {"h": 12, "n": 3.4}, {"h": 13, "n": 2.8}, {"h": 14, "n": 2.3}, {"h": 15, "n": 2.3}, {"h": 16, "n": 2.5}, {"h": 17, "n": 3.0}, {"h": 18, "n": 3.4}]}, {"dia": "2026-12-26", "frente": 10, "nota": 2.9, "cat": "fraco", "janela": [13, 16], "conf": "baixa", "melhor": {"h": 13, "nota": 3.5, "onda": 0.86, "per": 8.2, "dsw": "SE", "qual": 1, "praia_h": 1.3, "vento": 10, "dv": "SE", "tv": "maral", "mare": "média", "ench": true, "chuva": 17, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 3.5}, {"h": 14, "n": 3.1}, {"h": 15, "n": 2.2}, {"h": 16, "n": 3.0}, {"h": 17, "n": 3.2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-27", "frente": 11, "nota": 2, "cat": "fraco", "janela": [6, 9], "conf": "tendência", "melhor": {"h": 6, "nota": 2, "onda": 0.42, "per": 9.7, "dsw": "S", "qual": 2, "praia_h": 0.8, "vento": 5, "dv": "NE", "tv": "calmo", "mare": "cheia", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 2}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-28", "frente": 12, "nota": 2.5, "cat": "fraco", "janela": [16, 19], "conf": "tendência", "melhor": {"h": 18, "nota": 3.4, "onda": 0.7, "per": 8.4, "dsw": "S", "qual": 1, "praia_h": 1.1, "vento": 11, "dv": "L", "tv": "lateral", "mare": "cheia", "ench": false, "chuva": 22, "disc": false}, "horas": [{"h": 6, "n": 2}, {"h": 7, "n": 2}, {"h": 8, "n": 2}, {"h": 9, "n": 2}, {"h": 10, "n": 2}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2.2}, {"h": 14, "n": 2.7}, {"h": 15, "n": 1.9}, {"h": 16, "n": 2.0}, {"h": 17, "n": 2.1}, {"h": 18, "n": 3.4}]}, {"dia": "2026-12-29", "frente": 13, "nota": 4.0, "cat": "fraco", "janela": [10, 13], "conf": "tendência", "melhor": {"h": 12, "nota": 4.3, "onda": 0.72, "per": 6.5, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 6, "dv": "SE", "tv": "calmo", "mare": "seca", "ench": true, "chuva": 20, "disc": false}, "horas": [{"h": 6, "n": 3.1}, {"h": 7, "n": 3.6}, {"h": 8, "n": 3.6}, {"h": 9, "n": 3.9}, {"h": 10, "n": 3.9}, {"h": 11, "n": 3.9}, {"h": 12, "n": 4.3}, {"h": 13, "n": 2.4}, {"h": 14, "n": 2.8}, {"h": 15, "n": 1.8}, {"h": 16, "n": 1.3}, {"h": 17, "n": 1.5}, {"h": 18, "n": 1.6}]}, {"dia": "2026-12-30", "frente": 14, "nota": 3.8, "cat": "fraco", "janela": [8, 11], "conf": "tendência", "melhor": {"h": 9, "nota": 3.9, "onda": 0.7, "per": 6.5, "dsw": "L", "qual": 1, "praia_h": 1.0, "vento": 5, "dv": "NE", "tv": "calmo", "mare": "média", "ench": false, "chuva": 0, "disc": false}, "horas": [{"h": 6, "n": 3.7}, {"h": 7, "n": 3.1}, {"h": 8, "n": 3.6}, {"h": 9, "n": 3.9}, {"h": 10, "n": 3.9}, {"h": 11, "n": 2}, {"h": 12, "n": 2}, {"h": 13, "n": 2}, {"h": 14, "n": 2}, {"h": 15, "n": 2}, {"h": 16, "n": 2}, {"h": 17, "n": 2}, {"h": 18, "n": 2}]}, {"dia": "2026-12-31", "frente": 15, "nota": 4.4, "cat": "fraco", "janela": [6, 9], "conf": "tendência", "melhor": {"h": 6, "nota": 4.4, "onda": 0.64, "per": 10.4, "dsw": "SE", "qual": 1, "praia_h": 1.1, "vento": 3, "dv": "NE", "tv": "calmo", "mare": "média", "ench": true, "chuva": 1, "disc": false}, "horas": [{"h": 6, "n": 4.4}, {"h": 7, "n": 4.4}, {"h": 8, "n": 4.4}, {"h": 9, "n": 4.4}, {"h": 10, "n": 4.4}, {"h": 11, "n": 3.5}, {"h": 12, "n": 3.3}, {"h": 13, "n": 3.3}, {"h": 14, "n": 3.7}, {"h": 15, "n": 3.1}, {"h": 16, "n": 3.0}, {"h": 17, "n": 3.8}, {"h": 18, "n": 3.2}]}], "mare_es": "baja y subiendo, media a baja"}}, "comum": {"2026-12-16": {"sol": ["04:59", "18:31"], "agua": 24.7, "roupa": "bermuda", "horas": [{"h": 5, "m": 0.1, "v": 3, "dv": 335, "r": 5}, {"h": 6, "m": 0.18, "v": 4, "dv": 352, "r": 8}, {"h": 7, "m": 0.21, "v": 5, "dv": 29, "r": 12}, {"h": 8, "m": 0.2, "v": 7, "dv": 25, "r": 16}, {"h": 9, "m": 0.16, "v": 5, "dv": 72, "r": 18}, {"h": 10, "m": 0.11, "v": 6, "dv": 108, "r": 18}, {"h": 11, "m": 0.05, "v": 9, "dv": 141, "r": 23}, {"h": 12, "m": -0.01, "v": 10, "dv": 153, "r": 24}, {"h": 13, "m": -0.04, "v": 10, "dv": 163, "r": 26}, {"h": 14, "m": -0.02, "v": 9, "dv": 168, "r": 23}, {"h": 15, "m": 0.05, "v": 11, "dv": 206, "r": 22}, {"h": 16, "m": 0.13, "v": 16, "dv": 226, "r": 36}, {"h": 17, "m": 0.21, "v": 10, "dv": 270, "r": 33}, {"h": 18, "m": 0.25, "v": 13, "dv": 260, "r": 24}, {"h": 19, "m": 0.26, "v": 7, "dv": 269, "r": 24}]}, "2026-12-17": {"sol": ["05:00", "18:32"], "agua": 25.1, "roupa": "bermuda", "horas": [{"h": 5, "m": 0.03, "v": 3, "dv": 264, "r": 8}, {"h": 6, "m": 0.12, "v": 7, "dv": 228, "r": 13}, {"h": 7, "m": 0.2, "v": 5, "dv": 228, "r": 15}, {"h": 8, "m": 0.23, "v": 7, "dv": 203, "r": 20}, {"h": 9, "m": 0.24, "v": 9, "dv": 206, "r": 24}, {"h": 10, "m": 0.21, "v": 12, "dv": 206, "r": 28}, {"h": 11, "m": 0.16, "v": 12, "dv": 195, "r": 27}, {"h": 12, "m": 0.09, "v": 12, "dv": 152, "r": 28}, {"h": 13, "m": 0.03, "v": 18, "dv": 158, "r": 36}, {"h": 14, "m": 0.0, "v": 22, "dv": 169, "r": 44}, {"h": 15, "m": 0.0, "v": 17, "dv": 170, "r": 41}, {"h": 16, "m": 0.04, "v": 13, "dv": 157, "r": 33}, {"h": 17, "m": 0.12, "v": 10, "dv": 155, "r": 24}, {"h": 18, "m": 0.19, "v": 8, "dv": 153, "r": 18}, {"h": 19, "m": 0.25, "v": 6, "dv": 140, "r": 15}]}, "2026-12-18": {"sol": ["05:00", "18:32"], "agua": 24.4, "roupa": "bermuda", "horas": [{"h": 5, "m": -0.09, "v": 5, "dv": 50, "r": 13}, {"h": 6, "m": 0.01, "v": 7, "dv": 41, "r": 14}, {"h": 7, "m": 0.12, "v": 9, "dv": 49, "r": 18}, {"h": 8, "m": 0.21, "v": 10, "dv": 71, "r": 23}, {"h": 9, "m": 0.26, "v": 11, "dv": 64, "r": 24}, {"h": 10, "m": 0.28, "v": 9, "dv": 89, "r": 24}, {"h": 11, "m": 0.25, "v": 14, "dv": 126, "r": 30}, {"h": 12, "m": 0.19, "v": 16, "dv": 131, "r": 36}, {"h": 13, "m": 0.11, "v": 13, "dv": 113, "r": 34}, {"h": 14, "m": 0.01, "v": 14, "dv": 118, "r": 32}, {"h": 15, "m": -0.05, "v": 14, "dv": 105, "r": 33}, {"h": 16, "m": -0.07, "v": 15, "dv": 101, "r": 32}, {"h": 17, "m": -0.03, "v": 14, "dv": 97, "r": 31}, {"h": 18, "m": 0.04, "v": 12, "dv": 88, "r": 29}, {"h": 19, "m": 0.13, "v": 12, "dv": 79, "r": 25}]}, "2026-12-19": {"sol": ["05:00", "18:33"], "agua": 24.5, "roupa": "bermuda", "horas": [{"h": 5, "m": -0.24, "v": 1, "dv": 79, "r": 1}, {"h": 6, "m": -0.16, "v": 5, "dv": 21, "r": 13}, {"h": 7, "m": -0.06, "v": 6, "dv": 14, "r": 16}, {"h": 8, "m": 0.06, "v": 7, "dv": 42, "r": 18}, {"h": 9, "m": 0.16, "v": 7, "dv": 84, "r": 19}, {"h": 10, "m": 0.22, "v": 9, "dv": 130, "r": 23}, {"h": 11, "m": 0.24, "v": 13, "dv": 157, "r": 31}, {"h": 12, "m": 0.21, "v": 13, "dv": 160, "r": 32}, {"h": 13, "m": 0.12, "v": 9, "dv": 146, "r": 31}, {"h": 14, "m": 0.01, "v": 5, "dv": 148, "r": 23}, {"h": 15, "m": -0.12, "v": 4, "dv": 145, "r": 16}, {"h": 16, "m": -0.21, "v": 1, "dv": 127, "r": 14}, {"h": 17, "m": -0.24, "v": 4, "dv": 67, "r": 10}, {"h": 18, "m": -0.18, "v": 4, "dv": 125, "r": 10}, {"h": 19, "m": -0.08, "v": 2, "dv": 150, "r": 7}]}, "2026-12-20": {"sol": ["05:01", "18:34"], "agua": 25.2, "roupa": "bermuda", "horas": [{"h": 5, "m": -0.32, "v": 3, "dv": 14, "r": 7}, {"h": 6, "m": -0.32, "v": 4, "dv": 21, "r": 10}, {"h": 7, "m": -0.24, "v": 3, "dv": 47, "r": 11}, {"h": 8, "m": -0.11, "v": 5, "dv": 68, "r": 15}, {"h": 9, "m": 0.03, "v": 6, "dv": 70, "r": 17}, {"h": 10, "m": 0.15, "v": 5, "dv": 108, "r": 19}, {"h": 11, "m": 0.22, "v": 7, "dv": 151, "r": 21}, {"h": 12, "m": 0.24, "v": 10, "dv": 167, "r": 23}, {"h": 13, "m": 0.18, "v": 10, "dv": 172, "r": 27}, {"h": 14, "m": 0.08, "v": 9, "dv": 175, "r": 30}, {"h": 15, "m": -0.07, "v": 8, "dv": 179, "r": 32}, {"h": 16, "m": -0.23, "v": 6, "dv": 183, "r": 29}, {"h": 17, "m": -0.34, "v": 5, "dv": 188, "r": 24}, {"h": 18, "m": -0.35, "v": 4, "dv": 199, "r": 19}, {"h": 19, "m": -0.27, "v": 4, "dv": 219, "r": 15}]}, "2026-12-21": {"sol": ["05:01", "18:34"], "agua": 25.9, "roupa": "bermuda", "horas": [{"h": 5, "m": -0.19, "v": 3, "dv": 50, "r": 7}, {"h": 6, "m": -0.29, "v": 3, "dv": 63, "r": 8}, {"h": 7, "m": -0.29, "v": 2, "dv": 99, "r": 10}, {"h": 8, "m": -0.19, "v": 3, "dv": 144, "r": 12}, {"h": 9, "m": -0.04, "v": 5, "dv": 169, "r": 16}, {"h": 10, "m": 0.11, "v": 7, "dv": 184, "r": 20}, {"h": 11, "m": 0.24, "v": 10, "dv": 193, "r": 25}, {"h": 12, "m": 0.29, "v": 11, "dv": 199, "r": 28}, {"h": 13, "m": 0.28, "v": 11, "dv": 206, "r": 29}, {"h": 14, "m": 0.19, "v": 9, "dv": 218, "r": 28}, {"h": 15, "m": 0.05, "v": 8, "dv": 227, "r": 27}, {"h": 16, "m": -0.15, "v": 6, "dv": 225, "r": 25}, {"h": 17, "m": -0.34, "v": 5, "dv": 214, "r": 22}, {"h": 18, "m": -0.46, "v": 4, "dv": 196, "r": 19}, {"h": 19, "m": -0.47, "v": 2, "dv": 162, "r": 15}]}, "2026-12-22": {"sol": ["05:02", "18:35"], "agua": 26.8, "roupa": "bermuda", "horas": [{"h": 5, "m": -0.05, "v": 2, "dv": 333, "r": 5}, {"h": 6, "m": -0.25, "v": 2, "dv": 329, "r": 7}, {"h": 7, "m": -0.35, "v": 1, "dv": 281, "r": 9}, {"h": 8, "m": -0.33, "v": 2, "dv": 189, "r": 12}, {"h": 9, "m": -0.21, "v": 5, "dv": 178, "r": 16}, {"h": 10, "m": -0.03, "v": 7, "dv": 174, "r": 20}, {"h": 11, "m": 0.13, "v": 9, "dv": 172, "r": 26}, {"h": 12, "m": 0.25, "v": 11, "dv": 171, "r": 29}, {"h": 13, "m": 0.28, "v": 11, "dv": 170, "r": 29}, {"h": 14, "m": 0.24, "v": 10, "dv": 168, "r": 27}, {"h": 15, "m": 0.13, "v": 10, "dv": 167, "r": 26}, {"h": 16, "m": -0.06, "v": 10, "dv": 163, "r": 26}, {"h": 17, "m": -0.28, "v": 8, "dv": 158, "r": 27}, {"h": 18, "m": -0.49, "v": 5, "dv": 147, "r": 27}, {"h": 19, "m": -0.6, "v": 3, "dv": 123, "r": 26}]}, "2026-12-23": {"sol": ["05:02", "18:35"], "agua": 25.4, "roupa": "bermuda", "horas": [{"h": 5, "m": 0.17, "v": 1, "dv": 51, "r": 8}, {"h": 6, "m": -0.06, "v": 2, "dv": 94, "r": 10}, {"h": 7, "m": -0.25, "v": 4, "dv": 102, "r": 12}, {"h": 8, "m": -0.33, "v": 5, "dv": 108, "r": 14}, {"h": 9, "m": -0.28, "v": 6, "dv": 114, "r": 16}, {"h": 10, "m": -0.13, "v": 5, "dv": 126, "r": 18}, {"h": 11, "m": 0.06, "v": 4, "dv": 150, "r": 20}, {"h": 12, "m": 0.23, "v": 5, "dv": 187, "r": 23}, {"h": 13, "m": 0.32, "v": 6, "dv": 210, "r": 25}, {"h": 14, "m": 0.32, "v": 8, "dv": 223, "r": 27}, {"h": 15, "m": 0.24, "v": 8, "dv": 229, "r": 28}, {"h": 16, "m": 0.08, "v": 8, "dv": 233, "r": 30}, {"h": 17, "m": -0.13, "v": 7, "dv": 241, "r": 30}, {"h": 18, "m": -0.38, "v": 5, "dv": 251, "r": 31}, {"h": 19, "m": -0.58, "v": 3, "dv": 270, "r": 30}]}, "2026-12-24": {"sol": ["05:03", "18:35"], "agua": 22.8, "roupa": "lycra", "horas": [{"h": 5, "m": 0.35, "v": 5, "dv": 30, "r": 11}, {"h": 6, "m": 0.14, "v": 4, "dv": 34, "r": 11}, {"h": 7, "m": -0.08, "v": 3, "dv": 50, "r": 12}, {"h": 8, "m": -0.25, "v": 2, "dv": 85, "r": 13}, {"h": 9, "m": -0.3, "v": 2, "dv": 122, "r": 14}, {"h": 10, "m": -0.21, "v": 4, "dv": 141, "r": 16}, {"h": 11, "m": -0.04, "v": 6, "dv": 147, "r": 18}, {"h": 12, "m": 0.15, "v": 8, "dv": 150, "r": 20}, {"h": 13, "m": 0.29, "v": 9, "dv": 151, "r": 23}, {"h": 14, "m": 0.34, "v": 10, "dv": 151, "r": 25}, {"h": 15, "m": 0.3, "v": 11, "dv": 150, "r": 27}, {"h": 16, "m": 0.18, "v": 10, "dv": 149, "r": 27}, {"h": 17, "m": 0.0, "v": 9, "dv": 146, "r": 28}, {"h": 18, "m": -0.23, "v": 7, "dv": 138, "r": 28}, {"h": 19, "m": -0.47, "v": 5, "dv": 124, "r": 27}]}, "2026-12-25": {"sol": ["05:03", "18:36"], "agua": 22.7, "roupa": "lycra", "horas": [{"h": 5, "m": 0.42, "v": 8, "dv": 38, "r": 18}, {"h": 6, "m": 0.28, "v": 8, "dv": 40, "r": 19}, {"h": 7, "m": 0.08, "v": 8, "dv": 41, "r": 22}, {"h": 8, "m": -0.13, "v": 7, "dv": 45, "r": 24}, {"h": 9, "m": -0.26, "v": 7, "dv": 48, "r": 25}, {"h": 10, "m": -0.25, "v": 8, "dv": 53, "r": 26}, {"h": 11, "m": -0.13, "v": 8, "dv": 58, "r": 26}, {"h": 12, "m": 0.06, "v": 8, "dv": 63, "r": 26}, {"h": 13, "m": 0.25, "v": 9, "dv": 66, "r": 25}, {"h": 14, "m": 0.36, "v": 9, "dv": 68, "r": 25}, {"h": 15, "m": 0.38, "v": 9, "dv": 69, "r": 25}, {"h": 16, "m": 0.3, "v": 9, "dv": 68, "r": 25}, {"h": 17, "m": 0.15, "v": 8, "dv": 64, "r": 24}, {"h": 18, "m": -0.04, "v": 7, "dv": 58, "r": 24}, {"h": 19, "m": -0.26, "v": 6, "dv": 50, "r": 24}]}, "2026-12-26": {"sol": ["05:04", "18:36"], "agua": null, "roupa": null, "horas": [{"h": 5, "m": 0.44, "v": 6, "dv": 39, "r": 14}, {"h": 6, "m": 0.32, "v": 6, "dv": 44, "r": 14}, {"h": 7, "m": 0.16, "v": 6, "dv": 49, "r": 15}, {"h": 8, "m": -0.02, "v": 6, "dv": 58, "r": 16}, {"h": 9, "m": -0.16, "v": 5, "dv": 69, "r": 17}, {"h": 10, "m": -0.21, "v": 6, "dv": 85, "r": 19}, {"h": 11, "m": -0.15, "v": 7, "dv": 101, "r": 22}, {"h": 12, "m": 0.0, "v": 8, "dv": 113, "r": 25}, {"h": 13, "m": 0.2, "v": 10, "dv": 120, "r": 28}, {"h": 14, "m": 0.36, "v": 11, "dv": 123, "r": 30}, {"h": 15, "m": 0.44, "v": 12, "dv": 123, "r": 32}, {"h": 16, "m": 0.41, "v": 11, "dv": 118, "r": 32}, {"h": 17, "m": 0.3, "v": 9, "dv": 105, "r": 31}, {"h": 18, "m": 0.13, "v": 8, "dv": 84, "r": 31}, {"h": 19, "m": -0.08, "v": 8, "dv": 59, "r": 29}]}, "2026-12-27": {"sol": ["05:05", "18:37"], "agua": null, "roupa": null, "horas": [{"h": 5, "m": 0.42, "v": 5, "dv": 43, "r": 17}, {"h": 6, "m": 0.35, "v": 5, "dv": 52, "r": 18}, {"h": 7, "m": 0.23, "v": 6, "dv": 61, "r": 18}, {"h": 8, "m": 0.09, "v": 6, "dv": 68, "r": 19}, {"h": 9, "m": -0.06, "v": 7, "dv": 74, "r": 20}, {"h": 10, "m": -0.16, "v": 8, "dv": 81, "r": 22}, {"h": 11, "m": -0.16, "v": 10, "dv": 90, "r": 24}, {"h": 12, "m": -0.07, "v": 12, "dv": 95, "r": 26}, {"h": 13, "m": 0.09, "v": 14, "dv": 99, "r": 29}, {"h": 14, "m": 0.27, "v": 15, "dv": 100, "r": 31}, {"h": 15, "m": 0.39, "v": 16, "dv": 98, "r": 33}, {"h": 16, "m": 0.42, "v": 16, "dv": 92, "r": 34}, {"h": 17, "m": 0.36, "v": 15, "dv": 82, "r": 34}, {"h": 18, "m": 0.23, "v": 15, "dv": 70, "r": 35}, {"h": 19, "m": 0.06, "v": 16, "dv": 58, "r": 35}]}, "2026-12-28": {"sol": ["05:05", "18:37"], "agua": null, "roupa": null, "horas": [{"h": 5, "m": 0.35, "v": 9, "dv": 34, "r": 28}, {"h": 6, "m": 0.33, "v": 8, "dv": 37, "r": 27}, {"h": 7, "m": 0.26, "v": 7, "dv": 42, "r": 24}, {"h": 8, "m": 0.15, "v": 6, "dv": 49, "r": 23}, {"h": 9, "m": 0.03, "v": 6, "dv": 61, "r": 22}, {"h": 10, "m": -0.07, "v": 6, "dv": 79, "r": 22}, {"h": 11, "m": -0.13, "v": 6, "dv": 101, "r": 23}, {"h": 12, "m": -0.11, "v": 8, "dv": 114, "r": 24}, {"h": 13, "m": 0.0, "v": 10, "dv": 122, "r": 26}, {"h": 14, "m": 0.15, "v": 12, "dv": 125, "r": 27}, {"h": 15, "m": 0.29, "v": 12, "dv": 123, "r": 28}, {"h": 16, "m": 0.37, "v": 12, "dv": 116, "r": 28}, {"h": 17, "m": 0.37, "v": 11, "dv": 102, "r": 29}, {"h": 18, "m": 0.29, "v": 11, "dv": 84, "r": 29}, {"h": 19, "m": 0.16, "v": 12, "dv": 66, "r": 29}]}, "2026-12-29": {"sol": ["05:06", "18:37"], "agua": null, "roupa": null, "horas": [{"h": 5, "m": 0.26, "v": 9, "dv": 23, "r": 24}, {"h": 6, "m": 0.27, "v": 8, "dv": 24, "r": 22}, {"h": 7, "m": 0.24, "v": 7, "dv": 30, "r": 20}, {"h": 8, "m": 0.18, "v": 6, "dv": 39, "r": 19}, {"h": 9, "m": 0.09, "v": 5, "dv": 51, "r": 19}, {"h": 10, "m": 0.0, "v": 4, "dv": 81, "r": 20}, {"h": 11, "m": -0.07, "v": 4, "dv": 124, "r": 23}, {"h": 12, "m": -0.09, "v": 6, "dv": 150, "r": 26}, {"h": 13, "m": -0.05, "v": 9, "dv": 158, "r": 30}, {"h": 14, "m": 0.05, "v": 11, "dv": 161, "r": 32}, {"h": 15, "m": 0.18, "v": 12, "dv": 158, "r": 34}, {"h": 16, "m": 0.28, "v": 11, "dv": 149, "r": 34}, {"h": 17, "m": 0.33, "v": 10, "dv": 129, "r": 34}, {"h": 18, "m": 0.3, "v": 10, "dv": 101, "r": 34}, {"h": 19, "m": 0.22, "v": 12, "dv": 79, "r": 32}]}, "2026-12-30": {"sol": ["05:06", "18:38"], "agua": null, "roupa": null, "horas": [{"h": 5, "m": 0.14, "v": 11, "dv": 33, "r": 32}, {"h": 6, "m": 0.19, "v": 10, "dv": 35, "r": 31}, {"h": 7, "m": 0.2, "v": 8, "dv": 40, "r": 29}, {"h": 8, "m": 0.17, "v": 6, "dv": 50, "r": 28}, {"h": 9, "m": 0.12, "v": 5, "dv": 67, "r": 27}, {"h": 10, "m": 0.06, "v": 5, "dv": 92, "r": 28}, {"h": 11, "m": -0.0, "v": 6, "dv": 115, "r": 29}, {"h": 12, "m": -0.05, "v": 9, "dv": 129, "r": 30}, {"h": 13, "m": -0.06, "v": 11, "dv": 136, "r": 31}, {"h": 14, "m": -0.02, "v": 12, "dv": 138, "r": 32}, {"h": 15, "m": 0.07, "v": 13, "dv": 138, "r": 33}, {"h": 16, "m": 0.16, "v": 12, "dv": 135, "r": 33}, {"h": 17, "m": 0.24, "v": 11, "dv": 126, "r": 32}, {"h": 18, "m": 0.26, "v": 9, "dv": 112, "r": 32}, {"h": 19, "m": 0.24, "v": 8, "dv": 91, "r": 31}]}, "2026-12-31": {"sol": ["05:07", "18:38"], "agua": null, "roupa": null, "horas": [{"h": 5, "m": 0.03, "v": 4, "dv": 37, "r": 16}, {"h": 6, "m": 0.1, "v": 3, "dv": 54, "r": 16}, {"h": 7, "m": 0.13, "v": 3, "dv": 87, "r": 12}, {"h": 8, "m": 0.13, "v": 3, "dv": 122, "r": 8}, {"h": 9, "m": 0.12, "v": 5, "dv": 140, "r": 5}, {"h": 10, "m": 0.09, "v": 8, "dv": 146, "r": 4}, {"h": 11, "m": 0.05, "v": 10, "dv": 142, "r": 6}, {"h": 12, "m": 0.01, "v": 12, "dv": 139, "r": 8}, {"h": 13, "m": -0.03, "v": 12, "dv": 134, "r": 8}, {"h": 14, "m": -0.05, "v": 11, "dv": 125, "r": 8}, {"h": 15, "m": -0.02, "v": 11, "dv": 115, "r": 9}, {"h": 16, "m": 0.04, "v": 12, "dv": 106, "r": 11}, {"h": 17, "m": 0.11, "v": 13, "dv": 98, "r": 14}, {"h": 18, "m": 0.17, "v": 13, "dv": 90, "r": 16}, {"h": 19, "m": 0.2, "v": 13, "dv": 77, "r": 13}]}}}, WHATS="393279672976";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const t=k=>IDIOMA.t(k), L=()=>IDIOMA.get();
+const COR={otimo:"var(--otimo)",bom:"var(--bom)",regular:"var(--regular)",fraco:"var(--fraco)"};
+const cat=n=>n>=7.5?"otimo":n>=6?"bom":n>=4.5?"regular":"fraco";
+const ORDEM=["itauna","barrinha","vila"];
+const rank=x=>x.nota-0.12*Math.max(0,x.frente-6);   // dia muito longe pesa menos no ranking
+const num=(x,c=1)=>x==null?"–":Number(x).toLocaleString(({en:"en-US",es:"es-ES"})[L()]||"pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});
+const dm=d=>d.slice(8,10)+"/"+d.slice(5,7);
+const dObj=d=>new Date(d+"T12:00:00");
+const nomeDia=x=>x.frente===0?t("hoje"):x.frente===1?t("amanha"):t("sem")[dObj(x.dia).getDay()];
+const nomeCurto=x=>x.frente===0?t("hoje"):t("sem")[dObj(x.dia).getDay()].slice(0,3);
+const zap=m=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(m);
+const FIXA="barrinha";
+let praia=(location.hash.slice(1)||"").split("-")[0]; if(!ORDEM.includes(praia))praia=FIXA||"itauna";
+const BASE=FIXA?"../../":"";
+let aberto=null,longo=false;
+
+function detalhe(m){
+  const r=t("rosa"),tv=t("tv")[m.tv]||"";
+  return `${t("onda")} ${num(m.onda)} m · ${num(m.per,0)} s ${r[m.dsw]||m.dsw} · ${t("vento")} ${r[m.dv]||m.dv} ${m.vento} km/h${tv?" ("+tv+")":""}${m.mare?" · "+t("mare")+" "+t("mar")[m.mare]+" "+(m.ench?t("enchendo"):t("vazando")):""}`;
+}
+function cabecalho(){
+  $("h1").textContent=FIXA?t("h1p")(D.praias[FIXA]):t("h1");
+  const g=D.gerado; $("atual").textContent=t("atual")+dm(g.slice(0,10))+t("as")+g.slice(11,16);
+}
+function mapa(){
+  const n=longo?99:7,ref=D.praias.itauna.dias.slice(0,n);
+  $("mapa").className=longo?"longa":"";
+  let h=`<colgroup><col class="cp">${ref.map(()=>"<col>").join("")}</colgroup><thead><tr><th></th>`+ref.map(x=>`<th scope="col">${esc(nomeCurto(x))}<b>${dm(x.dia)}</b></th>`).join("")+"</tr></thead><tbody>";
+  for(const k of ORDEM){const p=D.praias[k];
+    h+=`<tr><th class="p" scope="row">${esc(p.nome)}</th>`+p.dias.slice(0,n).map(x=>`<td><button class="${x.cat}${x.frente>10?" inc":""}" style="background:${COR[x.cat]}" data-p="${k}" data-d="${x.dia}" aria-pressed="${k===praia&&x.dia===aberto}" aria-label="${esc(p.nome+", "+nomeDia(x)+" "+dm(x.dia)+": "+num(x.nota)+" — "+t("cat")[x.cat])}">${num(x.nota)}</button></td>`).join("")+"</tr>";}
+  $("mapa").innerHTML=h+"</tbody>";
+  $("leg").innerHTML=["otimo","bom","regular","fraco"].map(c=>`<span><i style="background:${COR[c]}"></i>${t("cat")[c]}</span>`).join("")+(longo?`<span>${esc(t("inc"))}</span>`:"");
+  $("mais15").textContent=t(longo?"menos":"mais");
+}
+function melhores(){
+  $("top").innerHTML=ORDEM.map(k=>{const p=D.praias[k],x=[...p.dias].sort((a,c)=>rank(c)-rank(a))[0];if(!x)return "";
+    return `<button class="cd" data-p="${k}" data-d="${x.dia}"><span class="p">${esc(p.nome)}</span>
+    <span class="n" style="color:${x.cat==="fraco"?"var(--sub)":COR[x.cat]}">${num(x.nota)}</span>
+    <span class="q">${esc(nomeDia(x))} ${dm(x.dia)} · ${x.janela[0]}h–${x.janela[1]}h</span></button>`}).join("");
+}
+function abas(){
+  $("abas").innerHTML=ORDEM.map(k=>{const p=D.praias[k],b=[...p.dias].sort((a,c)=>rank(c)-rank(a))[0];
+    return `<button role="tab" id="aba-${k}" aria-controls="painel" aria-selected="${k===praia}" data-p="${k}">${esc(p.nome)}<small>${b?esc(nomeCurto(b)+" "+dm(b.dia)+" · "+num(b.nota)):""}</small></button>`}).join("");
+}
+function painel(){
+  const p=D.praias[praia];
+  $("nome_s").textContent=t("como")(p);
+  $("regra").innerHTML=esc(p.resumo[L()]||p.resumo.pt)+" <b>"+esc(t("regra_mare"))+"</b>"+esc(L()==="en"?p.mare_en:L()==="es"?(p.mare_es||p.mare):p.mare)+".";
+  $("links").innerHTML=esc(t("direto"))+ORDEM.map(k=>`<a href="/es/previsao/${k}/">${esc(D.praias[k].nome)}</a>`).join(" · ");
+  $("lista").innerHTML=p.dias.map(x=>{const on=x.dia===aberto;
+    return `<div class="dia${on?" on":""}" id="d-${x.dia}"><button aria-expanded="${on}" data-d="${x.dia}">
+      <span class="q">${esc(nomeDia(x))}<small>${dm(x.dia)}</small></span>
+      <span class="barra"><i style="width:${x.nota*10}%;background:${COR[x.cat]}"></i></span><span class="res">${x.janela[0]}h–${x.janela[1]}h</span>
+      <span class="nn" style="color:${x.cat==="fraco"?"var(--sub)":COR[x.cat]}">${num(x.nota)}</span><span class="seta" aria-hidden="true">▾</span></button>
+      <div class="mais">${on?`
+      ${grafico(x)}
+      <div class="fichas"><div>${esc(t("onda"))}<b>${num(x.melhor.onda)} m</b><span title="${esc(t("estimativa"))}">≈ ${num(x.melhor.praia_h)} m ${esc(t("na_praia"))}</span></div><div>${esc(t("swell"))}${x.melhor.qual===2?" ("+esc(t("swell2"))+")":""}<b>${num(x.melhor.per,0)} s ${esc(t("rosa")[x.melhor.dsw]||"")}</b></div>
+      <div>${esc(t("vento"))}<b>${esc(t("rosa")[x.melhor.dv]||"")} ${x.melhor.vento} km/h</b>${esc(t("tv")[x.melhor.tv]||"")}</div>
+      <div>${esc(t("mare"))}<b>${x.melhor.mare?esc(t("mar")[x.melhor.mare]):"–"}</b>${x.melhor.mare?esc(x.melhor.ench?t("enchendo"):t("vazando")):""}</div></div>
+      <div>${agua(x.dia)}</div>
+      <p class="conf">${esc(t("conf")[x.conf])}${x.melhor.chuva!=null&&x.melhor.chuva>=40?" · "+esc(t("chuva"))+" "+x.melhor.chuva+"%":""}</p>
+      <div class="acoes"><button type="button" data-cal="${x.dia}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(t("cal"))}</button>
+      <button type="button" data-comp="${x.dia}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>${esc(t("comp"))}</button></div>`:""}</div></div>`}).join("");
+  $("zapCta").href=zap(t("z")(p.nome,aberto?dm(aberto):""));
+}
+function agua(dia){
+  const c=D.comum&&D.comum[dia];if(!c||c.agua==null)return "";
+  return `<span class="agua">${esc(t("agua"))} ${num(c.agua,0)} °C · ${esc(t("roupa")[c.roupa]||"")}</span>`;
+}
+const CV={terral:"#2fd47a",calmo:"#2fd47a",lateral:"#e9b949",maral:"#ff7a6b"};
+function tipoV(dv,v){if(dv==null||v<8)return "calmo";const a=Math.abs(((dv-0)+540)%360-180);return a<=45?"terral":a<=100?"lateral":"maral"}
+function grafico(x){
+  const c=D.comum&&D.comum[x.dia];if(!c||!c.horas.length)return "";
+  /* largura do desenho acompanha a tela: no celular ~360; no computador fica mais largo em vez de ampliar tudo
+     (antes as setas e os números ficavam gigantes) */
+  const larg=(document.querySelector("main")||document.body).clientWidth||360;
+  const H=c.horas,W=Math.max(360,Math.min(1100,Math.round(larg/1.45))),h0=H[0].h,h1=H[H.length-1].h,X=h=>12+(h-h0)/(h1-h0)*(W-24);
+  const ms=H.map(z=>z.m).filter(z=>z!=null),mn=Math.min(...ms),mx=Math.max(...ms),Y=m=>70-(m-mn)/((mx-mn)||1)*56;
+  const hm=s=>{if(!s)return null;const[a,b]=s.split(":");return +a+b/60};
+  const sn=hm(c.sol&&c.sol[0]),sp=hm(c.sol&&c.sol[1]);
+  let g="";
+  if(sn!=null&&sn>h0)g+=`<rect x="0" y="0" width="${X(sn)}" height="160" fill="#000" opacity=".28"/>`;
+  if(sp!=null&&sp<h1)g+=`<rect x="${X(sp)}" y="0" width="${W-X(sp)}" height="160" fill="#000" opacity=".28"/>`;
+  g+=`<rect x="${X(x.janela[0])}" y="0" width="${X(x.janela[1])-X(x.janela[0])}" height="160" fill="#35b0f5" opacity=".14" rx="6"/>`;
+  const pts=H.filter(z=>z.m!=null).map(z=>`${X(z.h).toFixed(1)},${Y(z.m).toFixed(1)}`);
+  if(pts.length>1)g+=`<polygon points="${X(H[0].h)},78 ${pts.join(" ")} ${X(H[H.length-1].h)},78" fill="#35b0f5" opacity=".25"/><polyline points="${pts.join(" ")}" fill="none" stroke="#35b0f5" stroke-width="2.5"/>`;
+  H.forEach(z=>{const cx=X(z.h),tv=tipoV(z.dv,z.v);
+    if(z.dv!=null)g+=`<g transform="translate(${cx.toFixed(1)},98) rotate(${(z.dv+180)%360})"><path d="M0,-8 L5,5 L0,2 L-5,5 Z" fill="${CV[tv]}"/></g>`;
+    g+=`<text x="${cx.toFixed(1)}" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cfe5ee" font-family="Poppins,sans-serif">${z.v}</text>`;
+    if(z.h%2===0)g+=`<text x="${cx.toFixed(1)}" y="150" text-anchor="middle" font-size="10.5" fill="#a3c3d1" font-family="Poppins,sans-serif">${z.h}h</text>`});
+  const sol=c.sol?`☀ ${esc(t("nasce"))} ${c.sol[0]} · ${esc(t("poe"))} ${c.sol[1]}`:"";
+  return `<div class="graf"><svg viewBox="0 0 ${W} 160" role="img" aria-label="${esc(t("g_mare")+", "+t("g_vento"))}">${g}</svg>
+    <div class="lg"><span><i style="background:#35b0f5"></i>${esc(t("g_mare"))}</span><span><i style="background:#2fd47a"></i>${esc(t("g_vento"))}: ${esc(t("tv").terral)}</span><span><i style="background:#e9b949"></i>${esc(t("tv").lateral)}</span><span><i style="background:#ff7a6b"></i>${esc(t("tv").maral)}</span><span><i style="background:#35b0f540"></i>${esc(t("g_jan"))}</span><span>${sol}</span></div></div>`;
+}
+function achaDia(d){return D.praias[praia].dias.find(x=>x.dia===d)}
+function urlDia(d){return "https://dronesaqua.com.br/previsao/"+praia+"/#"+praia+"-"+d}
+function calendario(d){
+  const x=achaDia(d),p=D.praias[praia].nome,f=d.replace(/-/g,""),hh=n=>String(n).padStart(2,"0");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DRONESAQUA//Previsao//PT","BEGIN:VEVENT",
+    "UID:"+praia+"-"+d+"@dronesaqua.com.br","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+    "DTSTART;TZID=America/Sao_Paulo:"+f+"T"+hh(x.janela[0])+"0000","DTEND;TZID=America/Sao_Paulo:"+f+"T"+hh(x.janela[1])+"0000",
+    "SUMMARY:"+t("ev")(D.praias[praia],num(x.nota)),"LOCATION:"+p+", Saquarema - RJ","DESCRIPTION:"+detalhe(x.melhor)+"\\n"+urlDia(d),"URL:"+urlDia(d),
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="surf-"+praia+"-"+d+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function compartilha(d){
+  const x=achaDia(d),p=D.praias[praia].nome,txt=t("comp_txt")(p,nomeDia(x)+" "+dm(d),x.janela[0]+"h–"+x.janela[1]+"h",num(x.nota)),u=urlDia(d);
+  if(navigator.share)navigator.share({title:"DRONESAQUA",text:txt,url:u}).catch(()=>{});
+  else window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+u),"_blank","noopener");
+}
+function tudo(){cabecalho();melhores();mapa();abas();painel();$("zapTopo").href=zap(t("z_topo"))}
+function vai(k,d,rolar){
+  praia=k; aberto=d===aberto&&!rolar?null:d;
+  history.replaceState(null,"","#"+k+(aberto?"-"+aberto:""));
+  mapa();abas();painel();
+  if(rolar&&aberto){const el=$("d-"+aberto);if(el)el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+}
+$("mapa").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(FIXA&&b.dataset.p!==FIXA){location.href="/es/previsao/"+b.dataset.p+"/#"+b.dataset.p+"-"+b.dataset.d;return}if(b.dataset.d===aberto&&b.dataset.p===praia)aberto=null;vai(b.dataset.p,b.dataset.d,true)});
+$("abas").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&FIXA&&b.dataset.p!==FIXA){location.href="/es/previsao/"+b.dataset.p+"/";return}if(b){praia=b.dataset.p;aberto=null;history.replaceState(null,"","#"+praia);mapa();abas();painel()}});
+$("abas").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=(ORDEM.indexOf(praia)+(e.key==="ArrowRight"?1:2))%3;praia=ORDEM[i];aberto=null;mapa();abas();painel();$("aba-"+praia).focus()});
+$("top").addEventListener("click",e=>{const b=e.target.closest(".cd");if(!b)return;if(FIXA&&b.dataset.p!==FIXA){location.href="/es/previsao/"+b.dataset.p+"/#"+b.dataset.p+"-"+b.dataset.d;return}vai(b.dataset.p,b.dataset.d,true)});
+$("mais15").onclick=()=>{longo=!longo;mapa()};
+$("lista").addEventListener("click",e=>{const c=e.target.closest("[data-cal]");if(c){calendario(c.dataset.cal);return}
+  const s=e.target.closest("[data-comp]");if(s){compartilha(s.dataset.comp);return}
+  const b=e.target.closest(".dia>button");if(b)vai(praia,b.dataset.d,false)});
+const h=location.hash.slice(1).split("-");if(h.length>3)aberto=h.slice(1).join("-");
+document.addEventListener("idioma",tudo);
+tudo();
+}
+</script>
+<!-- Cloudflare Web Analytics: conta visitas sem cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f1276a2e99ee42ef8fab48ab09e5a65d"}'></script>
+</body>
+</html>
