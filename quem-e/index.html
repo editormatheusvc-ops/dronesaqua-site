@@ -77,7 +77,7 @@ main{padding:18px 0 40px}
 <a class="pular" href="#grade" data-t="pular">Pular para as fotos</a>
 <header class="topo"><div class="w">
   <a class="marca" href="../" aria-label="DRONESAQUA — início"><img src="../logo.png" srcset="../logo.png 1x, ../logo@2x.png 2x" width="52" height="46" alt="DRONESAQUA" style="width:auto"></a>
-  <div class="lingua" role="group" aria-label="Idioma / Language"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="lingua" role="group" aria-label="Idioma / Language / Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
   <a class="bt zap" id="zapTopo" target="_blank" rel="noopener" href="../#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
 </div></header>
 
@@ -142,7 +142,23 @@ eu:"It's me",conheco:"I know them",quem:"Who is it?",nome:"Name or nickname",ins
 obs_form:"Goes straight to me, nothing else opens.",enviando:"Sending…",obrigado:"Thanks! Got it.",falhou:"Couldn't send from here.",abrir_form:"Open the pre-filled form",obs_zap:"Opens WhatsApp with the message ready.",
 z_eu:(id,o)=>`Hi! I found myself on your site: I'm photo ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Hi! Photo ${id} (${o}) is ${n}${ig?" ("+ig+")":""}.`,
 z_topo:"Hi! I found you through the DRONESAQUA website.",z_tirar:"Hi! I'd like my photo removed from the site.",
-tirar_t:"Want your photo taken down?",tirar:"Message me on WhatsApp and I'll remove it.",rod:"Photos taken by drone at a public beach, only so surfers can recognise themselves."}
+tirar_t:"Want your photo taken down?",tirar:"Message me on WhatsApp and I'll remove it.",rod:"Photos taken by drone at a public beach, only so surfers can recognise themselves."},
+es:{titulo:"¿Quién es este surfista? · DRONESAQUA",pular:"Ir a las fotos",voltar:"‹ Inicio",h1:"¿Quién es este surfista?",
+lead:"Estos son surfistas que filmé con el dron en los últimos 30 días y todavía no sé quiénes son. Buscá por el día y el horario en que surfeaste.",
+como1:"<b>¿Sos vos?</b> Tocá <b>Soy yo</b> y escribime por WhatsApp. El mensaje ya va con el código de la foto.",
+como2:"<b>¿Conocés a alguien?</b> Tocá <b>Lo conozco</b>, escribí el nombre y el Instagram, si lo sabés, y envialo.",
+b_rotulo:"Buscar por el traje, la tabla o el código",b_ph:"Ej.: tabla blanca, traje negro",limpar:"Borrar",cores_r:"Colores",
+nomes_cor:{preta:"negro",branca:"blanco",rosa:"rosa",verde:"verde",azul:"azul",amarela:"amarillo",vermelha:"rojo",laranja:"naranja",longboard:"longboard",lycra:"lycra"},
+vazio_b:"Nadie con esa descripción. Probá otro color o sacá el filtro del día.",
+filtrar:"Filtrar por día",filtrar_h:"Filtrar por horario",horario:"Horario:",qualquer:"Cualquier hora",faixa:h=>`${h}h–${h+1}h`,hm:x=>x.replace(/^0/,"").replace(":","h"),as:" a las ",vazio_h:"Nadie filmado en ese horario. Probá otro horario u otro día.",carregando:"Cargando las fotos…",erro:"No pude cargar las fotos. Probá abrir de nuevo.",
+todos:"Todos los días",sem:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],e:" y ",
+conta:(n,dia)=>`${n} surfista${n>1?"s":""} sin nombre${dia?" el "+dia:""}`,vazio:"No hay fotos de ese día.",
+foto:(id,i,n)=>`Surfista ${id}, foto ${i} de ${n}`,nfotos:n=>n+" fotos",ant:"Foto anterior",prox:"Foto siguiente",
+eu:"Soy yo",conheco:"Lo conozco",quem:"¿Quién es?",nome:"Nombre o apodo",insta:"Instagram, si lo sabés",enviar:"Enviar",
+obs_form:"Me llega directo, sin abrir otra página.",enviando:"Enviando…",obrigado:"¡Gracias! Lo recibí.",falhou:"No pude enviarlo desde acá.",abrir_form:"Abrir el formulario ya completo",obs_zap:"Abre WhatsApp con el mensaje listo.",
+z_eu:(id,o)=>`¡Hola! Me encontré en el sitio: soy yo en la foto ${id} (${o}).`,z_conh:(id,o,n,ig)=>`¡Hola! La foto ${id} (${o}) es ${n}${ig?" ("+ig+")":""}.`,
+z_topo:"¡Hola! Llegué por el sitio de DRONESAQUA.",z_tirar:"¡Hola! Quiero sacar mi foto del sitio.",
+tirar_t:"¿Querés sacar tu foto de acá?",tirar:"Escribime por WhatsApp y la saco.",rod:"Fotos tomadas con dron en playa pública, solo para que los surfistas se reconozcan."}
 };
 </script>
 <script src="../idioma.js"></script>
@@ -217,7 +233,7 @@ function atualizaEnv(el){
 }
 /* busca pela descrição: sem acento, sem diferença entre preta/preto, aceita palavras em inglês */
 const sa=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const EN={black:"pret",white:"branc",pink:"rosa",green:"verde",blue:"azul",yellow:"amarel",red:"vermelh",orange:"laranj",grey:"cinz",gray:"cinz",dark:"escur",light:"clar",board:"prancha",wetsuit:"roupa",suit:"roupa",hair:"cabelo",long:"long",short:"curt",bald:"careca",beard:"barba",woman:"mulher",girl:"mulher",shirt:"camis",cap:"bone",rash:"lycra",vest:"lycra",purple:"roxa",brown:"marrom",beige:"bege",cream:"creme"};
+const EN={negro:"pret",negra:"pret",blanco:"branc",blanca:"branc",amarillo:"amarel",amarilla:"amarel",rojo:"vermelh",roja:"vermelh",naranja:"laranj",gris:"cinz",oscuro:"escur",oscura:"escur",claro:"clar",clara:"clar",tabla:"prancha",traje:"roupa",pelo:"cabelo",corto:"curt",corta:"curt",largo:"long",larga:"long",calvo:"careca",mujer:"mulher",chica:"mulher",remera:"camis",camiseta:"camis",gorra:"bone",morado:"roxa",violeta:"roxa",marron:"marrom",black:"pret",white:"branc",pink:"rosa",green:"verde",blue:"azul",yellow:"amarel",red:"vermelh",orange:"laranj",grey:"cinz",gray:"cinz",dark:"escur",light:"clar",board:"prancha",wetsuit:"roupa",suit:"roupa",hair:"cabelo",long:"long",short:"curt",bald:"careca",beard:"barba",woman:"mulher",girl:"mulher",shirt:"camis",cap:"bone",rash:"lycra",vest:"lycra",purple:"roxa",brown:"marrom",beige:"bege",cream:"creme"};
 const raiz=w=>{w=EN[w]||w;return w.length>4?w.replace(/(as|os|a|o|es|s)$/,""):w};
 const termos=()=>sa(st.q).split(/[\s,]+/).filter(Boolean).map(raiz);
 const casa=p=>{const T=termos();if(!T.length)return true;const h=sa(p.desc+" "+p.id).split(/[\s,]+/);return T.every(w=>h.some(x=>x.startsWith(w)||sa(p.id).includes(w)))};

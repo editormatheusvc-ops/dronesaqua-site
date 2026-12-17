@@ -1,14 +1,15 @@
-/* PT/EN: cada página define window.TXT = {pt:{...}, en:{...}} antes deste arquivo.
+/* PT/EN/ES: cada página define window.TXT = {pt:{...}, en:{...}, es:{...}} antes deste arquivo.
    [data-t="chave"] troca o texto; [data-th="chave"] troca o HTML (só textos nossos); [data-ta="attr:chave"] troca um atributo. */
 (function(){
   let L = new URLSearchParams(location.search).get("lang");
   try { L = L || localStorage.getItem("lang"); } catch (e) {}
-  L = L || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
-  if (L !== "en") L = "pt";
+  const nav = (navigator.language || "pt").toLowerCase();
+  L = L || (nav.startsWith("pt") ? "pt" : nav.startsWith("es") ? "es" : "en");
+  if (L !== "en" && L !== "es") L = "pt";
   try { localStorage.setItem("lang", L); } catch (e) {}
   const t = k => ((window.TXT || {})[L] || {})[k] ?? ((window.TXT || {}).pt || {})[k] ?? k;
   function aplica(){
-    document.documentElement.lang = L === "pt" ? "pt-BR" : "en";
+    document.documentElement.lang = L === "pt" ? "pt-BR" : L;
     document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
     document.querySelectorAll("[data-th]").forEach(e => e.innerHTML = t(e.dataset.th));
     document.querySelectorAll("[data-ta]").forEach(e => e.dataset.ta.split(";").forEach(p => { const [a, k] = p.split(":"); e.setAttribute(a, t(k)); }));
