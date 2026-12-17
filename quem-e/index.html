@@ -35,6 +35,11 @@
 .cores button[aria-pressed=true]{background:#ffffff1f;border-color:var(--azul)}
 .c .desc mark{background:#5fd4ff40;color:inherit;border-radius:3px}
 .dias button{flex:none;font:700 14px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--linha);background:var(--card);color:var(--tinta);cursor:pointer}
+.horas{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none;align-items:center}
+.horas span{flex:none;font:600 13px Poppins,sans-serif;color:var(--sub);margin-right:2px}
+.horas button{flex:none;font:600 13px Poppins,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--linha);background:transparent;color:var(--tinta);cursor:pointer}
+.horas button[aria-pressed=true]{background:#ffffff1f;border-color:var(--azul);color:var(--azul)}
+.hora{color:var(--azul);font-weight:700}
 .dias button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#00131d}
 main{padding:18px 0 40px}
 .conta{color:var(--sub);font-size:14px;margin:0 0 12px}
@@ -80,14 +85,14 @@ main{padding:18px 0 40px}
 <div class="cabeca"><div class="w">
   <a class="voltar" href="../" data-t="voltar">‹ Início</a>
   <h1 data-t="h1">Quem é esse surfista?</h1>
-  <p class="lead" data-t="lead">Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou.</p>
+  <p class="lead" data-t="lead">Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia e pelo horário em que você surfou.</p>
   <div class="como">
     <div data-th="como1"><b>É você?</b> Toque em <b>Sou eu</b> e me chame no WhatsApp. A mensagem já vai com o código da foto.</div>
     <div data-th="como2"><b>Conhece alguém?</b> Toque em <b>Conheço</b>, escreva o nome e o Instagram, se souber, e envie.</div>
   </div>
 </div></div>
 <nav class="filtro"><div class="w busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr" data-t="b_rotulo">Procurar pela roupa, prancha ou código</span><input id="busca" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: prancha branca, roupa preta" data-ta="placeholder:b_ph"><button class="limpa" id="limpa" type="button" hidden aria-label="Limpar" data-ta="aria-label:limpar">×</button></label></div>
-<div class="w cores" id="cores" role="group" aria-label="Cores" data-ta="aria-label:cores_r"></div><div class="w dias" id="dias" role="group" aria-label="Filtrar por dia" data-ta="aria-label:filtrar"></div></nav>
+<div class="w cores" id="cores" role="group" aria-label="Cores" data-ta="aria-label:cores_r"></div><div class="w dias" id="dias" role="group" aria-label="Filtrar por dia" data-ta="aria-label:filtrar"></div><div class="w horas" id="horas" role="group" aria-label="Filtrar por horário" data-ta="aria-label:filtrar_h"></div></nav>
 <main class="w">
   <p class="conta" id="conta" data-t="carregando">Carregando as fotos…</p>
   <div class="grade" id="grade"></div>
@@ -105,15 +110,16 @@ main{padding:18px 0 40px}
 </svg>
 
 <script>
+function h12(h,m){const s=h<12||h===24?"am":"pm",x=h%12||12;return x+(m?":"+String(m).padStart(2,"0"):"")+s}
 window.TXT={
 pt:{titulo:"Quem é esse surfista? · DRONESAQUA",pular:"Pular para as fotos",voltar:"‹ Início",h1:"Quem é esse surfista?",
-lead:"Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia em que você surfou.",
+lead:"Estes são surfistas que eu filmei com o drone nos últimos 30 dias e ainda não sei quem são. Procure pelo dia e pelo horário em que você surfou.",
 como1:"<b>É você?</b> Toque em <b>Sou eu</b> e me chame no WhatsApp. A mensagem já vai com o código da foto.",
 como2:"<b>Conhece alguém?</b> Toque em <b>Conheço</b>, escreva o nome e o Instagram, se souber, e envie.",
 b_rotulo:"Procurar pela roupa, prancha ou código",b_ph:"Ex.: prancha branca, roupa preta",limpar:"Limpar",cores_r:"Cores",
 nomes_cor:{preta:"preta",branca:"branca",rosa:"rosa",verde:"verde",azul:"azul",amarela:"amarela",vermelha:"vermelha",laranja:"laranja",longboard:"longboard",lycra:"lycra"},
 vazio_b:"Ninguém com essa descrição. Tente outra cor ou tire o filtro do dia.",
-filtrar:"Filtrar por dia",carregando:"Carregando as fotos…",erro:"Não consegui carregar as fotos. Tente abrir de novo.",
+filtrar:"Filtrar por dia",filtrar_h:"Filtrar por horário",horario:"Horário:",qualquer:"Qualquer hora",faixa:h=>`${h}h–${h+1}h`,hm:x=>x.replace(/^0/,"").replace(":","h"),as:" às ",vazio_h:"Ninguém filmado nesse horário. Tente outro horário ou outro dia.",carregando:"Carregando as fotos…",erro:"Não consegui carregar as fotos. Tente abrir de novo.",
 todos:"Todos os dias",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],e:" e ",
 conta:(n,dia)=>`${n} surfista${n>1?"s":""} sem nome${dia?" em "+dia:""}`,vazio:"Nenhuma foto nesse dia.",
 foto:(id,i,n)=>`Surfista ${id}, foto ${i} de ${n}`,nfotos:n=>n+" fotos",ant:"Foto anterior",prox:"Próxima foto",
@@ -123,13 +129,13 @@ z_eu:(id,o)=>`Oi! Me achei no site: sou eu na foto ${id} (${o}).`,z_conh:(id,o,n
 z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar minha foto do site.",
 tirar_t:"Quer tirar sua foto daqui?",tirar:"Me chame no WhatsApp que eu removo.",rod:"Fotos tiradas por drone em praia pública, só para os surfistas se reconhecerem."},
 en:{titulo:"Who is this surfer? · DRONESAQUA",pular:"Skip to the photos",voltar:"‹ Home",h1:"Who is this surfer?",
-lead:"These are surfers I filmed with the drone in the last 30 days whose names I don't know yet. Look for the day you surfed.",
+lead:"These are surfers I filmed with the drone in the last 30 days whose names I don't know yet. Look for the day and time you surfed.",
 como1:"<b>Is it you?</b> Tap <b>It's me</b> and message me on WhatsApp. The message already includes the photo code.",
 como2:"<b>Know someone?</b> Tap <b>I know them</b>, type their name and Instagram if you know it, and send.",
 b_rotulo:"Search by wetsuit, board or code",b_ph:"E.g.: white board, black wetsuit",limpar:"Clear",cores_r:"Colours",
 nomes_cor:{preta:"black",branca:"white",rosa:"pink",verde:"green",azul:"blue",amarela:"yellow",vermelha:"red",laranja:"orange",longboard:"longboard",lycra:"rash vest"},
 vazio_b:"No one matches that description. Try another colour or clear the day filter.",
-filtrar:"Filter by day",carregando:"Loading photos…",erro:"Couldn't load the photos. Please try again.",
+filtrar:"Filter by day",filtrar_h:"Filter by time",horario:"Time:",qualquer:"Any time",faixa:h=>`${h12(h)}–${h12(h+1)}`,hm:x=>{const[h,m]=x.split(":").map(Number);return h12(h,m)},as:" at ",vazio_h:"No one filmed at that time. Try another time or day.",carregando:"Loading photos…",erro:"Couldn't load the photos. Please try again.",
 todos:"All days",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],e:" and ",
 conta:(n,dia)=>`${n} unnamed surfer${n>1?"s":""}${dia?" on "+dia:""}`,vazio:"No photos on this day.",
 foto:(id,i,n)=>`Surfer ${id}, photo ${i} of ${n}`,nfotos:n=>n+" photos",ant:"Previous photo",prox:"Next photo",
@@ -149,10 +155,14 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const dm=iso=>{const[a,m,d]=iso.slice(0,10).split("-");return d+"/"+m};
 const dsem=iso=>{const[a,m,d]=iso.split("-").map(Number);return t("sem")[new Date(a,m-1,d).getDay()]};
 const praia=l=>l.map(x=>x.replace(/-/g," ").replace(/^./,c=>c.toUpperCase())).join(", ");
-let D=null,st={dia:"",q:"",abertos:{},nome:{},insta:{}};
+let D=null,st={dia:"",q:"",hs:[],abertos:{},nome:{},insta:{}};
+/* horários dos vídeos de cada pessoa (hora local), só os do dia escolhido */
+const horasDe=(p,dia)=>(p.horas||[]).filter(h=>!dia||h.startsWith(dia));
+const casaHora=p=>!st.hs.length||horasDe(p,st.dia).some(h=>st.hs.includes(+h.slice(11,13)));
+function quando(p,d){const H=horasDe(p,d).map(h=>h.slice(11));if(!H.length)return "";const a=t("hm")(H[0]),b=t("hm")(H[H.length-1]);return a===b?a:a+"–"+b}
 
 function zap(texto){return "https://wa.me/"+D.whats+"?text="+encodeURIComponent(texto)}
-function onde(p){return praia(p.locais)+", "+p.dias.map(dm).join(t("e"))}
+function onde(p){return praia(p.locais)+", "+p.dias.map(d=>{const q=quando(p,d);return dm(d)+(q?" "+q:"")}).join(t("e"))}
 const temForm=()=>{const f=D.form||{};return !!(f.url&&f.campo_foto&&f.campo_nome)};
 function campos(p){
   const nome=(st.nome[p.id]||"").trim(),ig=(st.insta[p.id]||"").trim(),f=D.form,q=new URLSearchParams();
@@ -189,7 +199,7 @@ function card(p){
   return `<article class="c" data-id="${id}">
   <div class="fotos"><div class="trilho">${p.fotos.map((f,i)=>`<img src="${esc(f)}" alt="${esc(t("foto")(p.id,i+1,n))}" loading="lazy" width="400" height="400">`).join("")}</div>
   <span class="cod">${id}</span>${n>1?`<span class="nfot">${esc(t("nfotos")(n))}</span><button class="seta e" data-s="-1" aria-label="${esc(t("ant"))}">‹</button><button class="seta d" data-s="1" aria-label="${esc(t("prox"))}">›</button>`:""}</div>
-  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${esc(p.dias.map(d=>dsem(d)+" "+dm(d)).join(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
+  <div class="info"><div class="quando">${esc(praia(p.locais))} · ${p.dias.map(d=>{const q=quando(p,d);return esc(dsem(d)+" "+dm(d))+(q?` <span class="hora">${esc(q)}</span>`:"")}).join(esc(t("e")))}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
   <div class="acoes"><a class="eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
   <button class="conh" aria-expanded="${ab}" aria-controls="q-${id}">${esc(t("conheco"))}</button></div>
   <div class="quem${ab?" on":""}" id="q-${id}">
@@ -218,11 +228,19 @@ function cores(){
   const tem=w=>D.pessoas.some(p=>sa(p.desc).includes(raiz(w)));
   $("cores").innerHTML=CORES.filter(([w])=>tem(w)).map(([w,c])=>`<button data-w="${w}" aria-pressed="${termos().includes(raiz(w))}">${c?`<i style="background:${c}"></i>`:""}${esc(t("nomes_cor")[w])}</button>`).join("");
 }
+/* chips de horário: uma faixa de 1 h para cada hora com gente filmada no dia escolhido (ou em todos), com a contagem */
+function horas(){
+  const cont={};D.pessoas.filter(p=>!st.dia||p.dias.includes(st.dia)).forEach(p=>new Set(horasDe(p,st.dia).map(h=>+h.slice(11,13))).forEach(h=>cont[h]=(cont[h]||0)+1));
+  st.hs=st.hs.filter(h=>cont[h]);
+  const hs=Object.keys(cont).map(Number).sort((a,b)=>a-b);
+  $("horas").hidden=!hs.length;
+  $("horas").innerHTML=`<span>${esc(t("horario"))}</span><button data-h="" aria-pressed="${!st.hs.length}">${esc(t("qualquer"))}</button>`+hs.map(h=>`<button data-h="${h}" aria-pressed="${st.hs.includes(h)}">${esc(t("faixa")(h))} · ${cont[h]}</button>`).join("");
+}
 function desenha(){
-  const L=D.pessoas.filter(p=>(!st.dia||p.dias.includes(st.dia))&&casa(p));
-  $("limpa").hidden=!st.q;cores();
+  const L=D.pessoas.filter(p=>(!st.dia||p.dias.includes(st.dia))&&casa(p)&&casaHora(p));
+  $("limpa").hidden=!st.q;cores();horas();
   $("conta").textContent=L.length?t("conta")(L.length,st.dia?dsem(st.dia)+" "+dm(st.dia):""):"";
-  $("grade").innerHTML=L.length?L.map(card).join(""):`<p class="vazio">${esc(t(st.q?"vazio_b":"vazio"))}</p>`;
+  $("grade").innerHTML=L.length?L.map(card).join(""):`<p class="vazio">${esc(t(st.hs.length?"vazio_h":st.q?"vazio_b":"vazio"))}</p>`;
   document.querySelectorAll(".c").forEach(atualizaEnv);
   document.querySelectorAll("#dias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.dia));
 }
@@ -241,6 +259,7 @@ $("limpa").onclick=()=>{st.q="";$("busca").value="";desenha();$("busca").focus()
 $("cores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const w=b.dataset.w,r=raiz(w);
   let ws=sa(st.q).split(/[\s,]+/).filter(Boolean);ws=ws.some(x=>raiz(x)===r)?ws.filter(x=>raiz(x)!==r):[...ws,w];
   st.q=ws.join(" ");$("busca").value=st.q;desenha()});
+$("horas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=b.dataset.h===""?null:+b.dataset.h;st.hs=h===null?[]:st.hs.includes(h)?st.hs.filter(x=>x!==h):[...st.hs,h];desenha()});
 $("dias").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.dia=b.dataset.d;desenha();window.scrollTo({top:$("dias").closest(".filtro").offsetTop-68})});
 $("grade").addEventListener("click",e=>{
   const s=e.target.closest(".seta");
