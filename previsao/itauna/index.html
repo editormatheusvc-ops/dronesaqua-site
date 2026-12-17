@@ -325,7 +325,10 @@ const CV={terral:"#2fd47a",calmo:"#2fd47a",lateral:"#e9b949",maral:"#ff7a6b"};
 function tipoV(dv,v){if(dv==null||v<8)return "calmo";const a=Math.abs(((dv-0)+540)%360-180);return a<=45?"terral":a<=100?"lateral":"maral"}
 function grafico(x){
   const c=D.comum&&D.comum[x.dia];if(!c||!c.horas.length)return "";
-  const H=c.horas,W=360,h0=H[0].h,h1=H[H.length-1].h,X=h=>12+(h-h0)/(h1-h0)*(W-24);
+  /* largura do desenho acompanha a tela: no celular ~360; no computador fica mais largo em vez de ampliar tudo
+     (antes as setas e os números ficavam gigantes) */
+  const larg=(document.querySelector("main")||document.body).clientWidth||360;
+  const H=c.horas,W=Math.max(360,Math.min(1100,Math.round(larg/1.45))),h0=H[0].h,h1=H[H.length-1].h,X=h=>12+(h-h0)/(h1-h0)*(W-24);
   const ms=H.map(z=>z.m).filter(z=>z!=null),mn=Math.min(...ms),mx=Math.max(...ms),Y=m=>70-(m-mn)/((mx-mn)||1)*56;
   const hm=s=>{if(!s)return null;const[a,b]=s.split(":");return +a+b/60};
   const sn=hm(c.sol&&c.sol[0]),sp=hm(c.sol&&c.sol[1]);
