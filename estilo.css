@@ -56,3 +56,14 @@ h2{font:400 clamp(40px,6.4vw,68px)/.95 "Bebas Neue",Impact,sans-serif;margin:0 0
 .rodape .redes svg{width:22px;height:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt{transition:none}.bt:hover{transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* faixa "Drone na água" (voo.js, 17/12) */
+.voo{background:linear-gradient(90deg,#f5b942,#f7cd6b);color:#241800}
+.voo .w{display:flex;align-items:center;gap:14px;padding-top:11px;padding-bottom:11px}
+.voo .ic{width:34px;height:34px;flex:none}
+.voo .tx{flex:1;min-width:0;line-height:1.3}
+.voo b{display:block;font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.voo .tx>span{font-weight:700;font-size:15px}
+.voo small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.voo .bt{flex:none;background:#0b3a1f;color:#fff;border:0}
+@media(max-width:560px){.voo .w{flex-wrap:wrap;gap:8px 12px}.voo .bt{width:100%;justify-content:center}}
