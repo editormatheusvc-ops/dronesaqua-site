@@ -82,6 +82,25 @@ details.regra b{color:var(--azul)}
 .cd .jan{font-weight:700}
 .cd .det{color:var(--sub);font-size:13.5px;margin-top:4px;line-height:1.45}
 @media(max-width:760px){.top{grid-template-columns:1fr}}
+/* 17/12: hoje e amanhã (enxuto: só a melhor praia de cada dia) */
+.ha{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.hd{box-sizing:border-box;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.hd-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-radius:8px}
+.hd-b:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.hd-b.duo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:8px 0 4px}
+.hd-b.duo+.hd-b.duo{border-top:1px solid #ffffff14}
+.hd-b.duo .p{margin:0;font-size:16.5px}
+.hd-b.duo .j{grid-column:1;font-size:13px}
+.hd-b.duo .n{grid-row:1/3;grid-column:2;font-size:36px;margin:0}
+.hd-b.duo .n.fr{font-size:13px;margin:0;text-align:right}
+.hd-t{font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.03em;color:var(--sub)}
+.hd-t span{font:600 12.5px Poppins,sans-serif;letter-spacing:0;margin-left:4px}
+.hd .p{font-weight:800;font-size:18px;margin-top:6px}
+.hd .n{font:400 50px/1 "Bebas Neue",sans-serif;margin:4px 0 0}
+.hd .n.fr{font:700 17px/1.3 Poppins,sans-serif;color:var(--sub);margin:10px 0 6px}
+.hd .j{font-weight:600;font-size:14px;color:#d8ebf2}
+.dest{margin:12px 0 0;font-size:14px;color:var(--sub)}
+.dest button{all:unset;cursor:pointer;color:var(--azul);font-weight:700}
 
 /* lista dos 15 dias */
 .lista{display:grid;gap:8px;margin-top:10px}
@@ -161,8 +180,9 @@ details.regra b{color:var(--azul)}
 
 <main id="conteudo" class="w">
 <section class="blk" aria-labelledby="t-melhor">
-  <h2 class="t" id="t-melhor" data-t="melhor_t">Melhor dia em cada praia</h2>
-  <div class="top" id="top"></div>
+  <h2 class="t" id="t-melhor" data-t="melhor_t">Hoje e amanhã</h2>
+  <div class="ha" id="top"></div>
+  <p class="dest" id="dest" hidden></p>
 </section>
 
 <section class="blk" aria-labelledby="t-mapa">
@@ -202,7 +222,7 @@ details.regra b{color:var(--azul)}
 <script>
 window.TXT={
 pt:{titulo:"Previsão de surf em Saquarema · 15 dias · DRONESAQUA",pular:"Pular para o conteúdo",voltar:"‹ Início",h1:"Previsão de surf",
-lead:"Melhor dia e horário para surfar em Itaúna, Barrinha e Vila.",melhor_t:"Melhor dia em cada praia",mais:"Ver 15 dias",menos:"Ver só 7 dias",como:p=>"Como "+(p.prep==="na"?"a ":"")+p.nome+" funciona",
+lead:"Melhor dia e horário para surfar em Itaúna, Barrinha e Vila.",melhor_t:"Hoje e amanhã",resto:"resto do dia",dest:(p,d,n)=>`Melhor da semana: ${d} ${p.prep} ${p.nome}, ${n}`,fraco_m:"mar fraco",dest_b:"Ver o dia",mais:"Ver 15 dias",menos:"Ver só 7 dias",como:p=>"Como "+(p.prep==="na"?"a ":"")+p.nome+" funciona",
 atual:"Atualizada em ",as:" às ",mapa_t:"Próximos dias",mapa_l:"Toque num quadrado para ver o dia.",praias:"Praias",
 top_t:"Melhores dias",lista_t:"Dia a dia",lista_l:"Toque num dia para ver hora a hora.",
 cat:{otimo:"Ótimo",bom:"Bom",regular:"Regular",fraco:"Fraco"},inc:"Riscado: pouca certeza",
@@ -222,7 +242,7 @@ aviso:'Previsão de modelo: confira o mar antes de ir. Dados: <a href="https://o
 cta_t:"Vai cair num desses dias?",cta_l:"Me chame no WhatsApp e me conte quando e onde você vai surfar.",cta_b:"Chamar no WhatsApp",cta_q:"Fui filmado? Me procurar",
 rod1:"filmagem de surf com drone · Saquarema, RJ",z:(p,d)=>`Oi! Vi a previsão no site. Vou surfar em ${p}${d?" no dia "+d:""}.`,z_topo:"Oi! Vim pelo site da DRONESAQUA.",zd_bom:"Dia bom para filmar. Vai cair? Me avisa e eu tento estar lá com o drone.",zd_voo:h=>`Drone confirmado nesse dia (${h}). Cai na água e me avisa!`,zd_b:"Vou surfar nesse dia",zd:(p,d,h)=>`Oi! Vi na previsão do site: vou surfar ${p.prep} ${p.nome} ${d} (${h}). Vai ter drone?`,drone:"drone",inst_b:"Pôr a previsão na tela do celular",inst_ios:"No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”."},
 en:{titulo:"Saquarema surf forecast · 15 days · DRONESAQUA",pular:"Skip to content",voltar:"‹ Home",h1:"Surf forecast",
-lead:"Best day and time to surf at Itaúna, Barrinha and Vila.",melhor_t:"Best day at each beach",mais:"Show 15 days",menos:"Show 7 days",como:p=>"How "+p.nome+" works",
+lead:"Best day and time to surf at Itaúna, Barrinha and Vila.",melhor_t:"Today and tomorrow",resto:"rest of the day",dest:(p,d,n)=>`Best this week: ${d} at ${p.nome}, ${n}`,fraco_m:"poor surf",dest_b:"See the day",mais:"Show 15 days",menos:"Show 7 days",como:p=>"How "+p.nome+" works",
 atual:"Updated ",as:" at ",mapa_t:"Next days",mapa_l:"Tap a square to see that day.",praias:"Beaches",
 top_t:"Best days",lista_t:"Day by day",lista_l:"Tap a day to see it hour by hour.",
 cat:{otimo:"Great",bom:"Good",regular:"Fair",fraco:"Poor"},inc:"Striped: low confidence",
@@ -242,7 +262,7 @@ aviso:'Model forecast: check the sea before you go. Data: <a href="https://open-
 cta_t:"Surfing one of these days?",cta_l:"Message me on WhatsApp and tell me when and where you'll surf.",cta_b:"Message me on WhatsApp",cta_q:"Was I filmed? Find me",
 rod1:"drone surf filming · Saquarema, Brazil",z:(p,d)=>`Hi! I saw the forecast on your site. I'll be surfing ${p}${d?" on "+d:""}.`,z_topo:"Hi! I found you through the DRONESAQUA website.",zd_bom:"Good day to film. Going in? Let me know and I'll try to be there with the drone.",zd_voo:h=>`Drone confirmed that day (${h}). Paddle out and let me know!`,zd_b:"I'll surf that day",zd:(p,d,h)=>`Hi! I saw the forecast on your site: I'll surf at ${p.nome} ${d} (${h}). Will the drone be there?`,drone:"drone",inst_b:"Add the forecast to your home screen",inst_ios:"On iPhone: tap Share (the square with the arrow), then “Add to Home Screen”."},
 es:{titulo:"Pronóstico de surf en Saquarema · 15 días · DRONESAQUA",pular:"Ir al contenido",voltar:"‹ Inicio",h1:"Pronóstico de surf",
-lead:"Mejor día y horario para surfear en Itaúna, Barrinha y Vila.",melhor_t:"Mejor día en cada playa",mais:"Ver 15 días",menos:"Ver solo 7 días",como:p=>"Cómo funciona "+p.nome,
+lead:"Mejor día y horario para surfear en Itaúna, Barrinha y Vila.",melhor_t:"Hoy y mañana",resto:"resto del día",dest:(p,d,n)=>`Mejor de la semana: ${d} en ${p.nome}, ${n}`,fraco_m:"mar flojo",dest_b:"Ver el día",mais:"Ver 15 días",menos:"Ver solo 7 días",como:p=>"Cómo funciona "+p.nome,
 atual:"Actualizado el ",as:" a las ",mapa_t:"Próximos días",mapa_l:"Tocá un cuadrado para ver el día.",praias:"Playas",
 top_t:"Mejores días",lista_t:"Día a día",lista_l:"Tocá un día para verlo hora por hora.",
 cat:{otimo:"Excelente",bom:"Bueno",regular:"Regular",fraco:"Flojo"},inc:"Rayado: poca certeza",
@@ -309,11 +329,36 @@ function mapa(){
   $("leg").innerHTML=["otimo","bom","regular","fraco"].map(c=>`<span><i style="background:${COR[c]}"></i>${t("cat")[c]}</span>`).join("")+(longo?`<span>${esc(t("inc"))}</span>`:"");
   $("mais15").textContent=t(longo?"menos":"mais");
 }
+/* 17/12: no lugar do "melhor dia em cada praia" (o surfista decide na véspera ou no dia): hoje e amanhã.
+   Hoje conta só as horas que ainda vêm; quando o dia acabou, mostra amanhã e depois de amanhã. */
+function resto(x){
+  if(x.frente!==0)return x;
+  const a=new Date(),m=a.getHours()*60+a.getMinutes(),H=(x.horas||[]).filter(z=>z.h*60>=m-20);
+  if(H.length<2)return null;
+  let best=null;
+  for(let i=0;i<H.length;i++){const w=H.slice(i,i+3);if(w.length<Math.min(3,H.length))break;
+    const n=w.reduce((s,z)=>s+z.n,0)/w.length;if(!best||n>best.n)best={n,de:w[0].h,ate:w[w.length-1].h+1}}
+  const n=Math.round(best.n*10)/10;
+  return {...x,nota:n,cat:cat(n),janela:[best.de,best.ate],parcial:H[0].h>x.horas[0].h};
+}
+function vooP(dia,k){return (window.VOOS||[]).find(v=>v.dia===dia&&(!k||v.praia===k))}
 function melhores(){
-  $("top").innerHTML=ORDEM.map(k=>{const p=D.praias[k],x=[...p.dias].sort((a,c)=>rank(c)-rank(a))[0];if(!x)return "";
-    return `<button class="cd" data-p="${k}" data-d="${x.dia}"><span class="p">${esc(p.nome)}</span>
-    <span class="n" style="color:${x.cat==="fraco"?"var(--sub)":COR[x.cat]}">${num(x.nota)}</span>
-    <span class="q">${esc(nomeDia(x))} ${dm(x.dia)} · ${x.janela[0]}h–${x.janela[1]}h</span></button>`}).join("");
+  const dias=[0,1,2].map(f=>ORDEM.map(k=>{const x=D.praias[k].dias.find(y=>y.frente===f);const r=x&&resto(x);return r?{k,p:D.praias[k],x:r}:null}).filter(Boolean));
+  const mostra=(dias[0].length?[dias[0],dias[1]]:[dias[1],dias[2]]).filter(l=>l.length).map(l=>l.sort((a,c)=>c.x.nota-a.x.nota)[0]);
+  /* 17/12: praias com menos de 1 ponto de diferença da melhor aparecem juntas no cartão */
+  $("top").innerHTML=mostra.map((b,i)=>{const l=(dias[0].length?[dias[0],dias[1]]:[dias[1],dias[2]])[i],g=l.filter(o=>b.x.nota-o.x.nota<1),duo=g.length>1,x=b.x;
+    return `<div class="hd"><span class="hd-t">${esc(nomeDia(x))}<span>${dm(x.dia)}</span></span>`+g.map(o=>{const y=o.x,fraco=y.nota<4.5,v=vooP(y.dia,o.k);
+      return `<button class="hd-b${duo?" duo":""}" data-p="${o.k}" data-d="${y.dia}" aria-label="${esc(nomeDia(y)+" "+dm(y.dia)+": "+o.p.nome+", "+y.janela[0]+"h–"+y.janela[1]+"h, "+num(y.nota)+" — "+t("cat")[y.cat])}">
+      <span class="p">${esc(o.p.nome)}${v?` <em class="tagvoo">${esc(t("drone"))}</em>`:""}</span>
+      ${fraco?`<span class="n fr">${esc(t("fraco_m"))}</span>`:`<span class="n" style="color:${COR[y.cat]}">${num(y.nota)}</span>`}
+      <span class="j">${y.janela[0]}h–${y.janela[1]}h</span></button>`}).join("")+`</div>`}).join("");
+  /* dia que se destaca mais pra frente (até 7 dias) */
+  const teto=Math.max(...mostra.map(o=>o.x.nota)),ult=mostra.at(-1).x.frente;
+  let d=null;for(const k of ORDEM)for(const x of D.praias[k].dias)if(x.frente>ult&&x.frente<=7&&(!d||rank(x)>rank(d.x)))d={k,x};
+  const el=$("dest");
+  if(d&&d.x.nota>=6&&d.x.nota>=teto+0.8){el.hidden=false;
+    el.innerHTML=`<button type="button" data-p="${d.k}" data-d="${d.x.dia}">${esc(t("dest")(D.praias[d.k],nomeDia(d.x)+" "+dm(d.x.dia),num(d.x.nota)))} ›</button>`}
+  else el.hidden=true;
 }
 function abas(){
   $("abas").innerHTML=ORDEM.map(k=>{const p=D.praias[k],b=[...p.dias].sort((a,c)=>rank(c)-rank(a))[0];
@@ -391,13 +436,13 @@ function vai(k,d,rolar){
 $("mapa").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(FIXA&&b.dataset.p!==FIXA){location.href="/en/previsao/"+b.dataset.p+"/#"+b.dataset.p+"-"+b.dataset.d;return}if(b.dataset.d===aberto&&b.dataset.p===praia)aberto=null;vai(b.dataset.p,b.dataset.d,true)});
 $("abas").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&FIXA&&b.dataset.p!==FIXA){location.href="/en/previsao/"+b.dataset.p+"/";return}if(b){praia=b.dataset.p;aberto=null;history.replaceState(null,"","#"+praia);mapa();abas();painel()}});
 $("abas").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=(ORDEM.indexOf(praia)+(e.key==="ArrowRight"?1:2))%3;praia=ORDEM[i];aberto=null;mapa();abas();painel();$("aba-"+praia).focus()});
-$("top").addEventListener("click",e=>{const b=e.target.closest(".cd");if(!b)return;if(FIXA&&b.dataset.p!==FIXA){location.href="/en/previsao/"+b.dataset.p+"/#"+b.dataset.p+"-"+b.dataset.d;return}vai(b.dataset.p,b.dataset.d,true)});
+{const f=e=>{const b=e.target.closest("[data-d]");if(!b)return;if(FIXA&&b.dataset.p!==FIXA){location.href="/en/previsao/"+b.dataset.p+"/#"+b.dataset.p+"-"+b.dataset.d;return}vai(b.dataset.p,b.dataset.d,true)};$("top").addEventListener("click",f);$("dest").addEventListener("click",f)}
 $("mais15").onclick=()=>{longo=!longo;mapa()};
 $("lista").addEventListener("click",e=>{const s=e.target.closest("[data-comp]");if(s){compartilha(s.dataset.comp);return}
   const b=e.target.closest(".dia>button");if(b)vai(praia,b.dataset.d,false)});
 const h=location.hash.slice(1).split("-");if(h.length>3)aberto=h.slice(1).join("-");
 document.addEventListener("idioma",tudo);
-document.addEventListener("voos",painel);
+document.addEventListener("voos",()=>{painel();melhores()});
 tudo();
 /* 17/12: previsão como app na tela do celular */
 {const so=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
