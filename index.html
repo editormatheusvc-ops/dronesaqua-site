@@ -160,6 +160,7 @@ section{padding:76px 0}
   <nav class="menu" aria-label="Seções" data-ta="aria-label:menu">
     <a href="#como" data-t="m_como">Como funciona</a>
     <a href="#ondas" data-t="m_ondas">Ondas</a>
+    <a href="previsao/" data-t="m_prev">Previsão</a>
     <a href="quem-e/" data-t="m_quem">Quem é?</a>
     <a href="#perguntas" data-t="m_faq">Dúvidas</a>
     <a href="#contato" data-t="m_contato">Contato</a>
@@ -202,6 +203,12 @@ section{padding:76px 0}
   <div class="cab flex"><div><p class="sobre" data-t="ondas_k">Melhores momentos</p><h2 id="t-ondas" data-t="ondas_t">Ondas recentes</h2><p class="lead" data-t="ondas_l">Toque numa onda para ver em tela cheia, com som. Deslize para a próxima.</p></div>
     <div class="navs"><button data-d="-1" aria-label="Voltar" data-ta="aria-label:ant">‹</button><button data-d="1" aria-label="Avançar" data-ta="aria-label:prox">›</button></div></div>
   <div class="trilho" id="galeria"></div>
+</div></section>
+
+<section id="previsao" aria-labelledby="t-prev"><div class="w">
+  <div class="cab"><p class="sobre" data-t="prev_k">Previsão de surf</p><h2 id="t-prev" data-t="prev_t">Qual o melhor dia para surfar?</h2>
+    <p class="lead" data-t="prev_l">Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.</p>
+    <div class="ctas"><a class="bt azul" href="previsao/" data-t="prev_b">Ver a previsão</a></div></div>
 </div></section>
 
 <section id="quem" aria-labelledby="t-quem"><div class="w">
@@ -277,7 +284,7 @@ section{padding:76px 0}
 const MESES={pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 window.TXT={
 pt:{titulo:"DRONESAQUA · Filmagem de surf com drone em Saquarema",pular:"Pular para o conteúdo",menu:"Seções",
-m_como:"Como funciona",m_ondas:"Ondas",m_quem:"Quem é?",m_faq:"Dúvidas",m_contato:"Contato",
+m_como:"Como funciona",m_ondas:"Ondas",m_prev:"Previsão",m_quem:"Quem é?",prev_k:"Previsão de surf",prev_t:"Qual o melhor dia para surfar?",prev_l:"Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.",prev_b:"Ver a previsão",m_faq:"Dúvidas",m_contato:"Contato",
 local:"Saquarema, RJ",h1:"Sua onda<br><em>vista do céu</em>",
 lead:"Filmo surfistas com drone em Saquarema. Você surfa, eu filmo do alto e você recebe o vídeo da sua onda, pronto para postar.",
 b_zap:"Quero meu vídeo",b_quem:"Fui filmado? Me procurar",a_video:"Surfistas filmados de drone em Saquarema",pausar:"Pausar vídeo",tocar:"Tocar vídeo",selo:"filmado com drone",
@@ -305,7 +312,7 @@ cont_k:"Contato",cont_t:"Bora ver sua onda?",cont_l:"Dúvidas, pedidos e valores
 rod1:"filmagem de surf com drone · Saquarema, RJ",rod2:'Filmagens feitas em praia pública. Quer tirar uma foto ou um vídeo seu do site? <a class="js-zap" data-msg="z_tirar" href="#contato" target="_blank" rel="noopener">Me chame</a> que eu removo.',
 z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_abre:"Oi! Vim pelo site e quero o vídeo da minha onda. Surfei no dia ",z_comp:"Oi! Quero fotos/vídeo da minha onda. Surfei no dia ",z_cont:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar uma foto/vídeo meu do site."},
 en:{titulo:"DRONESAQUA · Drone surf filming in Saquarema, Brazil",pular:"Skip to content",menu:"Sections",
-m_como:"How it works",m_ondas:"Waves",m_quem:"Is it you?",m_faq:"FAQ",m_contato:"Contact",
+m_como:"How it works",m_ondas:"Waves",m_prev:"Forecast",m_quem:"Is it you?",prev_k:"Surf forecast",prev_t:"What\u2019s the best day to surf?",prev_l:"A 0–10 score and the best time for Itaúna, Barrinha and Vila over the next 15 days, with waves, wind and tide.",prev_b:"See the forecast",m_faq:"FAQ",m_contato:"Contact",
 local:"Saquarema, Brazil",h1:"Your wave<br><em>from the sky</em>",
 lead:"I film surfers with a drone in Saquarema. You surf, I film from above, and you get the video of your wave, ready to post.",
 b_zap:"I want my video",b_quem:"Was I filmed? Find me",a_video:"Surfers filmed by drone in Saquarema",pausar:"Pause video",tocar:"Play video",selo:"filmed by drone",
