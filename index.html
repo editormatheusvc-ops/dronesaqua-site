@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://dronesaqua.com.br/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/BebasNeue-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="midia/abertura-b8887b9c.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="midia/abertura-fd486836.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="estilo.css">
 <style>
 /* abertura */
@@ -45,14 +45,30 @@
 @media(max-width:860px){
   .abre{padding:0;min-height:calc(100svh - 126px - env(safe-area-inset-bottom));display:flex;align-items:flex-end;background:#02121b}
   .abre .w{display:block;width:100%;padding-top:30vh;padding-bottom:30px}
-  .tela{position:absolute;inset:0;width:auto;aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none}
-  .tela video{border-radius:0}
+  .tela{position:absolute;inset:0;width:100%;aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none}
+  .tela video{border-radius:0;object-position:50% 85%}
   .tela::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#041a2666 0%,#041a2600 25%,#041a26b3 55%,#041a26 92%);pointer-events:none}
   .tela .selo{display:none}
   .pausa{top:14px;right:14px}
   .abre h1{font-size:clamp(60px,17vw,96px);text-shadow:0 4px 30px #0008}
   .abre .lead{color:#e3f1f6}
   .ctas .bt{flex:1 1 220px}
+}
+
+/* 24/12: no celular em pé o surfista fica na parte livre de cima e o texto embaixo dele.
+   O vídeo é 9:16 e o surfista anda entre 35% e 80% da altura; sobe de 17% (tela alta) a 34% (tela baixa), cortando céu, para ele caber acima do texto. */
+@media(max-width:560px) and (orientation:portrait){
+  .abre .w{padding-top:0;padding-bottom:18px}
+  .tela{overflow:hidden}
+  .tela video{position:absolute;left:0;top:clamp(-61vw,calc(100% - 215px - 140vw),-30vw);height:177.8vw;border-radius:0;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+  .tela::after{background:linear-gradient(180deg,#041a2640 0,transparent 18vw,transparent calc(100% - 285px),#041a26cc calc(100% - 212px),#041a26 calc(100% - 182px))}
+  .abre .local{display:none}
+  .abre h1{font-size:clamp(44px,14vw,60px);margin-bottom:8px}
+  html[lang=es] .abre h1{font-size:clamp(36px,11.4vw,50px)}
+  .abre .lead{font-size:15px;line-height:1.45}
+  .abre .ctas{flex-wrap:nowrap;gap:8px;margin-top:14px}
+  .abre .ctas .bt{flex:1 1 0;padding:0 6px;gap:6px;font-size:14px;line-height:1.2;text-align:center}
+  .abre .ctas .bt svg{width:18px;height:18px}
 }
 
 /* números */
@@ -150,7 +166,25 @@ section{padding:76px 0}
 .numero{margin-top:18px;color:var(--sub);font-size:15px}
 .numero a{color:var(--tinta);font-weight:700;text-decoration:none}
 
-@media(max-width:860px){section{padding:56px 0}}
+/* lista de serviços recolhida no celular */
+.lista-serv summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;border:1px solid var(--linha);border-radius:14px;background:var(--card);font-weight:700}
+.lista-serv summary::-webkit-details-marker{display:none}
+.lista-serv summary::after{content:"+";font:400 28px/1 Poppins,sans-serif;color:var(--azul);transition:rotate .2s}
+.lista-serv[open] summary::after{rotate:45deg}
+.lista-serv[open] summary{margin-bottom:12px}
+@media(min-width:861px){.lista-serv summary{display:none}}
+
+@media(max-width:860px){
+  section{padding:44px 0}.cab{margin-bottom:22px}
+  .navs{display:none}
+  #servicos .ctas{margin-top:14px}.servicos{margin-bottom:0;gap:10px}.servicos .op{padding:16px 18px}
+  /* como funciona: uma lista só, número ao lado */
+  .passos{gap:0;background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:4px 18px}
+  .passo{background:none;border:0;border-radius:0;padding:16px 0 16px 46px}
+  .passo+.passo{border-top:1px solid var(--linha)}
+  .passo::before{position:absolute;left:0;top:14px;font-size:44px;margin:0}
+  .passo h3{font-size:17px;margin-bottom:2px}.passo p{font-size:15px;line-height:1.5}
+}
 @media(prefers-reduced-motion:reduce){.quadro .ic i,.quadro video{transition:none}.dica{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://dronesaqua.com.br/#negocio", "name": "DRONESAQUA", "description": "Filmagem de surf com drone em Saquarema (RJ)", "url": "https://dronesaqua.com.br/", "image": "https://dronesaqua.com.br/compartilhar.jpg", "logo": "https://dronesaqua.com.br/logo@2x.png", "telephone": "+393279672976", "address": {"@type": "PostalAddress", "addressLocality": "Saquarema", "addressRegion": "RJ", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Saquarema, RJ"}, "knowsLanguage": ["pt-BR", "en", "es"], "sameAs": ["https://www.instagram.com/dronesaqua/", "https://surfmappers.com/dronesaqua"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como eu acho o meu vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Procure em Quem é esse surfista? pelo dia em que você surfou e toque em Sou eu. Se não achar, me chame no WhatsApp com o dia, o horário e a cor da sua roupa e da prancha."}}, {"@type": "Question", "name": "Preciso marcar antes de cair na água?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Nos dias de voo eu filmo quem está surfando no pico. Os dias de voo saem no Instagram @dronesaqua."}}, {"@type": "Question", "name": "Em que formato vem o vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Na vertical, pronto para o Instagram. No Surfmappers você também encontra a onda na horizontal e fotos."}}, {"@type": "Question", "name": "Onde eu compro?", "acceptedAnswer": {"@type": "Answer", "text": "Direto comigo pelo WhatsApp (valores e entrega por lá) ou no meu perfil do Surfmappers, procurando pela data e pela praia."}}, {"@type": "Question", "name": "Onde você filma?", "acceptedAnswer": {"@type": "Answer", "text": "Em Saquarema (RJ). Os dias de voo saem no Instagram @dronesaqua."}}, {"@type": "Question", "name": "Não quero aparecer no site. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "Me chame no WhatsApp com o código da foto ou o dia, e eu tiro a sua foto ou o seu vídeo do site."}}]}]}</script>
@@ -166,10 +200,10 @@ section{padding:76px 0}
 <header class="topo"><div class="w">
   <a class="marca" href="./" aria-label="DRONESAQUA — início"><img src="logo.png" srcset="logo.png 1x, logo@2x.png 2x" width="52" height="46" alt="DRONESAQUA" style="width:auto"></a>
   <nav class="menu" aria-label="Seções" data-ta="aria-label:menu">
-    <a href="#como" data-t="m_como">Como funciona</a>
     <a href="#ondas" data-t="m_ondas">Ondas</a>
-    <a href="previsao/" data-t="m_prev">Previsão</a>
     <a href="quem-e/" data-t="m_quem">Quem é?</a>
+    <a href="previsao/" data-t="m_prev">Previsão</a>
+    <a href="#como" data-t="m_como">Como funciona</a>
     <a href="#servicos" data-t="m_serv">Serviços</a>
     <a href="#perguntas" data-t="m_faq">Dúvidas</a>
     <a href="#contato" data-t="m_contato">Contato</a>
@@ -184,7 +218,7 @@ section{padding:76px 0}
   <div class="txt">
     <div class="local"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="local">Saquarema, RJ</span></div>
     <h1 id="t-abre" data-th="h1">Sua onda<br><em>vista do céu</em></h1>
-    <p class="lead" data-t="lead">Filmo surfistas com drone em Saquarema. Você surfa, eu filmo do alto e você recebe o vídeo da sua onda, pronto para postar.</p>
+    <p class="lead" data-t="lead">Filmo surfistas com drone em Saquarema. Sua onda em vídeo, pronta para postar.</p>
     <div class="ctas" id="ctas-abre">
       <a class="bt zap js-zap" data-msg="z_abre" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span data-t="b_zap">Quero meu vídeo</span></a>
       <a class="bt linha" href="quem-e/" data-t="b_quem">Fui filmado? Me procurar</a>
@@ -197,28 +231,10 @@ section{padding:76px 0}
   </div>
 </div></section>
 
-<div class="nums" aria-label="Em números" data-ta="aria-label:nums"><div class="w" id="nums"></div></div>
-
-<section id="como" aria-labelledby="t-como"><div class="w">
-  <div class="cab"><p class="sobre" data-t="como_k">Como funciona</p><h2 id="t-como" data-t="como_t">Você surfa. Eu filmo.</h2></div>
-  <div class="passos">
-    <div class="passo"><h3 data-t="p1_t">Você cai na água</h3><p data-t="p1">Nos dias de voo eu filmo quem está surfando no pico. Não precisa marcar nada antes.</p></div>
-    <div class="passo"><h3 data-t="p2_t">O drone acompanha a onda</h3><p data-t="p2">Lá de cima dá para ver a onda inteira: a remada, o drop e cada manobra até o fim.</p></div>
-    <div class="passo"><h3 data-t="p3_t">Você recebe a sua onda</h3><p data-th="p3">Me chame no WhatsApp ou se encontre em <a href="quem-e/">Quem é esse surfista?</a> O vídeo sai na vertical, pronto para o Instagram.</p></div>
-  </div>
-  <p class="nota" data-th="nota">Os dias de voo e as melhores ondas saem no Instagram <a class="js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener">@dronesaqua</a>.</p>
-</div></section>
-
 <section id="ondas" aria-labelledby="t-ondas"><div class="w">
   <div class="cab flex"><div><p class="sobre" data-t="ondas_k">Melhores momentos</p><h2 id="t-ondas" data-t="ondas_t">Ondas recentes</h2><p class="lead" data-t="ondas_l">Toque numa onda para ver em tela cheia, com som. Deslize para a próxima.</p></div>
     <div class="navs"><button data-d="-1" aria-label="Voltar" data-ta="aria-label:ant">‹</button><button data-d="1" aria-label="Avançar" data-ta="aria-label:prox">›</button></div></div>
   <div class="trilho" id="galeria"></div>
-</div></section>
-
-<section id="previsao" aria-labelledby="t-prev"><div class="w">
-  <div class="cab"><p class="sobre" data-t="prev_k">Previsão de surf</p><h2 id="t-prev" data-t="prev_t">Qual o melhor dia para surfar?</h2>
-    <p class="lead" data-t="prev_l">Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.</p>
-    <div class="ctas"><a class="bt azul" href="previsao/" data-t="prev_b">Ver a previsão</a></div></div>
 </div></section>
 
 <section id="quem" aria-labelledby="t-quem"><div class="w">
@@ -234,6 +250,24 @@ section{padding:76px 0}
   </div>
 </div></section>
 
+<section id="previsao" aria-labelledby="t-prev"><div class="w">
+  <div class="cab"><p class="sobre" data-t="prev_k">Previsão de surf</p><h2 id="t-prev" data-t="prev_t">Qual o melhor dia para surfar?</h2>
+    <p class="lead" data-t="prev_l">Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.</p>
+    <div class="ctas"><a class="bt azul" href="previsao/" data-t="prev_b">Ver a previsão</a></div></div>
+</div></section>
+
+<div class="nums" aria-label="Em números" data-ta="aria-label:nums"><div class="w" id="nums"></div></div>
+
+<section id="como" aria-labelledby="t-como"><div class="w">
+  <div class="cab"><p class="sobre" data-t="como_k">Como funciona</p><h2 id="t-como" data-t="como_t">Você surfa. Eu filmo.</h2></div>
+  <div class="passos">
+    <div class="passo"><h3 data-t="p1_t">Você cai na água</h3><p data-t="p1">Nos dias de voo eu filmo quem está surfando no pico. Não precisa marcar nada antes.</p></div>
+    <div class="passo"><h3 data-t="p2_t">O drone acompanha a onda</h3><p data-t="p2">Lá de cima dá para ver a onda inteira: a remada, o drop e cada manobra até o fim.</p></div>
+    <div class="passo"><h3 data-t="p3_t">Você recebe a sua onda</h3><p data-th="p3">Me chame no WhatsApp ou se encontre em <a href="quem-e/">Quem é esse surfista?</a> O vídeo sai na vertical, pronto para o Instagram.</p></div>
+  </div>
+  <p class="nota" data-th="nota">Os dias de voo e as melhores ondas saem no Instagram <a class="js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener">@dronesaqua</a>.</p>
+</div></section>
+
 <section id="comprar" aria-labelledby="t-comprar"><div class="w">
   <div class="cab"><p class="sobre" data-t="comp_k">Fotos e vídeos</p><h2 id="t-comprar" data-t="comp_t">Onde pegar o seu</h2></div>
   <div class="compra">
@@ -247,6 +281,7 @@ section{padding:76px 0}
 <section id="servicos" aria-labelledby="t-serv"><div class="w">
   <div class="cab"><p class="sobre" data-t="serv_k">Além da sua onda</p><h2 id="t-serv" data-t="serv_t">Outros trabalhos</h2>
     <p class="lead" data-t="serv_l">Também filmo para quem precisa de mais do que uma onda. Me conte o que você quer e a gente combina pelo WhatsApp.</p></div>
+  <details class="lista-serv" id="lista-serv"><summary data-t="serv_ver">Ver o que eu faço</summary>
   <div class="servicos">
     <div class="op"><h3 data-t="sv1_t">Suas ondas num Reels</h3><p data-t="sv1">Várias ondas suas do dia ou da semana juntas num vídeo curto com música, pronto para postar.</p></div>
     <div class="op"><h3 data-t="sv2_t">Campeonatos e eventos</h3><p data-t="sv2">Imagens aéreas de etapas, campeonatos e eventos de surf, para a organização e para os atletas.</p></div>
@@ -254,6 +289,7 @@ section{padding:76px 0}
     <div class="op"><h3 data-t="sv4_t">Marcas e lojas</h3><p data-t="sv4">Vídeos de surf vistos do alto para as redes de marcas, lojas e atletas patrocinados.</p></div>
     <div class="op"><h3 data-t="sv5_t">Ondas grandes e tow-in</h3><p data-t="sv5">Projetos especiais em dias de mar grande, com o drone acompanhando a onda inteira.</p></div>
   </div>
+  </details>
   <div class="ctas"><a class="bt zap js-zap" data-msg="z_serv" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span data-t="serv_b">Conversar sobre um trabalho</span></a></div>
 </div></section>
 
@@ -308,7 +344,7 @@ window.TXT={
 pt:{titulo:"DRONESAQUA · Filmagem de surf com drone em Saquarema",pular:"Pular para o conteúdo",menu:"Seções",
 m_como:"Como funciona",m_ondas:"Ondas",m_prev:"Previsão",m_quem:"Quem é?",prev_k:"Previsão de surf",prev_t:"Qual o melhor dia para surfar?",prev_l:"Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.",prev_b:"Ver a previsão",m_faq:"Dúvidas",m_contato:"Contato",
 local:"Saquarema, RJ",h1:"Sua onda<br><em>vista do céu</em>",
-lead:"Filmo surfistas com drone em Saquarema. Você surfa, eu filmo do alto e você recebe o vídeo da sua onda, pronto para postar.",
+lead:"Filmo surfistas com drone em Saquarema. Sua onda em vídeo, pronta para postar.",
 b_zap:"Quero meu vídeo",b_quem:"Fui filmado? Me procurar",a_video:"Surfistas filmados de drone em Saquarema",pausar:"Pausar vídeo",tocar:"Tocar vídeo",selo:"filmado com drone",
 nums:"Em números",n_dias:m=>"dias de voo desde "+m,n_ondas:"ondas filmadas",n_cli:"surfistas já identificados",
 como_k:"Como funciona",como_t:"Você surfa. Eu filmo.",
@@ -320,7 +356,7 @@ ondas_k:"Melhores momentos",ondas_t:"Ondas recentes",ondas_l:"Toque numa onda pa
 assistir:"Assistir em tela cheia ao resumo de",resumo:"Resumo do dia",ver:"Ver",fechar:"Fechar",mudo:"Tirar o som",som:"Ligar o som",v_ant:"Onda anterior",v_prox:"Próxima onda",
 dica:"Deslize para a próxima onda",eu_onda:"Estou nesse dia!",z_onda:d=>`Oi! Vi o resumo de ${d} no site e acho que estou nele. Quero o vídeo da minha onda.`,
 quem_k:"Você foi filmado?",quem_t:"Quem é esse surfista?",quem_l:"Surfistas que eu filmei nos últimos 30 dias e ainda não sei quem são. Procure pelo dia, pela cor da prancha ou da roupa: se for você, toque em Sou eu.",quem_b:"Ver as fotos",qtd:n=>n+" sem nome",
-serv_k:"Além da sua onda",serv_t:"Outros trabalhos",serv_l:"Também filmo para quem precisa de mais do que uma onda. Me conte o que você quer e a gente combina pelo WhatsApp.",serv_b:"Conversar sobre um trabalho",m_serv:"Serviços",sv1_t:"Suas ondas num Reels",sv1:"Várias ondas suas do dia ou da semana juntas num vídeo curto com música, pronto para postar.",sv2_t:"Campeonatos e eventos",sv2:"Imagens aéreas de etapas, campeonatos e eventos de surf, para a organização e para os atletas.",sv3_t:"Escolas e aulas",sv3:"Filmagem das aulas para a escola divulgar e para os alunos verem a própria evolução.",sv4_t:"Marcas e lojas",sv4:"Vídeos de surf vistos do alto para as redes de marcas, lojas e atletas patrocinados.",sv5_t:"Ondas grandes e tow-in",sv5:"Projetos especiais em dias de mar grande, com o drone acompanhando a onda inteira.",comp_k:"Fotos e vídeos",comp_t:"Onde pegar o seu",op1_t:"Direto comigo",op1:"Me mande o dia e o horário em que você surfou (ou a foto do Quem é). Valores e entrega pelo WhatsApp.",op1_b:"Chamar no WhatsApp",
+serv_k:"Além da sua onda",serv_t:"Outros trabalhos",serv_l:"Também filmo para quem precisa de mais do que uma onda. Me conte o que você quer e a gente combina pelo WhatsApp.",serv_ver:"Ver o que eu faço",serv_b:"Conversar sobre um trabalho",m_serv:"Serviços",sv1_t:"Suas ondas num Reels",sv1:"Várias ondas suas do dia ou da semana juntas num vídeo curto com música, pronto para postar.",sv2_t:"Campeonatos e eventos",sv2:"Imagens aéreas de etapas, campeonatos e eventos de surf, para a organização e para os atletas.",sv3_t:"Escolas e aulas",sv3:"Filmagem das aulas para a escola divulgar e para os alunos verem a própria evolução.",sv4_t:"Marcas e lojas",sv4:"Vídeos de surf vistos do alto para as redes de marcas, lojas e atletas patrocinados.",sv5_t:"Ondas grandes e tow-in",sv5:"Projetos especiais em dias de mar grande, com o drone acompanhando a onda inteira.",comp_k:"Fotos e vídeos",comp_t:"Onde pegar o seu",op1_t:"Direto comigo",op1:"Me mande o dia e o horário em que você surfou (ou a foto do Quem é). Valores e entrega pelo WhatsApp.",op1_b:"Chamar no WhatsApp",
 op2:"As fotos e os vídeos das ondas também ficam no meu perfil do Surfmappers. Procure pela data e pela praia.",op2_b:"Abrir o Surfmappers",
 faq_k:"Dúvidas",faq_t:"Perguntas frequentes",
 faq:[
@@ -336,7 +372,7 @@ z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_abre:"Oi! Vim pelo site e quero o v�
 en:{titulo:"DRONESAQUA · Drone surf filming in Saquarema, Brazil",pular:"Skip to content",menu:"Sections",
 m_como:"How it works",m_ondas:"Waves",m_prev:"Forecast",m_quem:"Is it you?",prev_k:"Surf forecast",prev_t:"What\u2019s the best day to surf?",prev_l:"A 0–10 score and the best time for Itaúna, Barrinha and Vila over the next 15 days, with waves, wind and tide.",prev_b:"See the forecast",m_faq:"FAQ",m_contato:"Contact",
 local:"Saquarema, Brazil",h1:"Your wave<br><em>from the sky</em>",
-lead:"I film surfers with a drone in Saquarema. You surf, I film from above, and you get the video of your wave, ready to post.",
+lead:"I film surfers with a drone in Saquarema. Your wave on video, ready to post.",
 b_zap:"I want my video",b_quem:"Was I filmed? Find me",a_video:"Surfers filmed by drone in Saquarema",pausar:"Pause video",tocar:"Play video",selo:"filmed by drone",
 nums:"In numbers",n_dias:m=>"flying days since "+m,n_ondas:"waves filmed",n_cli:"surfers already identified",
 como_k:"How it works",como_t:"You surf. I film.",
@@ -348,7 +384,7 @@ ondas_k:"Best moments",ondas_t:"Recent waves",ondas_l:"Tap a wave to watch full 
 assistir:"Watch full screen the highlights from",resumo:"Daily highlights",ver:"Watch",fechar:"Close",mudo:"Mute",som:"Unmute",v_ant:"Previous wave",v_prox:"Next wave",
 dica:"Swipe for the next wave",eu_onda:"I surfed that day!",z_onda:d=>`Hi! I saw the ${d} highlights on your site and I think I'm in it. I'd like the video of my wave.`,
 quem_k:"Were you filmed?",quem_t:"Who is this surfer?",quem_l:"Surfers I filmed in the last 30 days whose names I don't know yet. Search by day or by board and wetsuit colour: if it's you, tap It's me.",quem_b:"See the photos",qtd:n=>n+" unnamed",
-serv_k:"Beyond your wave",serv_t:"Other work",serv_l:"I also film for people who need more than one wave. Tell me what you have in mind and we'll sort it out on WhatsApp.",serv_b:"Talk about a project",m_serv:"Services",sv1_t:"Your waves in one Reel",sv1:"Several of your waves from the day or the week in one short video with music, ready to post.",sv2_t:"Contests and events",sv2:"Aerial footage of surf contests and events, for organizers and athletes.",sv3_t:"Surf schools and lessons",sv3:"Lessons filmed for the school to promote and for students to see how they're improving.",sv4_t:"Brands and shops",sv4:"Surf seen from above for the social media of brands, shops and sponsored athletes.",sv5_t:"Big waves and tow-in",sv5:"Special projects on big days, with the drone following the whole wave.",comp_k:"Photos and videos",comp_t:"Where to get yours",op1_t:"Straight from me",op1:"Send me the day and time you surfed (or your photo code from Who is this surfer?). Prices and delivery on WhatsApp.",op1_b:"Message me on WhatsApp",
+serv_k:"Beyond your wave",serv_t:"Other work",serv_l:"I also film for people who need more than one wave. Tell me what you have in mind and we'll sort it out on WhatsApp.",serv_ver:"See what I do",serv_b:"Talk about a project",m_serv:"Services",sv1_t:"Your waves in one Reel",sv1:"Several of your waves from the day or the week in one short video with music, ready to post.",sv2_t:"Contests and events",sv2:"Aerial footage of surf contests and events, for organizers and athletes.",sv3_t:"Surf schools and lessons",sv3:"Lessons filmed for the school to promote and for students to see how they're improving.",sv4_t:"Brands and shops",sv4:"Surf seen from above for the social media of brands, shops and sponsored athletes.",sv5_t:"Big waves and tow-in",sv5:"Special projects on big days, with the drone following the whole wave.",comp_k:"Photos and videos",comp_t:"Where to get yours",op1_t:"Straight from me",op1:"Send me the day and time you surfed (or your photo code from Who is this surfer?). Prices and delivery on WhatsApp.",op1_b:"Message me on WhatsApp",
 op2:"Photos and videos of the waves are also on my Surfmappers profile. Search by date and beach.",op2_b:"Open Surfmappers",
 faq_k:"Questions",faq_t:"Frequently asked questions",
 faq:[
@@ -364,7 +400,7 @@ z_topo:"Hi! I found you through the DRONESAQUA website.",z_abre:"Hi! I found the
 es:{titulo:"DRONESAQUA · Filmación de surf con dron en Saquarema, Brasil",pular:"Ir al contenido",menu:"Secciones",
 m_como:"Cómo funciona",m_ondas:"Olas",m_prev:"Pronóstico",m_quem:"¿Sos vos?",prev_k:"Pronóstico de surf",prev_t:"¿Cuál es el mejor día para surfear?",prev_l:"Una nota de 0 a 10 y el mejor horario para Itaúna, Barrinha y Vila en los próximos 15 días, con olas, viento y marea.",prev_b:"Ver el pronóstico",m_faq:"Preguntas",m_contato:"Contacto",
 local:"Saquarema, Brasil",h1:"Tu ola<br><em>vista desde el cielo</em>",
-lead:"Filmo surfistas con dron en Saquarema. Vos surfeás, yo filmo desde arriba y recibís el video de tu ola, listo para publicar.",
+lead:"Filmo surfistas con dron en Saquarema. Tu ola en video, lista para publicar.",
 b_zap:"Quiero mi video",b_quem:"¿Me filmaste? Buscarme",a_video:"Surfistas filmados con dron en Saquarema",pausar:"Pausar video",tocar:"Reproducir video",selo:"filmado con dron",
 nums:"En números",n_dias:m=>"días de vuelo desde "+m,n_ondas:"olas filmadas",n_cli:"surfistas ya identificados",
 como_k:"Cómo funciona",como_t:"Vos surfeás. Yo filmo.",
@@ -376,7 +412,7 @@ ondas_k:"Mejores momentos",ondas_t:"Olas recientes",ondas_l:"Tocá una ola para 
 assistir:"Ver en pantalla completa el resumen del",resumo:"Resumen del día",ver:"Ver",fechar:"Cerrar",mudo:"Silenciar",som:"Activar sonido",v_ant:"Ola anterior",v_prox:"Ola siguiente",
 dica:"Deslizá para la siguiente ola",eu_onda:"¡Surfeé ese día!",z_onda:d=>`¡Hola! Vi el resumen del ${d} en el sitio y creo que estoy. Quiero el video de mi ola.`,
 quem_k:"¿Te filmé?",quem_t:"¿Quién es este surfista?",quem_l:"Surfistas que filmé en los últimos 30 días y todavía no sé quiénes son. Buscá por el día, por el color de la tabla o del traje: si sos vos, tocá Soy yo.",quem_b:"Ver las fotos",qtd:n=>n+" sin nombre",
-serv_k:"Más allá de tu ola",serv_t:"Otros trabajos",serv_l:"También filmo para quien necesita más que una ola. Contame qué querés y lo arreglamos por WhatsApp.",serv_b:"Hablar de un trabajo",m_serv:"Servicios",sv1_t:"Tus olas en un Reel",sv1:"Varias olas tuyas del día o de la semana juntas en un video corto con música, listo para publicar.",sv2_t:"Campeonatos y eventos",sv2:"Imágenes aéreas de fechas, campeonatos y eventos de surf, para la organización y para los atletas.",sv3_t:"Escuelas y clases",sv3:"Filmación de las clases para que la escuela las difunda y los alumnos vean su progreso.",sv4_t:"Marcas y tiendas",sv4:"Videos de surf vistos desde arriba para las redes de marcas, tiendas y atletas patrocinados.",sv5_t:"Olas grandes y tow-in",sv5:"Proyectos especiales en días de mar grande, con el dron siguiendo la ola entera.",comp_k:"Fotos y videos",comp_t:"Dónde conseguir el tuyo",op1_t:"Directo conmigo",op1:"Mandame el día y el horario en que surfeaste (o la foto de ¿Quién es?). Precios y entrega por WhatsApp.",op1_b:"Escribir por WhatsApp",
+serv_k:"Más allá de tu ola",serv_t:"Otros trabajos",serv_l:"También filmo para quien necesita más que una ola. Contame qué querés y lo arreglamos por WhatsApp.",serv_ver:"Ver lo que hago",serv_b:"Hablar de un trabajo",m_serv:"Servicios",sv1_t:"Tus olas en un Reel",sv1:"Varias olas tuyas del día o de la semana juntas en un video corto con música, listo para publicar.",sv2_t:"Campeonatos y eventos",sv2:"Imágenes aéreas de fechas, campeonatos y eventos de surf, para la organización y para los atletas.",sv3_t:"Escuelas y clases",sv3:"Filmación de las clases para que la escuela las difunda y los alumnos vean su progreso.",sv4_t:"Marcas y tiendas",sv4:"Videos de surf vistos desde arriba para las redes de marcas, tiendas y atletas patrocinados.",sv5_t:"Olas grandes y tow-in",sv5:"Proyectos especiales en días de mar grande, con el dron siguiendo la ola entera.",comp_k:"Fotos y videos",comp_t:"Dónde conseguir el tuyo",op1_t:"Directo conmigo",op1:"Mandame el día y el horario en que surfeaste (o la foto de ¿Quién es?). Precios y entrega por WhatsApp.",op1_b:"Escribir por WhatsApp",
 op2:"Las fotos y los videos de las olas también están en mi perfil de Surfmappers. Buscá por la fecha y la playa.",op2_b:"Abrir Surfmappers",
 faq_k:"Preguntas",faq_t:"Preguntas frecuentes",
 faq:[
@@ -396,7 +432,7 @@ z_topo:"¡Hola! Llegué por el sitio de DRONESAQUA.",z_abre:"¡Hola! Llegué por
 <script src="/voo.js"></script>
 <script>
 {
-const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "midia/abertura-b8887b9c.mp4", "capa": "midia/abertura-b8887b9c.jpg"}, "galeria": [{"dia": "2026-12-22", "pico": "Itaúna", "mp4": "midia/onda-2026-12-22-b9b6e371.mp4", "capa": "midia/onda-2026-12-22-b9b6e371.jpg", "mp4m": "midia/onda-2026-12-22-cel-32af24cd.mp4", "prev": "midia/onda-2026-12-22-prev-46a17c16.mp4"}, {"dia": "2026-12-19", "pico": "Itaúna", "mp4": "midia/onda-2026-12-19-7ed3249e.mp4", "capa": "midia/onda-2026-12-19-7ed3249e.jpg", "mp4m": "midia/onda-2026-12-19-cel-3596783a.mp4", "prev": "midia/onda-2026-12-19-prev-f364ff2f.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "midia/onda-2026-12-16-daef9d07.mp4", "capa": "midia/onda-2026-12-16-daef9d07.jpg", "mp4m": "midia/onda-2026-12-16-cel-a07f68fa.mp4", "prev": "midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-12-15", "pico": "Itaúna", "mp4": "midia/onda-2026-12-15-93a47321.mp4", "capa": "midia/onda-2026-12-15-93a47321.jpg", "mp4m": "midia/onda-2026-12-15-cel-4ce7aadb.mp4", "prev": "midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "midia/onda-2026-12-14-70e73b37.mp4", "capa": "midia/onda-2026-12-14-70e73b37.jpg", "mp4m": "midia/onda-2026-12-14-cel-6b8a7cae.mp4", "prev": "midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "pico": "Itaúna", "mp4": "midia/onda-2026-12-10-143593a9.mp4", "capa": "midia/onda-2026-12-10-143593a9.jpg", "mp4m": "midia/onda-2026-12-10-cel-f496f743.mp4", "prev": "midia/onda-2026-12-10-prev-3f3311f5.mp4"}], "numeros": {"dias": 101, "desde": "2026-05-29", "ondas": 1700, "clientes": 110}};
+const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "midia/abertura-fd486836.mp4", "capa": "midia/abertura-fd486836.jpg"}, "galeria": [{"dia": "2026-12-22", "pico": "Itaúna", "mp4": "midia/onda-2026-12-22-b9b6e371.mp4", "capa": "midia/onda-2026-12-22-b9b6e371.jpg", "mp4m": "midia/onda-2026-12-22-cel-32af24cd.mp4", "prev": "midia/onda-2026-12-22-prev-46a17c16.mp4"}, {"dia": "2026-12-19", "pico": "Itaúna", "mp4": "midia/onda-2026-12-19-7ed3249e.mp4", "capa": "midia/onda-2026-12-19-7ed3249e.jpg", "mp4m": "midia/onda-2026-12-19-cel-3596783a.mp4", "prev": "midia/onda-2026-12-19-prev-f364ff2f.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "midia/onda-2026-12-16-daef9d07.mp4", "capa": "midia/onda-2026-12-16-daef9d07.jpg", "mp4m": "midia/onda-2026-12-16-cel-a07f68fa.mp4", "prev": "midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-12-15", "pico": "Itaúna", "mp4": "midia/onda-2026-12-15-93a47321.mp4", "capa": "midia/onda-2026-12-15-93a47321.jpg", "mp4m": "midia/onda-2026-12-15-cel-4ce7aadb.mp4", "prev": "midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "midia/onda-2026-12-14-70e73b37.mp4", "capa": "midia/onda-2026-12-14-70e73b37.jpg", "mp4m": "midia/onda-2026-12-14-cel-6b8a7cae.mp4", "prev": "midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "pico": "Itaúna", "mp4": "midia/onda-2026-12-10-143593a9.mp4", "capa": "midia/onda-2026-12-10-143593a9.jpg", "mp4m": "midia/onda-2026-12-10-cel-f496f743.mp4", "prev": "midia/onda-2026-12-10-prev-3f3311f5.mp4"}], "numeros": {"dias": 103, "desde": "2026-05-29", "ondas": 1700, "clientes": 120}};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const t=k=>IDIOMA.t(k);
@@ -512,6 +548,8 @@ function links(){
   if(D.surfmappers){$("op-sm").hidden=false;$("link-sm").href=D.surfmappers}
   icone();
 }
+/* lista de serviços: fechada no celular, sempre aberta no computador */
+if(!celular)$("lista-serv").open=true;
 const tudo=()=>{numeros();galeria();faq();quem();links();if(visor.open)abreVisor(Math.max(atual,0))};
 document.addEventListener("idioma",tudo);
 tudo();
