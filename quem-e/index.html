@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quem é esse surfista? · DRONESAQUA</title>
+<title>É você nessa onda? · DRONESAQUA</title>
 <meta name="description" content="Surfistas filmados com drone em Saquarema nos últimos 30 dias que ainda não têm nome. Se for você, toque em Sou eu e fale no WhatsApp.">
 <meta name="theme-color" content="#041a26">
 <link rel="icon" href="../favicon.png" type="image/png">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Previsão Dronesaqua">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quem é esse surfista? · DRONESAQUA">
+<meta property="og:title" content="É você nessa onda? · DRONESAQUA">
 <meta property="og:description" content="Você surfou em Saquarema e foi filmado pelo drone? Procure sua foto pelo dia.">
 <meta property="og:image" content="https://dronesaqua.com.br/compartilhar.jpg">
 <link rel="stylesheet" href="../estilo.css">
@@ -123,7 +123,7 @@ main.w{padding-left:12px;padding-right:12px}
 </div></header>
 
 <div class="cabeca"><div class="w">
-  <h1 data-t="h1">Quem é esse surfista?</h1>
+  <h1 data-t="h1">É você nessa onda?</h1>
   <p class="lead" data-th="lead">Filmei você de drone em Saquarema? Escolha o dia, ache sua foto e toque em <b>Sou eu</b>.</p>
 </div></div>
 <nav class="filtro"><div class="w linha"><button class="abre" id="abre" type="button" aria-expanded="false" aria-controls="mais"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span data-t="filtros">Filtros</span><i id="nfil" hidden></i></button><div class="dias" id="dias" role="group" aria-label="Filtrar por dia" data-ta="aria-label:filtrar"></div></div>
@@ -150,7 +150,7 @@ main.w{padding-left:12px;padding-right:12px}
 <script>
 function h12(h,m){const s=h<12||h===24?"am":"pm",x=h%12||12;return x+(m?":"+String(m).padStart(2,"0"):"")+s}
 window.TXT={
-pt:{titulo:"Quem é esse surfista? · DRONESAQUA",pular:"Pular para as fotos",voltar:"‹ Início",h1:"Quem é esse surfista?",
+pt:{titulo:"É você nessa onda? · DRONESAQUA",pular:"Pular para as fotos",voltar:"‹ Início",h1:"É você nessa onda?",
 lead:"Filmei você de drone em Saquarema? Escolha o dia, ache sua foto e toque em <b>Sou eu</b>.",filtros:"Filtros",crianca:"Não mostro crianças aqui. Filmei seu filho ou sua filha?",crianca_a:"Me chame no WhatsApp",z_crianca:"Oi! Vim pelo site. Acho que você filmou meu filho/minha filha surfando no dia ",nao_achou:"Não se achou?",ver_todos:"Ver todos os dias",ver_mais:n=>`Ver mais ${n}`,falar:"Me chamar no WhatsApp",z_naoachei:"Oi! Não me achei no site. Surfei em Saquarema no dia ",
 b_rotulo:"Procurar pela roupa, prancha ou código",b_ph:"Ex.: prancha branca, roupa preta",limpar:"Limpar",cores_r:"Cores",
 nomes_cor:{preta:"preta",branca:"branca",rosa:"rosa",verde:"verde",azul:"azul",amarela:"amarela",vermelha:"vermelha",laranja:"laranja",longboard:"longboard",lycra:"lycra"},
@@ -164,7 +164,7 @@ obs_form:"Vai direto para mim, sem abrir outra página.",enviando:"Enviando…",
 z_eu:(id,o)=>`Oi! Me achei no site: sou eu na foto ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Oi! A foto ${id} (${o}) é ${n}${ig?" ("+ig+")":""}.`,
 z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar minha foto do site.",
 tirar_t:"Quer tirar sua foto daqui?",tirar:"Me chame no WhatsApp que eu removo.",rod:"Fotos tiradas por drone em praia pública, só para os surfistas se reconhecerem."},
-en:{titulo:"Who is this surfer? · DRONESAQUA",pular:"Skip to the photos",voltar:"‹ Home",h1:"Who is this surfer?",
+en:{titulo:"Is this you surfing? · DRONESAQUA",pular:"Skip to the photos",voltar:"‹ Home",h1:"Is this you surfing?",
 lead:"Did I film you by drone in Saquarema? Pick the day, find your photo and tap <b>It's me</b>.",filtros:"Filters",crianca:"I don't show children here. Did I film your son or daughter?",crianca_a:"Message me on WhatsApp",z_crianca:"Hi! I came from your site. I think you filmed my child surfing on ",nao_achou:"Can't find yourself?",ver_todos:"See all days",ver_mais:n=>`Show ${n} more`,falar:"Message me on WhatsApp",z_naoachei:"Hi! I couldn't find myself on the site. I surfed in Saquarema on ",
 b_rotulo:"Search by wetsuit, board or code",b_ph:"E.g.: white board, black wetsuit",limpar:"Clear",cores_r:"Colours",
 nomes_cor:{preta:"black",branca:"white",rosa:"pink",verde:"green",azul:"blue",amarela:"yellow",vermelha:"red",laranja:"orange",longboard:"longboard",lycra:"rash vest"},
@@ -178,7 +178,7 @@ obs_form:"Goes straight to me, nothing else opens.",enviando:"Sending…",obriga
 z_eu:(id,o)=>`Hi! I found myself on your site: I'm photo ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Hi! Photo ${id} (${o}) is ${n}${ig?" ("+ig+")":""}.`,
 z_topo:"Hi! I found you through the DRONESAQUA website.",z_tirar:"Hi! I'd like my photo removed from the site.",
 tirar_t:"Want your photo taken down?",tirar:"Message me on WhatsApp and I'll remove it.",rod:"Photos taken by drone at a public beach, only so surfers can recognise themselves."},
-es:{titulo:"¿Quién es este surfista? · DRONESAQUA",pular:"Ir a las fotos",voltar:"‹ Inicio",h1:"¿Quién es este surfista?",
+es:{titulo:"¿Sos vos en esta ola? · DRONESAQUA",pular:"Ir a las fotos",voltar:"‹ Inicio",h1:"¿Sos vos en esta ola?",
 lead:"¿Te filmé con el dron en Saquarema? Elegí el día, buscá tu foto y tocá <b>Soy yo</b>.",filtros:"Filtros",crianca:"Acá no muestro niños. ¿Filmé a tu hijo o a tu hija?",crianca_a:"Escribime por WhatsApp",z_crianca:"¡Hola! Vengo del sitio. Creo que filmaste a mi hijo/a surfeando el día ",nao_achou:"¿No te encontraste?",ver_todos:"Ver todos los días",ver_mais:n=>`Ver ${n} más`,falar:"Escribirme por WhatsApp",z_naoachei:"¡Hola! No me encontré en el sitio. Surfeé en Saquarema el día ",
 b_rotulo:"Buscar por el traje, la tabla o el código",b_ph:"Ej.: tabla blanca, traje negro",limpar:"Borrar",cores_r:"Colores",
 nomes_cor:{preta:"negro",branca:"blanco",rosa:"rosa",verde:"verde",azul:"azul",amarela:"amarillo",vermelha:"rojo",laranja:"naranja",longboard:"longboard",lycra:"lycra"},

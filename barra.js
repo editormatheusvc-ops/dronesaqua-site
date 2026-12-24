@@ -1,4 +1,4 @@
-/* 24/12: barra de menu fixa no celular (Início, Previsão, Quem é, WhatsApp) e contador de toques.
+/* 24/12: barra de menu fixa no celular (Início, Previsão, Fui filmado?, WhatsApp) e contador de toques.
    Carregar depois do idioma.js. Página nova: basta incluir este arquivo.
 
    Contador: cada toque abre, escondida, uma página vazia /toque/<nome>/ que só tem o contador de visitas do
@@ -6,9 +6,9 @@
    dizer qual foto ou quem tocou. Nomes: TOQUES no montar.py. */
 (function(){
   const TX = {
-    pt: {menu: "Menu", ini: "Início", prev: "Previsão", quem: "Quem é?", zap: "WhatsApp"},
-    en: {menu: "Menu", ini: "Home", prev: "Forecast", quem: "Who is it?", zap: "WhatsApp"},
-    es: {menu: "Menú", ini: "Inicio", prev: "Pronóstico", quem: "¿Quién es?", zap: "WhatsApp"}
+    pt: {menu: "Menu", ini: "Início", prev: "Previsão", quem: "Fui filmado?", zap: "WhatsApp"},
+    en: {menu: "Menu", ini: "Home", prev: "Forecast", quem: "Was I filmed?", zap: "WhatsApp"},
+    es: {menu: "Menú", ini: "Inicio", prev: "Pronóstico", quem: "¿Me filmaste?", zap: "WhatsApp"}
   };
   const L = ["en", "es"].includes(document.documentElement.dataset.fixo) ? document.documentElement.dataset.fixo : "pt";
   const T = TX[L], pre = L === "pt" ? "" : "/" + L;
