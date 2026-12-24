@@ -82,10 +82,22 @@ main{padding:12px 0 40px}
 .fim p{margin:0;color:var(--sub)}
 .fim button{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--azul);background:transparent;color:var(--tinta);font:700 15px Poppins,sans-serif;cursor:pointer}
 .c.aberto{grid-column:1/-1}
+/* foto grande (24/12) */
+.ver{border:0;padding:0;margin:auto;width:min(560px,100vw,calc(100dvh - 300px));min-width:min(340px,100vw);max-width:100vw;max-height:100dvh;background:var(--card);color:var(--tinta);border-radius:var(--raio);overflow:auto;overscroll-behavior:contain}
+.ver::backdrop{background:#010a10e6}
+.ver .cima{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px}
+.ver .cima .cod{position:static}.ver .cima .quando{flex:1;font-size:15px;line-height:1.3}
+.ver .fecha{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;color:var(--tinta);font:400 26px/1 Poppins,sans-serif;cursor:pointer}
+.ver .desc{padding:10px 16px 0;margin:0;font-size:15px}
+.ver .acoes{flex-direction:column;gap:8px;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}.ver .acoes>*{flex:none;width:100%;min-height:50px;font-size:16px;gap:8px}
+.ver .par{display:flex;flex-direction:column;align-items:stretch;gap:8px}.ver .par>*{width:100%;min-height:48px;border-radius:12px;font:700 15px/1.2 Poppins,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.ver .amigo{background:var(--azul);color:#00131d;border:0}.ver .amigo svg{width:19px;height:19px;flex:none}
+.saiu{grid-column:1/-1;margin:0;color:#ffd27a;font-weight:700}
 @media(max-width:699px){
 .grade{gap:10px}
 main.w{padding-left:12px;padding-right:12px}
-.seta{display:none}
+.grade .seta{display:none}
+.ver{width:100vw;height:100dvh;border-radius:0;margin:0}
 .info{padding:8px 10px 0}.quando{font-size:14px;line-height:1.3}
 .desc{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .c.aberto .desc{display:block}
@@ -122,6 +134,7 @@ main.w{padding-left:12px;padding-right:12px}
   <p class="conta" id="conta" data-t="carregando">Carregando as fotos…</p>
   <div class="grade" id="grade"></div>
 </main>
+<dialog class="ver" id="ver" aria-label="Foto grande" data-ta="aria-label:ver_foto"></dialog>
 <footer class="rodape"><div class="w">
   <img src="../logo.png" width="72" height="64" alt="" style="width:auto">
   <div>
@@ -146,7 +159,7 @@ filtrar:"Filtrar por dia",filtrar_h:"Filtrar por horário",horario:"Horário:",q
 todos:"Todos os dias",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],e:" e ",
 conta:(n,dia)=>`${n} surfista${n>1?"s":""} sem nome${dia?" em "+dia:""}`,vazio:"Nenhuma foto nesse dia.",
 foto:(id,i,n)=>`Surfista ${id}, foto ${i} de ${n}`,nfotos:n=>n+" fotos",ant:"Foto anterior",prox:"Próxima foto",
-eu:"Sou eu",conheco:"Conheço",quem:"Quem é?",nome:"Nome ou apelido",insta:"Instagram, se souber",enviar:"Enviar",
+ver_foto:"Foto grande",fechar:"Fechar",amigo:"Mandar para um amigo",z_amigo:(id,o)=>`É você nessa onda? Olha a foto ${id} (${o}) no site da DRONESAQUA:`,saiu:"Essa foto já saiu do site. Veja as outras do dia.",eu:"Sou eu",conheco:"Conheço",quem:"Quem é?",nome:"Nome ou apelido",insta:"Instagram, se souber",enviar:"Enviar",
 obs_form:"Vai direto para mim, sem abrir outra página.",enviando:"Enviando…",obrigado:"Obrigado! Recebi.",falhou:"Não consegui enviar daqui.",abrir_form:"Abrir o formulário já preenchido",obs_zap:"Abre o WhatsApp com a mensagem pronta.",
 z_eu:(id,o)=>`Oi! Me achei no site: sou eu na foto ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Oi! A foto ${id} (${o}) é ${n}${ig?" ("+ig+")":""}.`,
 z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar minha foto do site.",
@@ -160,7 +173,7 @@ filtrar:"Filter by day",filtrar_h:"Filter by time",horario:"Time:",qualquer:"Any
 todos:"All days",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],e:" and ",
 conta:(n,dia)=>`${n} unnamed surfer${n>1?"s":""}${dia?" on "+dia:""}`,vazio:"No photos on this day.",
 foto:(id,i,n)=>`Surfer ${id}, photo ${i} of ${n}`,nfotos:n=>n+" photos",ant:"Previous photo",prox:"Next photo",
-eu:"It's me",conheco:"I know them",quem:"Who is it?",nome:"Name or nickname",insta:"Instagram, if you know it",enviar:"Send",
+ver_foto:"Large photo",fechar:"Close",amigo:"Send to a friend",z_amigo:(id,o)=>`Is this you? Check photo ${id} (${o}) on the DRONESAQUA site:`,saiu:"That photo is no longer on the site. Here are the others.",eu:"It's me",conheco:"I know them",quem:"Who is it?",nome:"Name or nickname",insta:"Instagram, if you know it",enviar:"Send",
 obs_form:"Goes straight to me, nothing else opens.",enviando:"Sending…",obrigado:"Thanks! Got it.",falhou:"Couldn't send from here.",abrir_form:"Open the pre-filled form",obs_zap:"Opens WhatsApp with the message ready.",
 z_eu:(id,o)=>`Hi! I found myself on your site: I'm photo ${id} (${o}).`,z_conh:(id,o,n,ig)=>`Hi! Photo ${id} (${o}) is ${n}${ig?" ("+ig+")":""}.`,
 z_topo:"Hi! I found you through the DRONESAQUA website.",z_tirar:"Hi! I'd like my photo removed from the site.",
@@ -174,7 +187,7 @@ filtrar:"Filtrar por día",filtrar_h:"Filtrar por horario",horario:"Horario:",qu
 todos:"Todos los días",sem:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],e:" y ",
 conta:(n,dia)=>`${n} surfista${n>1?"s":""} sin nombre${dia?" el "+dia:""}`,vazio:"No hay fotos de ese día.",
 foto:(id,i,n)=>`Surfista ${id}, foto ${i} de ${n}`,nfotos:n=>n+" fotos",ant:"Foto anterior",prox:"Foto siguiente",
-eu:"Soy yo",conheco:"Lo conozco",quem:"¿Quién es?",nome:"Nombre o apodo",insta:"Instagram, si lo sabés",enviar:"Enviar",
+ver_foto:"Foto grande",fechar:"Cerrar",amigo:"Mandar a un amigo",z_amigo:(id,o)=>`¿Sos vos en esta ola? Mirá la foto ${id} (${o}) en el sitio de DRONESAQUA:`,saiu:"Esa foto ya no está en el sitio. Mirá las otras del día.",eu:"Soy yo",conheco:"Lo conozco",quem:"¿Quién es?",nome:"Nombre o apodo",insta:"Instagram, si lo sabés",enviar:"Enviar",
 obs_form:"Me llega directo, sin abrir otra página.",enviando:"Enviando…",obrigado:"¡Gracias! Lo recibí.",falhou:"No pude enviarlo desde acá.",abrir_form:"Abrir el formulario ya completo",obs_zap:"Abre WhatsApp con el mensaje listo.",
 z_eu:(id,o)=>`¡Hola! Me encontré en el sitio: soy yo en la foto ${id} (${o}).`,z_conh:(id,o,n,ig)=>`¡Hola! La foto ${id} (${o}) es ${n}${ig?" ("+ig+")":""}.`,
 z_topo:"¡Hola! Llegué por el sitio de DRONESAQUA.",z_tirar:"¡Hola! Quiero sacar mi foto del sitio.",
@@ -182,6 +195,7 @@ tirar_t:"¿Querés sacar tu foto de acá?",tirar:"Escribime por WhatsApp y la sa
 };
 </script>
 <script src="../idioma.js"></script>
+<script src="../barra.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -191,7 +205,8 @@ const dm=iso=>{const[a,m,d]=iso.slice(0,10).split("-");return d+"/"+m};
 const dsem=iso=>{const[a,m,d]=iso.split("-").map(Number);return t("sem")[new Date(a,m-1,d).getDay()]};
 const praia=l=>l.map(x=>x.replace(/-/g," ").replace(/^./,c=>c.toUpperCase())).join(", ");
 const LOTE=24;
-let D=null,mostra=LOTE,st={dia:"",q:"",hs:[],abertos:{},nome:{},insta:{}};
+const conta=n=>{if(window.TOQUE)TOQUE(n)};
+let D=null,mostra=LOTE,saiu=false,st={dia:"",q:"",hs:[],abertos:{},nome:{},insta:{}};
 /* horários dos vídeos de cada pessoa (hora local), só os do dia escolhido */
 const horasDe=(p,dia)=>(p.horas||[]).filter(h=>!dia||h.startsWith(dia));
 const casaHora=p=>!st.hs.length||horasDe(p,st.dia).some(h=>st.hs.includes(+h.slice(11,13)));
@@ -223,20 +238,23 @@ function envia(c){
   fetch(destino,{method:"POST",mode:"no-cors",body:campos(p)})
     .then(()=>{
       st.nome[id]="";st.insta[id]="";c.querySelectorAll(".quem input").forEach(i=>i.value="");
-      ok.className="ok bom";ok.textContent=t("obrigado");
+      ok.className="ok bom";ok.textContent=t("obrigado");conta("conheco-enviado");
     })
     .catch(()=>{
       ok.className="ok erro";ok.innerHTML=`${esc(t("falhou"))} <a href="${esc(linkConheco(p))}" target="_blank" rel="noopener">${esc(t("abrir_form"))}</a>`;
     })
     .finally(()=>{enviando[id]=false;b.textContent=t("enviar");atualizaEnv(c)});
 }
+const imgs=p=>p.fotos.map((f,i)=>`<img src="${esc(f)}" alt="${esc(t("foto")(p.id,i+1,p.fotos.length))}" loading="lazy" width="400" height="400">`).join("");
+const setas=n=>n>1?`<span class="nfot">${esc(t("nfotos")(n))}</span><button class="seta e" data-s="-1" aria-label="${esc(t("ant"))}">‹</button><button class="seta d" data-s="1" aria-label="${esc(t("prox"))}">›</button>`:"";
+const diaHora=(p,q)=>esc(p.dias.map(d=>dsem(d).slice(0,3)+" "+dm(d)).join(t("e")))+(q?" · "+esc(q):"");
 function card(p){
   const n=p.fotos.length,ab=!!st.abertos[p.id],id=esc(p.id),q=st.dia?quando(p,st.dia):p.dias.length===1?quando(p,p.dias[0]):"";
   return `<article class="c${ab?" aberto":""}" data-id="${id}">
-  <div class="fotos"><div class="trilho">${p.fotos.map((f,i)=>`<img src="${esc(f)}" alt="${esc(t("foto")(p.id,i+1,n))}" loading="lazy" width="400" height="400">`).join("")}</div>
-  <span class="cod">${id}</span>${n>1?`<span class="nfot">${esc(t("nfotos")(n))}</span><button class="seta e" data-s="-1" aria-label="${esc(t("ant"))}">‹</button><button class="seta d" data-s="1" aria-label="${esc(t("prox"))}">›</button>`:""}</div>
-  <div class="info"><div class="quando">${esc(p.dias.map(d=>dsem(d).slice(0,3)+" "+dm(d)).join(t("e")))}${q?" · "+esc(q):""}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
-  <div class="acoes"><a class="eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
+  <div class="fotos"><div class="trilho">${imgs(p)}</div>
+  <span class="cod">${id}</span>${setas(n)}</div>
+  <div class="info"><div class="quando">${diaHora(p,q)}</div>${p.desc&&IDIOMA.get()==="pt"?`<div class="desc">${marca(p.desc)}</div>`:""}</div>
+  <div class="acoes"><a class="eu" data-toque="sou-eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
   <button class="conh" aria-expanded="${ab}" aria-controls="q-${id}">${esc(t("conheco"))}</button></div>
   <div class="quem${ab?" on":""}" id="q-${id}">
    <label for="n-${id}">${esc(t("quem"))}</label><input id="n-${id}" data-k="nome" placeholder="${esc(t("nome"))}" autocomplete="off" value="${esc(st.nome[p.id]||"")}">
@@ -272,6 +290,50 @@ function horas(){
   $("horas").hidden=!hs.length;
   $("horas").innerHTML=`<span>${esc(t("horario"))}</span><button data-h="" aria-pressed="${!st.hs.length}">${esc(t("qualquer"))}</button>`+hs.map(h=>`<button data-h="${h}" aria-pressed="${st.hs.includes(h)}">${esc(t("faixa")(h))} · ${cont[h]}</button>`).join("");
 }
+/* foto grande: abre ao tocar na foto; cada pessoa tem o seu link (/quem-e/#D-123) para mandar a um amigo */
+const V=$("ver");let verId="",pus=false;
+const acha=id=>D.pessoas.find(p=>p.id===id);
+const hashId=()=>{const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();return /^D-\d+$/.test(h)?h:""};
+const link=id=>"https://dronesaqua.com.br"+(IDIOMA.get()==="pt"?"":"/"+IDIOMA.get())+"/quem-e/#"+id;
+function mostraFoto(id,i){
+  const p=acha(id);if(!p)return false;
+  verId=id;
+  V.innerHTML=`<div class="cima"><span class="cod">${esc(id)}</span><div class="quando">${diaHora(p,quando(p,p.dias.length===1?p.dias[0]:""))}</div><button class="fecha" data-v="fecha" aria-label="${esc(t("fechar"))}">×</button></div>
+  <div class="fotos"><div class="trilho">${imgs(p)}</div>${setas(p.fotos.length)}</div>
+  ${p.desc&&IDIOMA.get()==="pt"?`<p class="desc">${esc(p.desc)}</p>`:""}
+  <div class="acoes"><a class="eu" data-toque="sou-eu" href="${esc(zap(t("z_eu")(p.id,onde(p))))}" target="_blank" rel="noopener">${esc(t("eu"))}</a>
+  <div class="par"><button class="amigo" data-v="amigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7"/></svg>${esc(t("amigo"))}</button><button class="conh" data-v="conh">${esc(t("conheco"))}</button></div></div>`;
+  if(!V.open)V.showModal();
+  document.body.style.overflow="hidden";
+  const tr=V.querySelector(".trilho");tr.scrollTo({left:tr.clientWidth*(i||0),behavior:"instant"});
+  return true;
+}
+function escondeFoto(){verId="";if(V.open)V.close();document.body.style.overflow=""}
+function abreFoto(id,i){if(!mostraFoto(id,i))return;history.pushState({ver:1},"","#"+id);pus=true;conta("ver-foto")}
+function fechaFoto(){if(pus){pus=false;history.back()}else history.replaceState(null,"",location.pathname+location.search);escondeFoto()}
+function rota(){const id=hashId();if(id&&acha(id)){if(verId!==id)mostraFoto(id)}else if(V.open){pus=false;escondeFoto()}}
+addEventListener("popstate",()=>{if(D)rota()});
+V.addEventListener("cancel",e=>{e.preventDefault();fechaFoto()});
+V.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k)passa(V.querySelector(".trilho"),k)});
+function passa(tr,k){const n=tr.children.length,i=Math.round(tr.scrollLeft/tr.clientWidth);tr.scrollTo({left:((i+k+n)%n)*tr.clientWidth,behavior:"smooth"})}
+V.addEventListener("click",e=>{
+  if(e.target===V){fechaFoto();return}
+  const s=e.target.closest(".seta");if(s){passa(V.querySelector(".trilho"),+s.dataset.s);return}
+  const b=e.target.closest("[data-v]");if(!b)return;
+  const id=verId,p=acha(id);
+  if(b.dataset.v==="fecha")fechaFoto();
+  else if(b.dataset.v==="amigo"){
+    conta("mandar-amigo");const txt=t("z_amigo")(id,onde(p)),u=link(id);
+    if(navigator.share)navigator.share({title:"DRONESAQUA",text:txt,url:u}).catch(()=>{});
+    else window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+u),"_blank","noopener");
+  }else{                                             /* Conheço: volta para o cartão com o formulário aberto */
+    fechaFoto();conta("conheco");st.abertos[id]=true;
+    if(st.dia&&!p.dias.includes(st.dia))st.dia=p.dias[p.dias.length-1];
+    if(!document.querySelector(`.c[data-id="${id}"]`))mostra=1e4;
+    desenha();const c=document.querySelector(`.c[data-id="${id}"]`);
+    if(c)setTimeout(()=>{c.scrollIntoView({block:"center",behavior:"instant"});c.querySelector("input").focus({preventScroll:true})},60);
+  }
+});
 function desenha(){
   const L=D.pessoas.filter(p=>(!st.dia||p.dias.includes(st.dia))&&casa(p)&&casaHora(p));
   $("limpa").hidden=!st.q;cores();horas();
@@ -280,7 +342,7 @@ function desenha(){
   const cs=L.slice(0,mostra).map(card);if(cs.length)cs.splice(Math.min(6,cs.length),0,aviso);
   const falta=L.length-mostra;
   const fim=`<div class="fim">${falta>0?`<button type="button" data-f="mais">${esc(t("ver_mais")(falta))}</button>`:`<p>${esc(t("nao_achou"))} <a href="${esc(zap(t("z_naoachei")))}" target="_blank" rel="noopener" style="color:#5fe08f;font-weight:700">${esc(t("falar"))}</a></p>${st.dia||st.q||st.hs.length?`<button type="button" data-f="todos">${esc(t("ver_todos"))}</button>`:""}`}</div>`;
-  $("grade").innerHTML=(cs.length?cs.join(""):`<p class="vazio" style="grid-column:1/-1">${esc(t(st.hs.length?"vazio_h":st.q?"vazio_b":"vazio"))}</p>`)+fim;
+  $("grade").innerHTML=(saiu?`<p class="saiu">${esc(t("saiu"))}</p>`:"")+(cs.length?cs.join(""):`<p class="vazio" style="grid-column:1/-1">${esc(t(st.hs.length?"vazio_h":st.q?"vazio_b":"vazio"))}</p>`)+fim;
   const nf=st.hs.length+(st.q?1:0);$("nfil").hidden=!nf;$("nfil").textContent=nf||"";
   document.querySelectorAll(".c").forEach(atualizaEnv);
   document.querySelectorAll("#dias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.dia));
@@ -288,12 +350,17 @@ function desenha(){
 function inicia(){
   const cont={};D.pessoas.forEach(p=>p.dias.forEach(d=>cont[d]=(cont[d]||0)+1));
   const dias=Object.keys(cont).sort().reverse();
-  if(!inicia.ja){inicia.ja=true;st.dia=dias[0]||""}      /* abre no último dia filmado */
+  const primeira=!inicia.ja,hid=hashId();
+  if(primeira){                                       /* abre no último dia filmado, ou no dia da foto do link */
+    inicia.ja=true;st.dia=dias[0]||"";
+    if(hid){const p=acha(hid);if(p)st.dia=p.dias[p.dias.length-1];else saiu=true}
+  }
   $("dias").innerHTML=dias.map(d=>`<button data-d="${esc(d)}">${esc(dsem(d).slice(0,3)+" "+dm(d))} · ${cont[d]}</button>`).join("")+`<button data-d="">${esc(t("todos"))}</button>`;
   $("zapRodape").href=zap(t("z_tirar"));
   $("zapRodape").textContent="+"+D.whats.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/,"$1 $2 $3 $4");
   $("zapTopo").href=zap(t("z_topo"));
   desenha();
+  if(primeira&&hid&&!saiu){mostraFoto(hid);conta("link-de-amigo")}
 }
 let tq;$("busca").addEventListener("input",e=>{clearTimeout(tq);tq=setTimeout(()=>{st.q=e.target.value;mostra=LOTE;desenha()},150)});
 $("busca").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
@@ -307,15 +374,15 @@ $("dias").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 $("abre").onclick=()=>{const m=$("mais"),on=m.hidden;m.hidden=!on;$("abre").setAttribute("aria-expanded",on)};
 $("grade").addEventListener("click",e=>{
   const s=e.target.closest(".seta");
-  if(s){const tr=s.closest(".fotos").querySelector(".trilho");tr.scrollBy({left:tr.clientWidth*s.dataset.s,behavior:"smooth"});return}
+  if(s){passa(s.closest(".fotos").querySelector(".trilho"),+s.dataset.s);return}
   const f=e.target.closest("[data-f]");
   if(f){if(f.dataset.f==="mais"){mostra+=LOTE;desenha()}else{st.dia="";st.q="";st.hs=[];$("busca").value="";mostra=LOTE;desenha();aoTopo()}return}
-  const im=e.target.closest(".trilho");                 /* tocar na foto passa para a próxima */
-  if(im){const w=im.clientWidth,n=im.children.length;if(n>1){const i=Math.round(im.scrollLeft/w);im.scrollTo({left:((i+1)%n)*w,behavior:"smooth"})}return}
+  const im=e.target.closest(".trilho");                 /* tocar na foto abre grande, na mesma foto */
+  if(im){abreFoto(im.closest(".c").dataset.id,Math.round(im.scrollLeft/im.clientWidth));return}
   const env=e.target.closest("button.env");
   if(env){envia(env.closest(".c"));return}
   const b=e.target.closest(".conh");
-  if(b){const c=b.closest(".c"),id=c.dataset.id,on=!st.abertos[id];st.abertos[id]=on;b.setAttribute("aria-expanded",on);c.classList.toggle("aberto",on);c.querySelector(".quem").classList.toggle("on",on);if(on)c.querySelector("input").focus()}
+  if(b){const c=b.closest(".c"),id=c.dataset.id,on=!st.abertos[id];st.abertos[id]=on;b.setAttribute("aria-expanded",on);c.classList.toggle("aberto",on);c.querySelector(".quem").classList.toggle("on",on);if(on){conta("conheco");c.querySelector("input").focus()}}
 });
 $("grade").addEventListener("input",e=>{const i=e.target.closest("input");if(!i)return;const c=i.closest(".c");st[i.dataset.k][c.dataset.id]=i.value;const ok=c.querySelector(".ok");if(ok){ok.className="ok";ok.textContent=""}atualizaEnv(c)});
 $("grade").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest(".quem input")){const c=e.target.closest(".c"),b=c.querySelector("button.env");if(b){e.preventDefault();envia(c)}}});

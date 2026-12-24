@@ -67,3 +67,15 @@ h2{font:400 clamp(40px,6.4vw,68px)/.95 "Bebas Neue",Impact,sans-serif;margin:0 0
 .voo small{display:block;font-size:13px;opacity:.85;margin-top:2px}
 .voo .bt{flex:none;background:#0b3a1f;color:#fff;border:0}
 @media(max-width:560px){.voo .w{flex-wrap:wrap;gap:8px 12px}.voo .bt{width:100%;justify-content:center}}
+
+/* barra de menu fixa no celular (barra.js, 24/12) */
+.abas-cel{display:none}
+@media(max-width:860px){
+.abas-cel{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,#020f17 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom)}
+.abas-cel a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;font:700 12px/1.1 Poppins,sans-serif;color:var(--sub);text-decoration:none}
+.abas-cel svg{width:23px;height:23px}
+.abas-cel a[aria-current]{color:var(--azul)}
+.abas-cel .z{color:#5fe08f}
+.abas-cel a:focus-visible{outline-offset:-4px}
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+}

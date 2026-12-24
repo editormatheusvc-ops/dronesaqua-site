@@ -43,7 +43,7 @@
 .pausa svg{width:18px;height:18px}
 /* no celular o vídeo vira o fundo da primeira tela */
 @media(max-width:860px){
-  .abre{padding:0;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;background:#02121b}
+  .abre{padding:0;min-height:calc(100svh - 126px - env(safe-area-inset-bottom));display:flex;align-items:flex-end;background:#02121b}
   .abre .w{display:block;width:100%;padding-top:30vh;padding-bottom:30px}
   .tela{position:absolute;inset:0;width:auto;aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none}
   .tela video{border-radius:0}
@@ -150,12 +150,8 @@ section{padding:76px 0}
 .numero{margin-top:18px;color:var(--sub);font-size:15px}
 .numero a{color:var(--tinta);font-weight:700;text-decoration:none}
 
-/* barra fixa do WhatsApp (celular) */
-.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:none;translate:0 140%;transition:translate .3s}
-.barra.on{translate:0 0}
-.barra .bt{width:100%;box-shadow:0 10px 30px #000a}
-@media(max-width:860px){.barra{display:block}section{padding:56px 0}.rodape{padding-bottom:96px}}
-@media(prefers-reduced-motion:reduce){.quadro .ic i,.barra,.quadro video{transition:none}.dica{animation:none}}
+@media(max-width:860px){section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){.quadro .ic i,.quadro video{transition:none}.dica{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://dronesaqua.com.br/#negocio", "name": "DRONESAQUA", "description": "Filmagem de surf com drone em Saquarema (RJ)", "url": "https://dronesaqua.com.br/", "image": "https://dronesaqua.com.br/compartilhar.jpg", "logo": "https://dronesaqua.com.br/logo@2x.png", "telephone": "+393279672976", "address": {"@type": "PostalAddress", "addressLocality": "Saquarema", "addressRegion": "RJ", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Saquarema, RJ"}, "knowsLanguage": ["pt-BR", "en", "es"], "sameAs": ["https://www.instagram.com/dronesaqua/", "https://surfmappers.com/dronesaqua"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como eu acho o meu vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Procure em Quem é esse surfista? pelo dia em que você surfou e toque em Sou eu. Se não achar, me chame no WhatsApp com o dia, o horário e a cor da sua roupa e da prancha."}}, {"@type": "Question", "name": "Preciso marcar antes de cair na água?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Nos dias de voo eu filmo quem está surfando no pico. Os dias de voo saem no Instagram @dronesaqua."}}, {"@type": "Question", "name": "Em que formato vem o vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Na vertical, pronto para o Instagram. No Surfmappers você também encontra a onda na horizontal e fotos."}}, {"@type": "Question", "name": "Onde eu compro?", "acceptedAnswer": {"@type": "Answer", "text": "Direto comigo pelo WhatsApp (valores e entrega por lá) ou no meu perfil do Surfmappers, procurando pela data e pela praia."}}, {"@type": "Question", "name": "Onde você filma?", "acceptedAnswer": {"@type": "Answer", "text": "Em Saquarema (RJ). Os dias de voo saem no Instagram @dronesaqua."}}, {"@type": "Question", "name": "Não quero aparecer no site. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "Me chame no WhatsApp com o código da foto ou o dia, e eu tiro a sua foto ou o seu vídeo do site."}}]}]}</script>
 <meta property="og:locale" content="es_AR">
@@ -278,7 +274,6 @@ section{padding:76px 0}
 </div></section>
 </main>
 
-<div class="barra" id="barra" aria-hidden="true"><a class="bt zap js-zap" data-msg="z_abre" target="_blank" rel="noopener" href="#contato" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span data-t="b_zap">Quero meu vídeo</span></a></div>
 
 <dialog class="visor" id="visor" aria-label="Ondas recentes" data-ta="aria-label:ondas_t">
   <div class="v-topo">
@@ -397,10 +392,11 @@ z_topo:"¡Hola! Llegué por el sitio de DRONESAQUA.",z_abre:"¡Hola! Llegué por
 };
 </script>
 <script src="/idioma.js"></script>
+<script src="/barra.js"></script>
 <script src="/voo.js"></script>
 <script>
 {
-const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "/midia/abertura-b8887b9c.mp4", "capa": "/midia/abertura-b8887b9c.jpg"}, "galeria": [{"dia": "2026-12-15", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-15-93a47321.mp4", "capa": "/midia/onda-2026-12-15-93a47321.jpg", "mp4m": "/midia/onda-2026-12-15-cel-4ce7aadb.mp4", "prev": "/midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-14-70e73b37.mp4", "capa": "/midia/onda-2026-12-14-70e73b37.jpg", "mp4m": "/midia/onda-2026-12-14-cel-6b8a7cae.mp4", "prev": "/midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-10-143593a9.mp4", "capa": "/midia/onda-2026-12-10-143593a9.jpg", "mp4m": "/midia/onda-2026-12-10-cel-f496f743.mp4", "prev": "/midia/onda-2026-12-10-prev-3f3311f5.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-16-daef9d07.mp4", "capa": "/midia/onda-2026-12-16-daef9d07.jpg", "mp4m": "/midia/onda-2026-12-16-cel-a07f68fa.mp4", "prev": "/midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-11-18", "pico": "Itaúna", "mp4": "/midia/onda-2026-11-18-49139f70.mp4", "capa": "/midia/onda-2026-11-18-49139f70.jpg", "mp4m": "/midia/onda-2026-11-18-cel-82bd8ecb.mp4", "prev": "/midia/onda-2026-11-18-prev-fe4b4afb.mp4"}, {"dia": "2026-12-09", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-09-3cfca7c4.mp4", "capa": "/midia/onda-2026-12-09-3cfca7c4.jpg", "mp4m": "/midia/onda-2026-12-09-cel-86a1442e.mp4", "prev": "/midia/onda-2026-12-09-prev-88f1b539.mp4"}], "numeros": {"dias": 99, "desde": "2026-05-29", "ondas": 1500, "clientes": 100}};
+const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "/midia/abertura-b8887b9c.mp4", "capa": "/midia/abertura-b8887b9c.jpg"}, "galeria": [{"dia": "2026-12-22", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-22-b9b6e371.mp4", "capa": "/midia/onda-2026-12-22-b9b6e371.jpg", "mp4m": "/midia/onda-2026-12-22-cel-32af24cd.mp4", "prev": "/midia/onda-2026-12-22-prev-46a17c16.mp4"}, {"dia": "2026-12-19", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-19-7ed3249e.mp4", "capa": "/midia/onda-2026-12-19-7ed3249e.jpg", "mp4m": "/midia/onda-2026-12-19-cel-3596783a.mp4", "prev": "/midia/onda-2026-12-19-prev-f364ff2f.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-16-daef9d07.mp4", "capa": "/midia/onda-2026-12-16-daef9d07.jpg", "mp4m": "/midia/onda-2026-12-16-cel-a07f68fa.mp4", "prev": "/midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-12-15", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-15-93a47321.mp4", "capa": "/midia/onda-2026-12-15-93a47321.jpg", "mp4m": "/midia/onda-2026-12-15-cel-4ce7aadb.mp4", "prev": "/midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-14-70e73b37.mp4", "capa": "/midia/onda-2026-12-14-70e73b37.jpg", "mp4m": "/midia/onda-2026-12-14-cel-6b8a7cae.mp4", "prev": "/midia/onda-2026-12-14-prev-fdc81054.mp4"}, {"dia": "2026-12-10", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-10-143593a9.mp4", "capa": "/midia/onda-2026-12-10-143593a9.jpg", "mp4m": "/midia/onda-2026-12-10-cel-f496f743.mp4", "prev": "/midia/onda-2026-12-10-prev-3f3311f5.mp4"}], "numeros": {"dias": 101, "desde": "2026-05-29", "ondas": 1700, "clientes": 110}};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const t=k=>IDIOMA.t(k);
@@ -456,7 +452,7 @@ function cenas(){
   rolo.innerHTML=D.galeria.map((g,i)=>`<div class="cena" data-i="${i}">
     <video playsinline loop preload="none" poster="${esc(g.capa)}" data-src="${esc(src(g))}"></video>
     <div class="rod"><p>${esc(g.pico||"Saquarema")} · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}${g.pico?" · Saquarema":""} · ${i+1}/${D.galeria.length}</small></p>
-    <a class="bt zap" target="_blank" rel="noopener" href="${esc(zap(t("z_onda")(ondeDia(g))))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>${esc(t("eu_onda"))}</span></a></div></div>`).join("");
+    <a class="bt zap" data-toque="estou-nesse-dia" target="_blank" rel="noopener" href="${esc(zap(t("z_onda")(ondeDia(g))))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>${esc(t("eu_onda"))}</span></a></div></div>`).join("");
 }
 function somIcone(){$("ic-som").setAttribute("d",mudo?"M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z":"M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z");$("v-som").setAttribute("aria-label",t(mudo?"som":"mudo"))}
 function toca(i){
@@ -469,7 +465,7 @@ function toca(i){
 function abreVisor(i){
   cenas();somIcone();
   if(!visor.open)visor.showModal();
-  document.body.style.overflow="hidden";$("barra").classList.remove("on");
+  document.body.style.overflow="hidden";
   rolo.scrollTop=i*rolo.clientHeight;
   if(!comHist){history.pushState({visor:1},"");comHist=true}
   if(ioCena)ioCena.disconnect();
@@ -493,13 +489,6 @@ visor.querySelectorAll(".v-setas button").forEach(b=>b.onclick=()=>rolo.scrollBy
 visor.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();rolo.scrollBy({top:(e.key==="ArrowDown"?1:-1)*rolo.clientHeight,behavior:calma?"auto":"smooth"})}});
 rolo.addEventListener("click",e=>{const vv=e.target.closest("video");if(vv){vv.paused?vv.play():vv.pause()}});
 
-/* barra fixa do WhatsApp: aparece depois da abertura e some perto do contato */
-if("IntersectionObserver" in window){
-  const vis={abre:true,cont:false};
-  const atual_=()=>$("barra").classList.toggle("on",!vis.abre&&!vis.cont&&!visor.open);
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target.id==="ctas-abre")vis.abre=e.isIntersecting;else vis.cont=e.isIntersecting});atual_()});
-  io.observe($("ctas-abre"));io.observe($("contato"));
-}
 
 /* perguntas frequentes */
 function faq(){
@@ -512,7 +501,7 @@ fetch("/quem-e/pessoas.json").then(r=>r.json()).then(j=>{P=j.pessoas||[];quem()}
 function quem(){
   if(!P||!P.length)return;
   $("qtd").hidden=false;$("qtd").textContent=t("qtd")(P.length);
-  $("rostos").innerHTML=P.slice(0,8).map(p=>`<a href="/es/quem-e/" tabindex="-1"><img src="/quem-e/${esc(p.fotos[0])}" alt="" loading="lazy" width="150" height="150"><span class="cod">${esc(p.id)}</span></a>`).join("");
+  $("rostos").innerHTML=P.slice(0,8).map(p=>`<a href="/es/quem-e/#${esc(p.id)}" tabindex="-1"><img src="/quem-e/${esc(p.fotos[0])}" alt="" loading="lazy" width="150" height="150"><span class="cod">${esc(p.id)}</span></a>`).join("");
 }
 
 /* links */
