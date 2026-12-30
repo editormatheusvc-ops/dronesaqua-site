@@ -5,6 +5,10 @@
    Cloudflare. Os toques aparecem no painel em "Páginas" (/toque/sou-eu/, /toque/whatsapp/...). Sem cookies e sem
    dizer qual foto ou quem tocou. Nomes: TOQUES no montar.py. */
 (function(){
+  /* 29/12: os vídeos ficam num repositório só deles (site.json: "midia_base"), para o do site não inchar.
+     No teste local, e enquanto a base estiver vazia, saem do próprio site. */
+  const BASE_MIDIA = "https://editormatheusvc-ops.github.io/dronesaqua-midia";
+  window.MIDIA = u => u ? (/^(localhost|127\.|\[)/.test(location.hostname) ? "" : BASE_MIDIA) + "/" + u.replace(/^\//, "") : "";
   const TX = {
     pt: {menu: "Menu", ini: "Início", prev: "Previsão", quem: "Fui filmado?", zap: "WhatsApp"},
     en: {menu: "Menu", ini: "Home", prev: "Forecast", quem: "Was I filmed?", zap: "WhatsApp"},

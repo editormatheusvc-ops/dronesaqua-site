@@ -62,7 +62,7 @@
   .tela{overflow:hidden}
   .tela video{position:absolute;left:0;top:clamp(-61vw,calc(100% - 215px - 140vw),-30vw);height:177.8vw;border-radius:0;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
   .tela::after{background:linear-gradient(180deg,#041a2640 0,transparent 18vw,transparent calc(100% - 285px),#041a26cc calc(100% - 212px),#041a26 calc(100% - 182px))}
-  .abre .local{display:none}
+  .abre .selos{display:none}
   .abre h1{font-size:clamp(44px,14vw,60px);margin-bottom:8px}
   html[lang=es] .abre h1{font-size:clamp(36px,11.4vw,50px)}
   .abre .lead{font-size:15px;line-height:1.45}
@@ -70,6 +70,23 @@
   .abre .ctas .bt{flex:1 1 0;padding:0 6px;gap:6px;font-size:14px;line-height:1.2;text-align:center}
   .abre .ctas .bt svg{width:18px;height:18px}
 }
+
+/* 29/12: aviso de mar bom chegando, na abertura */
+.selos{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}.selos .local{margin:0}
+.mar{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:5px 14px;border-radius:20px;background:#0b3f3aee;border:1px solid #2fd47a99;color:#eafff3;font-weight:700;font-size:14px;line-height:1.25;text-decoration:none}
+.mar b{color:#6ff0a8}.mar::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#2fd47a}
+.mar.sobre-video{position:absolute;z-index:3;top:14px;left:14px;max-width:calc(100% - 84px);font-size:13px;min-height:44px}
+/* previsão de verdade: próximos dois dias */
+.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}
+.pj[hidden]{display:none}
+.pj a{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--linha);border-radius:var(--raio);padding:14px 18px;text-decoration:none}
+.pj a:hover{border-color:var(--azul)}
+.pj .d{font-weight:700;color:var(--sub);font-size:14px}.pj .d::first-letter{text-transform:uppercase}
+.pj .p{font-weight:800;font-size:20px;line-height:1.3}.pj .h{font-size:14px;color:#d8ebf2}
+.pj .n{grid-row:1/4;grid-column:2;text-align:right;font:400 52px/1 "Bebas Neue",sans-serif}.pj .n small{font:600 14px Poppins,sans-serif;color:var(--sub)}
+.pj .n span{display:block;font:700 13px/1.2 Poppins,sans-serif}
+.pj a.vem{grid-column:1/-1;background:linear-gradient(100deg,#0f5a3a,#0b3f3a);border-color:#2fd47a80}.pj .vem .d{color:#6ff0a8}.pj .vem .h{color:#bfe0d2}
+@media(max-width:700px){.pj{grid-template-columns:1fr;gap:8px}}
 
 /* números */
 .nums{border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;background:var(--fundo2)}
@@ -128,6 +145,8 @@ section{padding:76px 0}
 .v-topo svg{width:22px;height:22px}
 .v-setas{position:absolute;right:max(16px,calc(50vw - 100dvh * 9 / 32 - 70px));top:50%;translate:0 -50%;z-index:5;display:flex;flex-direction:column;gap:10px}
 .v-setas button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff14;color:#fff;font:700 20px/1 Poppins,sans-serif;cursor:pointer}
+/* 29/12: celular mais comprido que o vídeo: mostra o vídeo inteiro (antes cortava as laterais e a tarja) */
+@media(max-aspect-ratio:9/16){.cena video{object-fit:contain;object-position:50% 0}.cena .rod{padding-top:26px}}
 .dica{position:absolute;left:50%;top:40%;translate:-50% 0;z-index:5;background:#000a;padding:8px 14px;border-radius:20px;font-size:13px;pointer-events:none;animation:sobe 1.6s ease-in-out 2}
 @keyframes sobe{50%{transform:translateY(-10px)}}
 @media(max-width:860px){.v-setas{display:none}}
@@ -216,7 +235,7 @@ section{padding:76px 0}
 <div id="voo" class="voo" hidden></div>
 <section class="abre" aria-labelledby="t-abre"><div class="w">
   <div class="txt">
-    <div class="local"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="local">Saquarema, RJ</span></div>
+    <div class="selos" id="selos"><div class="local"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="local">Saquarema, RJ</span></div></div>
     <h1 id="t-abre" data-th="h1">Sua onda<br><em>vista do céu</em></h1>
     <p class="lead" data-t="lead">Filmo surfistas com drone em Saquarema. Sua onda em vídeo, pronta para postar.</p>
     <div class="ctas" id="ctas-abre">
@@ -253,6 +272,7 @@ section{padding:76px 0}
 <section id="previsao" aria-labelledby="t-prev"><div class="w">
   <div class="cab"><p class="sobre" data-t="prev_k">Previsão de surf</p><h2 id="t-prev" data-t="prev_t">Qual o melhor dia para surfar?</h2>
     <p class="lead" data-t="prev_l">Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.</p>
+    <div class="pj" id="pj" hidden></div>
     <div class="ctas"><a class="bt azul" href="/en/previsao/" data-t="prev_b">Ver a previsão</a></div></div>
 </div></section>
 
@@ -306,7 +326,7 @@ section{padding:76px 0}
     <a class="bt zap js-zap" data-msg="z_cont" target="_blank" rel="noopener" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
     <a class="bt linha js-insta" href="https://www.instagram.com/dronesaqua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-insta"/></svg><span>@dronesaqua</span></a>
   </div>
-  <p class="numero"><a class="js-zap js-num" data-msg="z_cont" target="_blank" rel="noopener" href="#contato"></a></p>
+  <p class="numero"><a class="js-zap js-num" data-msg="z_cont" target="_blank" rel="noopener" href="#contato"></a><br><span data-t="num39">O número começa com +39, da Itália, mas é meu mesmo: pode chamar.</span></p>
 </div></section>
 </main>
 
@@ -342,7 +362,7 @@ section{padding:76px 0}
 const MESES={pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],en:["January","February","March","April","May","June","July","August","September","October","November","December"],es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]};
 window.TXT={
 pt:{titulo:"DRONESAQUA · Filmagem de surf com drone em Saquarema",pular:"Pular para o conteúdo",menu:"Seções",
-m_como:"Como funciona",m_ondas:"Ondas",m_prev:"Previsão",m_quem:"Fui filmado?",prev_k:"Previsão de surf",prev_t:"Qual o melhor dia para surfar?",prev_l:"Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.",prev_b:"Ver a previsão",m_faq:"Dúvidas",m_contato:"Contato",
+m_como:"Como funciona",m_ondas:"Ondas",m_prev:"Previsão",m_quem:"Fui filmado?",prev_k:"Previsão de surf",prev_t:"Qual o melhor dia para surfar?",prev_l:"Nota de 0 a 10 e o melhor horário para Itaúna, Barrinha e Vila nos próximos 15 dias, com onda, vento e maré.",prev_b:"Ver os 15 dias",num39:"O número começa com +39, da Itália, mas é meu mesmo: pode chamar.",hoje:"hoje",amanha:"amanhã",sem:["domingo","segunda","terça","quarta","quinta","sexta","sábado"],cat:{otimo:"Ótimo",bom:"Bom",regular:"Regular",fraco:"Fraco"},das:(a,b)=>`Melhor das ${a}h às ${b}h`,vem:"Mar bom chegando",vem_c:"ainda pode mudar",m_faq:"Dúvidas",m_contato:"Contato",
 local:"Saquarema, RJ",h1:"Sua onda<br><em>vista do céu</em>",
 lead:"Filmo surfistas com drone em Saquarema. Sua onda em vídeo, pronta para postar.",
 b_zap:"Quero meu vídeo",b_quem:"Fui filmado? Me procurar",a_video:"Surfistas filmados de drone em Saquarema",pausar:"Pausar vídeo",tocar:"Tocar vídeo",selo:"filmado com drone",
@@ -370,7 +390,7 @@ cont_k:"Contato",cont_t:"Bora ver sua onda?",cont_l:"Dúvidas, pedidos e valores
 rod1:"filmagem de surf com drone · Saquarema, RJ",rod2:'Filmagens feitas em praia pública. Quer tirar uma foto ou um vídeo seu do site? <a class="js-zap" data-msg="z_tirar" href="#contato" target="_blank" rel="noopener">Me chame</a> que eu removo.',
 z_topo:"Oi! Vim pelo site da DRONESAQUA.",z_abre:"Oi! Vim pelo site e quero o vídeo da minha onda. Surfei no dia ",z_comp:"Oi! Quero fotos/vídeo da minha onda. Surfei no dia ",z_serv:"Oi! Vim pelo site da DRONESAQUA e quero conversar sobre um trabalho: ",z_cont:"Oi! Vim pelo site da DRONESAQUA.",z_tirar:"Oi! Quero tirar uma foto/vídeo meu do site."},
 en:{titulo:"DRONESAQUA · Drone surf filming in Saquarema, Brazil",pular:"Skip to content",menu:"Sections",
-m_como:"How it works",m_ondas:"Waves",m_prev:"Forecast",m_quem:"Was I filmed?",prev_k:"Surf forecast",prev_t:"What\u2019s the best day to surf?",prev_l:"A 0–10 score and the best time for Itaúna, Barrinha and Vila over the next 15 days, with waves, wind and tide.",prev_b:"See the forecast",m_faq:"FAQ",m_contato:"Contact",
+m_como:"How it works",m_ondas:"Waves",m_prev:"Forecast",m_quem:"Was I filmed?",prev_k:"Surf forecast",prev_t:"What\u2019s the best day to surf?",prev_l:"A 0–10 score and the best time for Itaúna, Barrinha and Vila over the next 15 days, with waves, wind and tide.",prev_b:"See all 15 days",num39:"The number starts with +39 (Italy), but it's really me: go ahead and message.",hoje:"today",amanha:"tomorrow",sem:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],cat:{otimo:"Great",bom:"Good",regular:"Fair",fraco:"Poor"},das:(a,b)=>`Best from ${a}h to ${b}h`,vem:"Good surf coming",vem_c:"may still change",m_faq:"FAQ",m_contato:"Contact",
 local:"Saquarema, Brazil",h1:"Your wave<br><em>from the sky</em>",
 lead:"I film surfers with a drone in Saquarema. Your wave on video, ready to post.",
 b_zap:"I want my video",b_quem:"Was I filmed? Find me",a_video:"Surfers filmed by drone in Saquarema",pausar:"Pause video",tocar:"Play video",selo:"filmed by drone",
@@ -398,7 +418,7 @@ cont_k:"Contact",cont_t:"Want to see your wave?",cont_l:"Questions, orders and p
 rod1:"drone surf filming · Saquarema, Brazil",rod2:'Filmed at a public beach. Want a photo or video of you taken off the site? <a class="js-zap" data-msg="z_tirar" href="#contato" target="_blank" rel="noopener">Message me</a> and I\'ll remove it.',
 z_topo:"Hi! I found you through the DRONESAQUA website.",z_abre:"Hi! I found the website and I'd like the video of my wave. I surfed on ",z_comp:"Hi! I'd like photos/video of my wave. I surfed on ",z_serv:"Hi! I found the DRONESAQUA website and I'd like to talk about a project: ",z_cont:"Hi! I found you through the DRONESAQUA website.",z_tirar:"Hi! I'd like a photo/video of me removed from the site."},
 es:{titulo:"DRONESAQUA · Filmación de surf con dron en Saquarema, Brasil",pular:"Ir al contenido",menu:"Secciones",
-m_como:"Cómo funciona",m_ondas:"Olas",m_prev:"Pronóstico",m_quem:"¿Me filmaste?",prev_k:"Pronóstico de surf",prev_t:"¿Cuál es el mejor día para surfear?",prev_l:"Una nota de 0 a 10 y el mejor horario para Itaúna, Barrinha y Vila en los próximos 15 días, con olas, viento y marea.",prev_b:"Ver el pronóstico",m_faq:"Preguntas",m_contato:"Contacto",
+m_como:"Cómo funciona",m_ondas:"Olas",m_prev:"Pronóstico",m_quem:"¿Me filmaste?",prev_k:"Pronóstico de surf",prev_t:"¿Cuál es el mejor día para surfear?",prev_l:"Una nota de 0 a 10 y el mejor horario para Itaúna, Barrinha y Vila en los próximos 15 días, con olas, viento y marea.",prev_b:"Ver los 15 días",num39:"El número empieza con +39, de Italia, pero soy yo: escribime tranquilo.",hoje:"hoy",amanha:"mañana",sem:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],cat:{otimo:"Excelente",bom:"Bueno",regular:"Regular",fraco:"Flojo"},das:(a,b)=>`Mejor de ${a}h a ${b}h`,vem:"Se viene buen mar",vem_c:"todavía puede cambiar",m_faq:"Preguntas",m_contato:"Contacto",
 local:"Saquarema, Brasil",h1:"Tu ola<br><em>vista desde el cielo</em>",
 lead:"Filmo surfistas con dron en Saquarema. Tu ola en video, lista para publicar.",
 b_zap:"Quiero mi video",b_quem:"¿Me filmaste? Buscarme",a_video:"Surfistas filmados con dron en Saquarema",pausar:"Pausar video",tocar:"Reproducir video",selo:"filmado con dron",
@@ -432,7 +452,7 @@ z_topo:"¡Hola! Llegué por el sitio de DRONESAQUA.",z_abre:"¡Hola! Llegué por
 <script src="/voo.js"></script>
 <script>
 {
-const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "/midia/abertura-fd486836.mp4", "capa": "/midia/abertura-fd486836.jpg"}, "galeria": [{"dia": "2026-12-29", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-29-c2421178.mp4", "capa": "/midia/onda-2026-12-29-c2421178.jpg", "mp4m": "/midia/onda-2026-12-29-cel-b4275f50.mp4", "prev": "/midia/onda-2026-12-29-prev-60a3dfdf.mp4"}, {"dia": "2026-12-22", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-22-b9b6e371.mp4", "capa": "/midia/onda-2026-12-22-b9b6e371.jpg", "mp4m": "/midia/onda-2026-12-22-cel-32af24cd.mp4", "prev": "/midia/onda-2026-12-22-prev-46a17c16.mp4"}, {"dia": "2026-12-19", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-19-7ed3249e.mp4", "capa": "/midia/onda-2026-12-19-7ed3249e.jpg", "mp4m": "/midia/onda-2026-12-19-cel-3596783a.mp4", "prev": "/midia/onda-2026-12-19-prev-f364ff2f.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-16-daef9d07.mp4", "capa": "/midia/onda-2026-12-16-daef9d07.jpg", "mp4m": "/midia/onda-2026-12-16-cel-a07f68fa.mp4", "prev": "/midia/onda-2026-12-16-prev-fdd00829.mp4"}, {"dia": "2026-12-15", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-15-93a47321.mp4", "capa": "/midia/onda-2026-12-15-93a47321.jpg", "mp4m": "/midia/onda-2026-12-15-cel-4ce7aadb.mp4", "prev": "/midia/onda-2026-12-15-prev-0e85e641.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-14-70e73b37.mp4", "capa": "/midia/onda-2026-12-14-70e73b37.jpg", "mp4m": "/midia/onda-2026-12-14-cel-6b8a7cae.mp4", "prev": "/midia/onda-2026-12-14-prev-fdc81054.mp4"}], "numeros": {"dias": 102, "desde": "2026-05-29", "ondas": 1550, "clientes": 120}};
+const D={"whats": "393279672976", "whats_visivel": "+39 327 967 2976", "instagram": "dronesaqua", "surfmappers": "https://surfmappers.com/dronesaqua", "abertura": {"mp4": "/midia/abertura-fd486836.mp4", "capa": "/midia/abertura-fd486836.jpg"}, "galeria": [{"dia": "2026-12-29", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-29-c2421178.mp4", "mp4m": "/midia/onda-2026-12-29-cel-b4275f50.mp4", "capa": "/midia/onda-2026-12-29-capa-0aa12c66.jpg", "prev": "/midia/onda-2026-12-29-prev-7bc7b6b2.mp4"}, {"dia": "2026-12-22", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-22-b9b6e371.mp4", "mp4m": "/midia/onda-2026-12-22-cel-32af24cd.mp4", "capa": "/midia/onda-2026-12-22-capa-925889bd.jpg", "prev": "/midia/onda-2026-12-22-prev-847f045d.mp4"}, {"dia": "2026-12-19", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-19-7ed3249e.mp4", "mp4m": "/midia/onda-2026-12-19-cel-3596783a.mp4", "capa": "/midia/onda-2026-12-19-capa-024277fa.jpg", "prev": "/midia/onda-2026-12-19-prev-32c6f822.mp4"}, {"dia": "2026-12-16", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-16-daef9d07.mp4", "mp4m": "/midia/onda-2026-12-16-cel-a07f68fa.mp4", "capa": "/midia/onda-2026-12-16-capa-e3444e27.jpg", "prev": "/midia/onda-2026-12-16-prev-23f53520.mp4"}, {"dia": "2026-12-15", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-15-93a47321.mp4", "mp4m": "/midia/onda-2026-12-15-cel-4ce7aadb.mp4", "capa": "/midia/onda-2026-12-15-capa-1a4088aa.jpg", "prev": "/midia/onda-2026-12-15-prev-14c60264.mp4"}, {"dia": "2026-12-14", "pico": "Itaúna", "mp4": "/midia/onda-2026-12-14-70e73b37.mp4", "mp4m": "/midia/onda-2026-12-14-cel-6b8a7cae.mp4", "capa": "/midia/onda-2026-12-14-capa-84e811e4.jpg", "prev": "/midia/onda-2026-12-14-prev-efef545a.mp4"}], "numeros": {"dias": 102, "desde": "2026-05-29", "ondas": 1550, "clientes": 130}};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const t=k=>IDIOMA.t(k);
@@ -448,7 +468,7 @@ const src=g=>celular&&g.mp4m?g.mp4m:g.mp4;
 const v=$("abertura");
 const icone=()=>{const on=!v.paused;$("ic-pausa").setAttribute("d",on?"M6 4h4v16H6zm8 0h4v16h-4z":"M7 4l13 8-13 8z");$("pausa").setAttribute("aria-label",t(on?"pausar":"tocar"))};
 v.addEventListener("play",icone);v.addEventListener("pause",icone);
-v.autoplay=!calma&&!economia;v.poster=D.abertura.capa;v.src=D.abertura.mp4;
+v.autoplay=!calma&&!economia;v.poster=D.abertura.capa;v.src=MIDIA(D.abertura.mp4);
 $("pausa").onclick=()=>{v.paused?v.play():v.pause()};
 
 /* números (contam até o valor quando aparecem) */
@@ -470,7 +490,7 @@ let ioPrev=null;
 function galeria(){
   $("galeria").innerHTML=D.galeria.map((g,i)=>`<figure class="onda"><button class="quadro" data-i="${i}" aria-label="${esc(t("assistir")+" "+ondeDia(g))}">
     <img src="${esc(g.capa)}" alt="" loading="lazy" width="360" height="640">
-    <video muted loop playsinline preload="none" data-src="${esc(g.prev||"")}" aria-hidden="true"></video>
+    <video muted loop playsinline preload="none" data-src="${esc(MIDIA(g.prev))}" aria-hidden="true"></video>
     <span class="ic"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-play"/></svg></i>${esc(t("ver"))}</span></button>
     <figcaption>${esc(g.pico||"Saquarema")} · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}${g.pico?" · Saquarema":""}</small></figcaption></figure>`).join("");
   if(ioPrev)ioPrev.disconnect();
@@ -486,7 +506,7 @@ document.querySelectorAll(".navs button").forEach(b=>b.onclick=()=>{const g=$("g
 const visor=$("visor"),rolo=$("rolo");let mudo=false,ioCena=null,atual=-1,comHist=false;
 function cenas(){
   rolo.innerHTML=D.galeria.map((g,i)=>`<div class="cena" data-i="${i}">
-    <video playsinline loop preload="none" poster="${esc(g.capa)}" data-src="${esc(src(g))}"></video>
+    <video playsinline loop preload="none" poster="${esc(g.capa)}" data-src="${esc(MIDIA(src(g)))}"></video>
     <div class="rod"><p>${esc(g.pico||"Saquarema")} · ${esc(dm(g.dia))}<small>${esc(t("resumo"))}${g.pico?" · Saquarema":""} · ${i+1}/${D.galeria.length}</small></p>
     <a class="bt zap" data-toque="estou-nesse-dia" target="_blank" rel="noopener" href="${esc(zap(t("z_onda")(ondeDia(g))))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg><span>${esc(t("eu_onda"))}</span></a></div></div>`).join("");
 }
@@ -540,6 +560,33 @@ function quem(){
   $("rostos").innerHTML=P.slice(0,8).map(p=>`<a href="/en/quem-e/#${esc(p.id)}" tabindex="-1"><img src="/quem-e/${esc(p.fotos[0])}" alt="" loading="lazy" width="150" height="150"><span class="cod">${esc(p.id)}</span></a>`).join("");
 }
 
+/* 29/12: previsão de verdade (/previsao/resumo.json, regravado junto com a previsão, 2 vezes por dia) */
+let R=null;
+fetch("/previsao/resumo.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{R=j;previsao()}).catch(()=>{});
+function previsao(){
+  if(!R)return;
+  const z2=n=>String(n).padStart(2,"0"),a=new Date(),hj=`${a.getFullYear()}-${z2(a.getMonth()+1)}-${z2(a.getDate())}`,min=a.getHours()*60+a.getMinutes();
+  const fr=d=>Math.round((Date.parse(d+"T12:00")-Date.parse(hj+"T12:00"))/864e5),cat=n=>n>=7.5?"otimo":n>=6?"bom":n>=4.5?"regular":"fraco";
+  const COR={otimo:"#2fd47a",bom:"#35b0f5",regular:"#e9b949",fraco:"#a3c3d1"},nf=n=>n.toLocaleString(({en:"en-US",es:"es-ES"})[IDIOMA.get()]||"pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  /* hoje só conta as horas que ainda vêm (mesma regra da página da previsão) */
+  const dia=(x,f)=>{if(f)return x;const H=x.horas.filter(h=>h[0]*60>=min-20);if(H.length<2)return null;let b=null;
+    for(let i=0;i<H.length;i++){const w=H.slice(i,i+3);if(w.length<Math.min(3,H.length))break;const n=w.reduce((s,h)=>s+h[1],0)/w.length;if(!b||n>b.nota)b={nota:n,janela:[w[0][0],w[w.length-1][0]+1]}}
+    return {...x,...b}};
+  const T=[];for(const k in R.praias)for(const x of R.praias[k].dias){const f=fr(x.dia);if(f<0)continue;const y=dia(x,f);if(y)T.push({k,nome:R.praias[k].nome,f,...y})}
+  if(!T.length)return;
+  const nd=o=>(o.f===0?t("hoje"):o.f===1?t("amanha"):t("sem")[new Date(o.dia+"T12:00").getDay()])+" "+dm(o.dia);
+  const pre=IDIOMA.get()==="pt"?"":"/"+IDIOMA.get(),ende=o=>`${pre}/previsao/#${o.k}-${o.dia}`;
+  const melhor=f=>T.filter(o=>o.f===f).sort((p,q)=>q.nota-p.nota)[0],f0=melhor(0)?0:1,dois=[melhor(f0),melhor(f0+1)].filter(Boolean);
+  if(!dois.length)return;                              /* previsão velha demais: fica só o texto */
+  const teto=Math.max(...dois.map(o=>o.nota)),vem=T.filter(o=>o.f>f0+1&&o.f<=8&&o.nota>=8&&o.nota>=teto+.8).sort((p,q)=>(q.nota-.12*Math.max(0,q.f-6))-(p.nota-.12*Math.max(0,p.f-6)))[0];
+  const cartao=(o,v)=>{const c=cat(o.nota);return `<a class="${v?"vem":""}" href="${esc(ende(o))}"><span class="d">${esc(v?t("vem")+" · "+nd(o):nd(o))}</span><span class="p">${esc(o.nome)}</span><span class="h">${esc(t("das")(o.janela[0],o.janela[1])+(v?" · "+t("vem_c"):""))}</span><span class="n" style="color:${COR[c]}">${nf(o.nota)}<small>/10</small><span>${esc(t("cat")[c])}</span></span></a>`};
+  $("pj").innerHTML=dois.map(o=>cartao(o)).join("")+(vem?cartao(vem,true):"");$("pj").hidden=false;
+  document.querySelectorAll(".mar").forEach(m=>m.remove());
+  if(vem){const m=document.createElement("a");m.className="mar"+(emPe?" sobre-video":"");m.href=ende(vem);m.innerHTML=`<span><b>${esc(t("vem"))}</b> · ${esc(t("sem")[new Date(vem.dia+"T12:00").getDay()].slice(0,3)+" "+dm(vem.dia))}&nbsp;›</span>`;
+    (emPe?document.querySelector(".abre"):$("selos")).appendChild(m)}
+}
+const emPe=matchMedia("(max-width:560px) and (orientation:portrait)").matches;
+
 /* links */
 function links(){
   document.querySelectorAll(".js-zap").forEach(a=>a.href=zap(t(a.dataset.msg||"z_cont")));
@@ -550,7 +597,7 @@ function links(){
 }
 /* lista de serviços: fechada no celular, sempre aberta no computador */
 if(!celular)$("lista-serv").open=true;
-const tudo=()=>{numeros();galeria();faq();quem();links();if(visor.open)abreVisor(Math.max(atual,0))};
+const tudo=()=>{numeros();galeria();faq();quem();previsao();links();if(visor.open)abreVisor(Math.max(atual,0))};
 document.addEventListener("idioma",tudo);
 tudo();
 }
